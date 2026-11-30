@@ -497,6 +497,8 @@ In the same Figma file, create text styles from the fonts, weights and sizes in 
 
 **If not:** if a font is missing, install Big Shoulders and Host Grotesk from Google Fonts on your computer, restart Figma, and run the prompt again.
 
+Ran on Nov 30. Both fonts are available in Figma. tokens.ts and global.css hold the fonts and the display weight, but no sizes, so each style takes its size from the code that owns the role. Display and Heading come from the case study's `h1` and `h2Style`, and Body from its `bodyP` (COMPONENTS.md had already marked those as text styles for this prompt). Label and Eyebrow come from `src/ui/`. Display and Heading are fluid `clamp()` sizes, so Figma holds their desktop size. Big Shoulders in Figma has no optical-size axis, so Display draws about 3% wider than on the site. Both are in GAPS.md, and the details are in DECISIONS.md, under "Text styles".
+
 ### 17. Prompt H: the Button component
 
 **Where:** Claude Code.

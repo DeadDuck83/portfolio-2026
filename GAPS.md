@@ -51,6 +51,8 @@ that stay inside their components (COMPONENTS.md; Derek: "They're one offs.").
 |---|---|---|---|
 | Motion tokens | `src/ui/Button.css:7` (`--ui-button-ease`, a literal curve) | | A motion token. Code only: Figma can't store easing. |
 | Layout tokens | `src/theme/tokens.ts:142` (`layout.sidePad`, a `clamp()`) | | A layout token, once there's a way to hold a `clamp()`; Figma variables can't (Move 15). |
+| Fluid type sizes in Figma | Display and Heading text styles (Move 16); the code is `clamp()` in `src/pages/CaseStudy.tsx` (`h1`, `h2Style`) | Figma holds the desktop size only (115.2px and 43.2px). Each style's description gives the `clamp()` and the phone size. | Phone text styles (for example Display/Phone at 48px and Heading/Phone at 28.8px), if Derek designs phone screens in Figma. |
+| Big Shoulders' optical size in Figma | Display and Heading text styles (Move 16) | The site's Big Shoulders has an optical-size axis, and the browser sets it from the font size. Figma's copy has only weight, at one optical size in between, so the Display style draws about 3% wider than the site's headline. The Heading style should be close. | Nothing in Figma can fix it now. Code still wins. Check the Display width against Storybook when a component uses it. |
 
 ## Accessibility (flagged in Storybook)
 

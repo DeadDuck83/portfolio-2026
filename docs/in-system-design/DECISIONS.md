@@ -804,6 +804,50 @@ Figma connection and the figma-generate-library skill. The file was empty before
 - **Found:** the official Figma connection handled aliases and code syntax without
   trouble, so the guide's fallback (Southleft's Figma Console MCP) wasn't needed.
 
+## Text styles (Move 16)
+
+Prompt G, run on 2026-11-30 in the same Figma file. Five text styles, named exactly
+as the prompt asked.
+
+| Style | Font | Size | Line height | Letter spacing | Case | Taken from |
+|---|---|---|---|---|---|---|
+| Display | Big Shoulders ExtraBold (800) | 115.2px (7.2rem) | 98% | -1% | | case-study `h1`, `src/pages/CaseStudy.tsx` |
+| Heading | Big Shoulders ExtraBold (800) | 43.2px (2.7rem) | 115% | 0 | | `h2Style`, same file |
+| Body | Host Grotesk Regular (400) | 13.76px (0.86rem) | 175% | 0 | | `bodyP`, same file |
+| Label | Host Grotesk Regular (400) | 9.92px (0.62rem) | auto | 18% | upper | `src/ui/Label.css` |
+| Eyebrow | Host Grotesk Regular (400) | 10.88px (0.68rem) | auto | 24% | upper | `src/ui/Eyebrow.css` |
+
+- **Decision:** take each size from the code that owns the role. **Why:** the prompt
+  names tokens.ts and global.css, but those hold only the fonts and the display
+  weight, with no sizes. COMPONENTS.md had already marked the case study's `h2Style`
+  and `bodyP` as "text styles (Prompt G in Figma)". **Status:** Done.
+- **Decision:** Display is the case-study headline, not the home page's name.
+  **Why:** the headline is shared by every case study, and it comes from the same
+  file as Heading and Body. The home name (`.hx__name` in `hero.css`: up to 7.3rem,
+  line height 0.84) is a one-off. **Status:** Done, for Derek to confirm.
+- **Decision:** Display and Heading hold the size a desktop 1440 wide gets, which is
+  the top of each `clamp()`. Each style's description gives the full `clamp()` and
+  the phone size (48px and 28.8px). **Why:** a Figma text style holds one size, and
+  the prompt asked for one style per role. **Status:** Done. Phone styles are in
+  GAPS.md, if Derek wants them.
+- **Decision:** the styles are bound to the Move 15 variables. Display and Heading
+  use `font/display` and `font-weight/display`, and the other three use `font/text`.
+  Sizes, line heights and letter spacing aren't bound, because the code has no
+  tokens for them. Body, Label and Eyebrow use the browser's default weight (400),
+  which isn't a token either. **Why:** changing a font variable should update every
+  style that uses it. **Status:** Done.
+- **Decision:** each style's description gives its CSS, its colour role and its
+  source file. Colour isn't part of a Figma text style. **Why:** so a designer can
+  find the code from Figma. **Status:** Done.
+- **Result:** read back from Figma, every value matches the table and every binding
+  is set. A temporary sample, captured and then deleted, showed both fonts drawing
+  for real, not a stand-in.
+- **Found:** both fonts are available in Figma. Big Shoulders there has a weight axis
+  but no optical size, so it draws at one fixed optical size. A test word measured
+  1022px in Big Shoulders, 995px in Big Shoulders Display (the optical size the
+  site's headline gets) and 1060px in Big Shoulders Text. So Display is about 3%
+  wider in Figma than on the site. Logged in GAPS.md.
+
 ---
 
 ## Scope and governance (from the chat about the guide)
