@@ -900,6 +900,45 @@ and measured in each story with Chrome at 1440 wide, 2×.
 - **Found:** Chrome adds letter spacing after the last letter, and Figma doesn't. That
   explains the width difference. Padding wasn't changed to hide it. Logged in GAPS.md.
 
+## Chip and Eyebrow in Figma (Move 18)
+
+Prompt I, run on 2026-11-30. Read from the Storybook MCP (`docs-show ui-chip`,
+`docs-show ui-eyebrow`), and measured in each story with Chrome at 1440 wide, 2×.
+
+- **Decision:** both are single components, not sets, each with a `label` text
+  property. **Why:** neither has a prop that changes how it looks. Chip's only prop,
+  `as` (span or li), changes the HTML element, so Figma has no property for it, as
+  with Button's `href`. **Status:** Done. In GAPS.md, for the parity check.
+- **Decision:** Eyebrow uses the Eyebrow text style from Move 16 unchanged, with
+  `color/text-muted`. **Why:** that style was taken from `Eyebrow.css`, and it matches
+  the story exactly (10.88px, 0.24em, 14px tall). **Status:** Done.
+- **Decision:** a new Chip text style (Host Grotesk Regular, 9.28px, 10%, upper,
+  bound to `font/text`). **Why:** Chip's text is 0.58rem at 0.1em, which matches no
+  existing style. **Status:** Done.
+- **Decision:** Chip has square corners, a 1px `border/chip` stroke that counts toward
+  its size, no fill, `color/text-body` text, and padding 4.16/8 as plain numbers.
+  **Why:** that's `Chip.css`, which has no radius and no spacing token. **Status:** Done.
+- **Decision:** descriptions are Storybook's, word for word, as Markdown, followed by
+  each story's link. The documentation link is the component's docs page. **Why:** the
+  same as Button. Text styles don't take Markdown, so the Chip style's description is
+  plain text with no apostrophes, to avoid the `&#39;` problem. **Status:** Done.
+- **Decision:** each component has a review frame beside it with its stories as
+  instances: Chip's Default and Skill List (four tags, 6.4px apart, the story's gap),
+  and Eyebrow's Chapter Label and Case Study Line. **Status:** Done.
+- **Result:**
+  - Bindings, read back from Figma: Chip's stroke is `border/chip` and its text is
+    `color/text-body` in the Chip style. Eyebrow's text is `color/text-muted` in the
+    Eyebrow style. Nothing is unbound, and neither has a fill.
+  - Heights match exactly: Chip 22.32 against 22.31px, Eyebrow 14 against 14.
+  - Chip widths are 0.2 to 0.8px narrower: 96 against 96.42, 53 against 53.16,
+    106 against 106.8, and 116 against 116.27.
+  - Eyebrow widths are about 2px narrower: 65 against 67.31 ("Context") and 113
+    against 114.94 ("Case study 04"), the 2.6px of letter spacing Chrome adds after
+    the last letter.
+  - Side by side, the boxes, tracking, capitals and colours look the same.
+- **Status:** GAPS.md is committed with this move, so Move 19's commit has nothing
+  left to do.
+
 ---
 
 ## Scope and governance (from the chat about the guide)

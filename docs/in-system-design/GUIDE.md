@@ -535,6 +535,8 @@ Do the same for Chip and Eyebrow: read each with the Storybook MCP, build a matc
 
 **If not:** same as step 17.
 
+Ran on Nov 30. Chip and Eyebrow are single components (no variants), each with a `label` text property, on the UI page below Button, and each with a review frame of its stories. Eyebrow uses the Eyebrow text style from Move 16 unchanged. Chip's text (0.58rem at 0.1em) matched no style, so it got a Chip style. Chip's `as` (span or li) changes only the HTML, so Figma has no property for it. Compared with the stories in Chrome: heights match exactly, and widths are narrower by Chrome's letter spacing after the last letter (Chip up to 0.8px, Eyebrow about 2px). GAPS.md has the details. Claude Code committed GAPS.md with this move, as CLAUDE.md asks, so Move 19's commit finds nothing left to commit.
+
 ### 19. Commit
 
 **Where:** Terminal 2, inside Claude Code.
