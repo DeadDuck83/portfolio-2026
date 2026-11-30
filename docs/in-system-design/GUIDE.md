@@ -479,6 +479,8 @@ Don't create components yet. When done, list what you made and anything you coul
 
 **If not:** if Semantic shows plain hex codes, ask Claude Code to redo the aliases. If it still can't, see the troubleshooting note below.
 
+Ran on Nov 30. It made 34 primitives (30 colours, 2 fonts, a weight and a radius) and 37 semantic variables. 36 of them are aliases. `layout/max-width` is a plain 1240, because the code doesn't alias it either. `--layout-side-pad` is a `clamp()`, which a Figma variable can't hold, so it was left out. tokens.css has no spacing scale, so there are no spacing variables. Each choice is in DECISIONS.md, under "Figma variables".
+
 ### 16. Prompt G: text styles
 
 **Where:** Claude Code.
@@ -547,7 +549,7 @@ Do the same for Chip and Eyebrow: read each with the Storybook MCP, build a matc
 - **Storybook tools are missing:** Storybook must be running in Terminal 1 before you start `claude`. Restart Claude Code after starting it.
 - **Variables won't alias or code syntax won't set:** the official Figma connection may not support that yet. Christine uses Southleft's Figma Console MCP for this part, which you could add as a second connection.
 
-Things I haven't tested on your setup: how well the official connection handles aliased variables, whether your fonts load in Figma, and the About section's dark-to-paper colour blend, which Figma can't show as one variable. Publishing the file as a team library needs a paid Figma plan, but you don't need to publish it for these steps.
+Things I haven't tested on your setup: the About section's dark-to-paper colour blend, which Figma can't show as one variable. Move 15 settled two other questions: the official connection handles aliased variables and code syntax, and Big Shoulders and Host Grotesk are both installed in Figma. Publishing the file as a team library needs a paid Figma plan, but you don't need to publish it for these steps.
 
 ## Step 3: bring the rest of the site into the system
 
@@ -740,7 +742,7 @@ Run npm test.
 - **High:** her flow as she describes it, and your repo's current state. I read all three of her articles and the repo's code.
 - **High:** the Storybook add-on, its manifest setting and its tools, from Storybook's 10.6 docs. Storybook labels these AI features as preview, so names may change.
 - **Medium:** the Cloudflare preview details. The docs say non-main branches get preview builds and pull request comments, but the preview command recently changed to `wrangler preview`, and I haven't run it on a static-assets Worker.
-- **Medium:** the official Figma connection for building the library. You have it working in Claude Code, and it can now write variables and components, but I haven't tested how it handles aliased variables. Christine uses Southleft's Figma Console MCP for that part, which is the fallback in step 2.
+- **Medium:** the official Figma connection for building the library. You have it working in Claude Code, and it can now write variables and components. Move 15 showed that it handles aliased variables and code syntax, so the fallback in step 2 (Southleft's Figma Console MCP, which Christine uses) wasn't needed for variables. Components are still untested.
 - **High:** that the GitHub repo is your portfolio. The package.json and src folders you pasted from your local copy match it exactly.
 - **Guess:** the evening-or-two estimate for step 1.
 

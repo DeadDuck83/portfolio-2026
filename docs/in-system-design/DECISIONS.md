@@ -91,7 +91,8 @@ and heavy token use in Figma) come only from the chat and couldn't be checked.
 - **Decision:** `paper` stays JS-only and out of tokens.css. **Why:** only the
   unrendered About journey reads it. **Status:** Done.
 - **Decision:** `layout` isn't aliased. **Why:** a `clamp()` isn't a raw value, and
-  Figma variables can't hold it either. **Status:** Done; flagged for Move 15.
+  Figma variables can't hold it either. **Status:** Done. In Move 15, `maxWidth` went
+  into Figma as an unaliased value and `sidePad` was left out (see "Figma variables").
 - **Decision:** the generator strips types with the TypeScript compiler already in
   the project. **Why:** Node 20 can't run TypeScript directly. **Status:** Done.
 
@@ -756,6 +757,52 @@ failures, stay consistent on 2.5.3."
 - **Found** (in GAPS.md, not changed): closing the collage doesn't return focus to
   "Show me the images →". NextCaseFooter's `textFaint` note still fails on a phone.
 - **Status:** committed as "Case study fixes".
+
+## Figma variables (Move 15)
+
+Prompt F, run on 2026-11-30 in "Portfolio Design System (demo)" with the official
+Figma connection and the figma-generate-library skill. The file was empty before.
+
+- **Decision:** two collections, Primitives (34) and Semantic (37), each with one mode
+  called "Value". **Why:** the site has one theme. `paper` isn't in tokens.css, so
+  there's no light mode to mirror. **Status:** Done.
+- **Decision:** Figma names come from the CSS names, with the first dash turned into a
+  slash: `--olive-500-a40` is `olive/500-a40`, and `--color-text-body` is
+  `color/text-body`. Semantic groups are the groups in tokens.ts (`color`, `border`,
+  `font`, `font-weight`, `radius`, `layout`). Every variable's Web code syntax is its
+  CSS name, like `var(--color-accent)`. **Why:** a designer who reads a variable in
+  Figma should be able to find it in the code. **Status:** Done.
+- **Decision:** the fonts and the weight went in too, even though the prompt only
+  named colour, radius and spacing. **Why:** they're raw values in tokens.css, and
+  their roles (`--font-display`, `--font-text`, `--font-weight-display`) point at
+  them, so leaving them out would have left three roles with nothing to alias.
+  Prompt G's text styles can use them. **Status:** Done, for Derek to confirm.
+- **Decision:** each font variable holds only the first family ("Big Shoulders",
+  "Host Grotesk"). The fallback fonts stay in CSS. **Why:** a Figma font variable
+  has to name one installed family. Both are installed in Figma, and Big Shoulders
+  has the ExtraBold (800) that display text uses. **Status:** Done.
+- **Decision:** primitives are hidden from Figma's pickers (no scopes). Each semantic
+  variable is scoped by how the code uses it: backgrounds to fills, text colours to
+  text, `border/*` to strokes. `color/accent` and `color/accent-bright` get fills,
+  strokes and text, because the code uses them for all three. `border/grid-bg` and
+  `border/grid-bg-faint` get fills too, because the grid draws its lines with them as
+  backgrounds. **Why:** designers should only be offered roles, and only where they
+  apply. **Status:** Done.
+- **Decision:** the variables were built from a parse of tokens.css, not retyped,
+  then read back from Figma. **Why:** to rule out typos in 71 values. **Result:**
+  every value matches tokens.css, all 36 aliases point into Primitives, and every
+  scope and code syntax is set. Nothing was wrong. **Status:** Done.
+- **Couldn't alias:**
+  - `--layout-max-width` (1240px) is in Semantic as a plain number. The code doesn't
+    alias it to a primitive either, so there's nothing to point at. Aliasing it would
+    take a new primitive in tokens.ts first. That's Derek's call.
+  - `--layout-side-pad` (`clamp(1.5rem, 6vw, 6rem)`) isn't in Figma. A Figma variable
+    holds one fixed number. It's already in GAPS.md under the case-study section frame.
+- **Found:** tokens.css has no spacing scale. The only spacing value is
+  `--layout-max-width`, so Primitives has no spacing variables. Spacing elsewhere
+  is written inline in components.
+- **Found:** the official Figma connection handled aliases and code syntax without
+  trouble, so the guide's fallback (Southleft's Figma Console MCP) wasn't needed.
 
 ---
 
