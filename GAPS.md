@@ -51,8 +51,21 @@ that stay inside their components (COMPONENTS.md; Derek: "They're one offs.").
 |---|---|---|---|
 | Motion tokens | `src/ui/Button.css:7` (`--ui-button-ease`, a literal curve) | | A motion token. Code only: Figma can't store easing. |
 | Layout tokens | `src/theme/tokens.ts:142` (`layout.sidePad`, a `clamp()`) | | A layout token, once there's a way to hold a `clamp()`; Figma variables can't (Move 15). |
-| Fluid type sizes in Figma | Display and Heading text styles (Move 16); the code is `clamp()` in `src/pages/CaseStudy.tsx` (`h1`, `h2Style`) | Figma holds the desktop size only (115.2px and 43.2px). Each style's description gives the `clamp()` and the phone size. | Phone text styles (for example Display/Phone at 48px and Heading/Phone at 28.8px), if Derek designs phone screens in Figma. |
-| Big Shoulders' optical size in Figma | Display and Heading text styles (Move 16) | The site's Big Shoulders has an optical-size axis, and the browser sets it from the font size. Figma's copy has only weight, at one optical size in between, so the Display style draws about 3% wider than the site's headline. The Heading style should be close. | Nothing in Figma can fix it now. Code still wins. Check the Display width against Storybook when a component uses it. |
+
+## Figma: where it differs from the code
+
+The Figma file mirrors the code, and the code wins. These are the differences that
+couldn't be fixed in Figma, or that wait on a call.
+
+| Gap | Where | Now | Should become, and when |
+|---|---|---|---|
+| Fluid type sizes | Display and Heading text styles (Move 16); the code is `clamp()` in `src/pages/CaseStudy.tsx` (`h1`, `h2Style`) | Figma holds the desktop size only (115.2px and 43.2px). Each style's description gives the `clamp()` and the phone size. | Phone text styles (for example Display/Phone at 48px and Heading/Phone at 28.8px), if Derek designs phone screens in Figma. |
+| Big Shoulders' optical size | Display and Heading text styles (Move 16) | The site's Big Shoulders has an optical-size axis, and the browser sets it from the font size. Figma's copy has only weight, at one optical size in between, so the Display style draws about 3% wider than the site's headline. The Heading style should be close. | Nothing in Figma can fix it now. Code still wins. Check the Display width against Storybook when a component uses it. |
+| Button: 1px narrower | Button component set (Move 17) | Chrome adds the letter spacing after the last letter too, and Figma doesn't. So each Figma Button is 0.8 to 1.3px narrower than its story (154.4 against 155.6px for "Get in touch"). The label starts in the same place, but the space after it is about 1px shorter. Heights match exactly (50 and 33px). | Nothing: padding is kept at the CSS values rather than padded out to hide it. |
+| Button: no hover, pressed or focus states | Button component set (Move 17); `src/ui/Button.css:30–55` | The set has `variant` × `size`, the choices Storybook's Controls offer. Hover (outline: `color/accent-tint` text on `color/accent-wash`; solid: `color/accent-bright`), pressed (scale 0.97) and the focus ring (2px `color/accent-bright`, 3px out) live only in CSS. | A `state` property, if Derek wants to design those states in Figma. The variables they need already exist. Motion can't be stored in Figma either way. |
+| Button: padding and gap aren't variables | Button component set (Move 17); `src/ui/Button.css` | Padding (16/24, 16/27.2, 8/16) and the 9.6px gap are plain numbers in Figma, because the code has no spacing tokens to bind them to. | Spacing tokens in tokens.ts first, then bind them in Figma. |
+| Button: compact padding is fluid | `.ui-button--compact` in `src/ui/Button.css` | Horizontal padding is `clamp(0.6rem, 2vw, 1rem)` in code. Figma holds 16px, the desktop size, and the compact variants' descriptions give the `clamp()`. | Same as the fluid type sizes: a phone value, if phone screens are designed in Figma. |
+| Story links only work locally | Button's documentation link and variant descriptions (Move 17) | The links point at `http://localhost:6006`, so they open only on Derek's machine while Storybook is running. | A published Storybook (for example `npm run build-storybook` deployed somewhere), then update the links. |
 
 ## Accessibility (flagged in Storybook)
 

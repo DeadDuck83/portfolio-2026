@@ -519,6 +519,8 @@ Then take a screenshot of the Figma component and compare it with the Storybook 
 
 **If not:** describe what looks different and ask Claude Code to fix the component in place. Her rule: rename and repair, never delete and recreate, so links to it don't break.
 
+Ran on Nov 30. The set has `variant` (outline, solid) and `size` (default, compact), the two choices Storybook's Controls offer, plus a `label` text property. That makes 4 variants, and outline/default is the default, as in the code. Button's text matched none of the Move 16 styles, so it got four of its own (Button/Default, Default Bold, Compact, Compact Bold). The set is on the page now called UI (it was the empty Page 1), with a review frame of instances beside it. Compared with the stories in Chrome at 2×: heights match exactly, and widths are 0.8 to 1.3px narrower, because Chrome adds letter spacing after the last letter and Figma doesn't. That and five other gaps (states, spacing tokens, fluid compact padding, local-only story links) are in GAPS.md, under "Figma: where it differs from the code".
+
 ### 18. Prompt I: Chip and Eyebrow
 
 **Where:** Claude Code.
@@ -744,7 +746,7 @@ Run npm test.
 - **High:** her flow as she describes it, and your repo's current state. I read all three of her articles and the repo's code.
 - **High:** the Storybook add-on, its manifest setting and its tools, from Storybook's 10.6 docs. Storybook labels these AI features as preview, so names may change.
 - **Medium:** the Cloudflare preview details. The docs say non-main branches get preview builds and pull request comments, but the preview command recently changed to `wrangler preview`, and I haven't run it on a static-assets Worker.
-- **Medium:** the official Figma connection for building the library. You have it working in Claude Code, and it can now write variables and components. Move 15 showed that it handles aliased variables and code syntax, so the fallback in step 2 (Southleft's Figma Console MCP, which Christine uses) wasn't needed for variables. Components are still untested.
+- **Medium:** the official Figma connection for building the library. You have it working in Claude Code, and it can now write variables and components. Move 15 showed that it handles aliased variables and code syntax, so the fallback in step 2 (Southleft's Figma Console MCP, which Christine uses) wasn't needed for variables. Move 17 showed that it handles components too: variants, a text property, and fills, strokes and radius bound to variables.
 - **High:** that the GitHub repo is your portfolio. The package.json and src folders you pasted from your local copy match it exactly.
 - **Guess:** the evening-or-two estimate for step 1.
 

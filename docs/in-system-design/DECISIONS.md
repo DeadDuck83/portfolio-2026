@@ -848,6 +848,58 @@ as the prompt asked.
   site's headline gets) and 1060px in Big Shoulders Text. So Display is about 3%
   wider in Figma than on the site. Logged in GAPS.md.
 
+## Button in Figma (Move 17)
+
+Prompt H, run on 2026-11-30. Read from the Storybook MCP (`docs-show ui-button`),
+and measured in each story with Chrome at 1440 wide, 2×.
+
+- **Decision:** the set has two variant properties, `variant` (outline, solid) and
+  `size` (default, compact), plus a `label` text property. The names and values are
+  the code's, in lower case. **Why:** the prompt named `variant` and the label, but its
+  "Done when" asks for the same choices as Storybook's Controls, and those include
+  `size`. `href` and `onClick` change behaviour, not looks, so they aren't in Figma.
+  **Status:** Done.
+- **Decision:** all four combinations are built, including solid/compact, which the
+  site doesn't use. **Why:** Storybook's Controls allow it. Its description says there's
+  no story for it. **Status:** Done.
+- **Decision:** no hover, pressed or focus states. **Why:** they aren't Controls in
+  Storybook. They're in GAPS.md, if Derek wants them in Figma. **Status:** Open.
+- **Decision:** outline/default is the default variant and sits top left. **Why:** it's
+  the default in `buttonClass.ts`. **Status:** Done.
+- **Decision:** four new text styles, Button/Default, Button/Default Bold,
+  Button/Compact and Button/Compact Bold, all bound to `font/text`. **Why:** the prompt
+  says to use the Move 16 styles, but none of them match the Button's text (11.84px
+  at 0.14em, or 11.2px at 0.18em, in 400 or 700). Using one would have changed how
+  the button looks, and code wins. A Figma style holds one weight, so solid's 700
+  needs styles of its own. **Status:** Done.
+- **Decision:** padding and gap are plain numbers, set to the CSS values (16/24,
+  16/27.2 and 8/16, gap 9.6). The 1px stroke counts toward the size, as a CSS border
+  does (`strokesIncludedInLayout`). **Why:** the code has no spacing tokens to bind
+  them to, and CLAUDE.md says never to invent one. **Status:** Done. In GAPS.md.
+- **Decision:** the set's description is Storybook's, word for word. Each variant's
+  description is its story's, followed by the story link. The set's documentation
+  link is the Button docs page. All the links are `localhost:6006`. **Why:** there's no
+  published Storybook yet. **Status:** Done. In GAPS.md.
+- **Decision:** descriptions are set as Markdown (`descriptionMarkdown`). **Why:**
+  setting the plain `description` stored the apostrophe as `&#39;`. As Markdown, the
+  backticked names also show as code, the way Storybook shows them. **Status:** Done.
+- **Decision:** the empty "Page 1" was renamed UI. The set and a review frame
+  ("Button / Review", the four variants as instances with their story labels) sit on
+  it. **Why:** Storybook groups Button under UI, and Prompt O groups Figma
+  components by Storybook folder. **Status:** Done.
+- **Result:**
+  - Bindings, read back from Figma: every fill, stroke, radius and text colour is
+    bound to a variable, and every label uses a Button text style. Nothing was
+    unbound.
+  - Measured against the stories: heights match exactly (50px default, 33px
+    compact), and Figma's line height matched Chrome's "normal" with no override.
+  - Widths: Figma is 0.8 to 1.3px narrower. Solid is 154.4 against 155.64px,
+    outline 121 against 121.83, compact 98 against 99.06, solid/compact 132 against
+    133.27.
+  - Colours, weights, capitals and corners look the same side by side.
+- **Found:** Chrome adds letter spacing after the last letter, and Figma doesn't. That
+  explains the width difference. Padding wasn't changed to hide it. Logged in GAPS.md.
+
 ---
 
 ## Scope and governance (from the chat about the guide)
