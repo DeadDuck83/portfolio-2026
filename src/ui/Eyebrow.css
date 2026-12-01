@@ -9,3 +9,22 @@
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
+
+/*
+ * The chapter names' line (the `rule` prop), from the Figma Eyebrow: a 0.25px olive
+ * line of 1.4px dashes and 1.5px gaps with round ends, across the whole box. It's a
+ * background, not a border: Chrome draws any border at 1px or more, and a border's
+ * dots can't be set, while this can be as thin as Figma's and takes no space, as
+ * Figma's line doesn't. Each dash is 1.65px and each gap 1.25px, because Figma's
+ * round ends add half the line's width (0.125px) to each end of a dash.
+ */
+.ui-eyebrow--rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-accent) 0 1.65px,
+    transparent 1.65px 2.9px
+  );
+  background-size: 100% 0.25px;
+  background-position: left top;
+  background-repeat: no-repeat;
+}

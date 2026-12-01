@@ -549,6 +549,33 @@ Ran on Nov 30. Chip and Eyebrow are single components (no variants), each with a
 
 **Done when:** `git status` shows nothing left to commit. Step 2 is finished. Your Figma file is a mirror of the code, and when they differ, the code wins.
 
+### After step 19: a change made in Figma
+
+The other direction: you change a component in Figma, and the code follows. The code still wins, so the change isn't real until it's in the code.
+
+**Where:** Terminal 2, then Claude Code.
+
+**Make a branch:**
+
+```bash
+git checkout -b figma-eyebrow
+```
+
+**Paste:** with your Figma link to the component you changed.
+
+```text
+Use the Figma MCP to read the Eyebrow component in <your Figma link to the component>
+Compare it with src/ui/Eyebrow.tsx, src/ui/Eyebrow.css and its story (Storybook MCP). List every difference. Don't change code yet. List every file you would change, and tell me which one I should open to review.
+```
+
+**You'll see:** a table of differences, the files it would change, and questions where the web can't match Figma exactly. Answer them in plain words. Claude Code then changes the code, checks the stories, and updates the Figma component to match.
+
+**Done when:** the story shows the change, the Figma component offers the same choices as Storybook's Controls, and GAPS.md lists anything that couldn't match. Commit with the message `Eyebrow rule from Figma`.
+
+**If not:** if it changed more places than you meant, say where the change belongs. Here, one Figma component became an option used in one place.
+
+Ran on Nov 30. Derek drew a thin dashed olive line along the top of the Figma Eyebrow. The answers: the line is only for the chapter names, and it runs the whole box. So Eyebrow got a `rule` prop, used only in ChapterHeading, and in Figma it became a set with a `rule` variant. The first version, a CSS `dotted` border, looked like close dots in Storybook. The second draws Figma's own numbers as a background, which looks like Figma's dashes. Check the story by eye, not only by the numbers. Nothing else on the page moves. Details are in DECISIONS.md, under "Eyebrow's dashed line", and the differences that remain are in GAPS.md.
+
 ### If the Figma steps go wrong
 
 - **The Figma connection shows failed:** run `/mcp` and reconnect.

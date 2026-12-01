@@ -10,9 +10,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A case-study chapter name, as ChapterHeading shows it. */
+/** A case-study chapter name, as ChapterHeading shows it, with its dashed line. */
 export const ChapterLabel: Story = {
-  args: { children: caseStudies.plmc.context.chapter.label },
+  args: { children: caseStudies.plmc.context.chapter.label, rule: true },
 };
 
 /** The line above a case study's title. */

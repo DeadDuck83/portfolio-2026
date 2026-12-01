@@ -939,6 +939,54 @@ Prompt I, run on 2026-11-30. Read from the Storybook MCP (`docs-show ui-chip`,
 - **Status:** GAPS.md is committed with this move, so Move 19's commit has nothing
   left to do.
 
+## Eyebrow's dashed line (from Figma, after Move 19)
+
+Run on 2026-11-30, on the branch `figma-eyebrow`. The first change to go from Figma
+to code. Derek drew a thin dashed olive line along the top of the Figma Eyebrow.
+Claude Code read it with the Figma MCP, compared it with the code and the Storybook
+MCP, and listed the differences and the files it would change before touching any
+code.
+
+- **Decision:** the line is an option, `rule`, used only for the chapter names
+  (ChapterHeading). The hero's "Case study 04" line and its right-hand eyebrow have
+  none. **Why:** Derek: "Let's just do it on the chapter label for now." The hero's
+  eyebrows sit either side of a solid 46px olive hairline, which a dashed line might
+  compete with. **Status:** Done, in code and Figma.
+- **Decision:** `rule` is a boolean prop that adds the class `ui-eyebrow--rule`, like
+  Button's `ui-button--compact`. In Figma, Eyebrow became a component set with a
+  `rule` variant (false, true), with false as the default, as in code. **Why:** it
+  changes how Eyebrow looks, so it's a variant, as Button's `variant` and `size` are.
+  Derek's component became the `rule=true` variant, so his line, its `color/accent`
+  binding and its dashes are unchanged. **Status:** Done. The Figma review frame shows
+  Chapter Label with the line and Case Study Line without, as the stories do.
+- **Decision:** the line is a repeating gradient using Figma's numbers (0.25px thick,
+  1.4px dashes, 1.5px gaps), not a border. **Why:** the first version was a 0.25px
+  CSS `dotted` border, which Derek had accepted ("Roundup is acceptable. The CSS dot
+  is close enough for this example."). Chrome drew it as 1px dots with 1px gaps, and
+  in Storybook Derek said: "It looks too much like really close dots. It should look
+  like dashes with spaces." Figma's dashes read as dashes because each is about six
+  times longer than the line is thick, and Chrome draws any border at least 1px thick.
+  So six versions were rendered in the story at 1× and 2× and compared with Figma's
+  own export: the dotted border, a dashed border (14 long, heavy dashes), and
+  gradients 1px, 0.5px and 0.25px thick. The 0.25px gradient matched best: at 2×,
+  24 dashes across "Context" against Figma's 23, at the same brightness. **Status:**
+  Done; what's left is in GAPS.md.
+- **Decision:** each dash is 1.65px and each gap 1.25px, keeping Figma's 2.9px
+  rhythm. **Why:** Figma's round ends add half the line's width (0.125px) to each end
+  of a dash. Without that, the dashes came out a little short of Figma's. **Status:**
+  Done.
+- **Decision:** the line runs the whole box, including the 2.6px of letter spacing
+  Chrome adds after the last letter. Figma's stops at the last letter. **Why:** Derek:
+  "let's do it to the end of the box." **Status:** Done; in GAPS.md.
+- **Result:**
+  - A background takes no space, as Figma's line doesn't. In the Eyebrow and
+    ChapterHeading stories, at 1× and 2×, every box and text position is the same as
+    before the line existed. The only pixels that change are the line's one row.
+  - Case Study Line is unchanged.
+  - Types check and all 130 tests pass. Storybook's docs list the `rule` prop.
+  - Descriptions: Eyebrow.tsx's comment (Storybook's description) and the Figma set's
+    description both say when to use `rule`. Each Figma variant has its own line.
+
 ---
 
 ## Scope and governance (from the chat about the guide)
