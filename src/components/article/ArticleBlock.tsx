@@ -1,4 +1,5 @@
-import type { ArticleBlock as Block, MediaType } from '../../data/articles/types';
+import type { ReactNode } from 'react';
+import type { ArticleBlock as Block, MediaType, WayIcon } from '../../data/articles/types';
 import type { Figure } from '../../data/caseStudies/types';
 import Callout from '../../ui/Callout';
 import Aside from '../../ui/Aside';
@@ -22,8 +23,10 @@ const MEDIA_NAME: Record<MediaType, string> = {
  * One block of an article, drawn from the design system where it has a piece:
  * a gotcha or a labelled note is a Callout, a quoted rule or a note for one kind
  * of reader is an Aside, and a media slot without its file yet is a grey
- * PlaceholderFigure saying what goes there. Paragraphs, subheadings, lists (a list
- * of files gets a Markdown file icon per item), tables and to-dos are the article's own (article.css; logged in GAPS.md). Use it
+ * PlaceholderFigure saying what goes there; a gotcha is a Callout with the caution
+ * tone. Paragraphs, subheadings, lists (a list of files gets a Markdown file icon per
+ * item), tables, numbered steps and an accordion (each holding its own blocks),
+ * pictures in a pair and to-dos are the article's own (article.css; logged in GAPS.md). Use it
  * only inside an article page's reading column. Data: one `ArticleBlock` from an
  * article's data file (`src/data/articles/`).
  *
@@ -64,7 +67,11 @@ export default function ArticleBlock({ block }: { block: Block }) {
     case 'gotcha':
     case 'note':
       return (
-        <Callout className={`art-callout art-callout--${block.kind}`} label={block.kind === 'gotcha' ? 'Gotcha' : block.label}>
+        <Callout
+          className={`art-callout art-callout--${block.kind}`}
+          label={block.kind === 'gotcha' ? 'Gotcha' : block.label}
+          tone={block.kind === 'gotcha' ? 'caution' : 'note'}
+        >
           <strong>
             <RichText text={block.title} />
           </strong>{' '}
@@ -171,6 +178,63 @@ export default function ArticleBlock({ block }: { block: Block }) {
           ))}
         </div>
       );
+    case 'steps':
+      return (
+        <ol className="art-steps">
+          {block.steps.map((step, n) => (
+            <li key={step.label} className="art-step">
+              <span className="art-step__num" aria-hidden="true">
+                {String(n + 1).padStart(2, '0')}
+              </span>
+              <h4 className="art-step__title">{step.label}</h4>
+              <ArticleBlocks blocks={step.blocks} />
+            </li>
+          ))}
+        </ol>
+      );
+    case 'accordion':
+      return (
+        <div className="art-accordion">
+          {block.items.map((item) => (
+            <details key={item.title} className="art-acc">
+              <summary className="art-acc__summary">
+                <svg className="art-acc__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  {WAY_ICONS[item.icon]}
+                </svg>
+                <h3 className="art-acc__title">{item.title}</h3>
+                <svg className="art-acc__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3.5 6 L8 10.5 L12.5 6" />
+                </svg>
+              </summary>
+              <div className="art-acc__body">
+                <ArticleBlocks blocks={item.blocks} />
+              </div>
+            </details>
+          ))}
+        </div>
+      );
+    case 'pair':
+      return (
+        <figure className="art-pair">
+          <div className="art-pair__items">
+            {block.items.map((item) => (
+              <div key={item.src} className="art-pair__item">
+                <Label as="span" tone="muted" className="art-pair__tag">
+                  {item.tag}
+                </Label>
+                <a className="art-img-link" href={item.src} target="_blank" rel="noopener">
+                  <img className="art-img" src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+                </a>
+              </div>
+            ))}
+          </div>
+          {block.caption && (
+            <figcaption className="art-figcap">
+              <RichText text={block.caption} />
+            </figcaption>
+          )}
+        </figure>
+      );
     case 'tasks':
       return (
         <ul className="art-tasks">
@@ -186,6 +250,33 @@ export default function ArticleBlock({ block }: { block: Block }) {
   }
 }
 
+/**
+ * A run of blocks, as the article shows them: each gotcha, or a run of gotchas in a
+ * row, goes in one holder (`.art-gotchas`), which a wide screen hangs in the margin
+ * left of the text, beside the block that follows it, and a narrower one keeps in the
+ * flow. One holder per run, so cards in a row stack instead of landing on each other.
+ * Data: a section's blocks, or a step's or an accordion item's.
+ */
+export function ArticleBlocks({ blocks }: { blocks: Block[] }) {
+  const out: ReactNode[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    if (blocks[i].kind !== 'gotcha') {
+      out.push(<ArticleBlock key={i} block={blocks[i]} />);
+      continue;
+    }
+    const start = i;
+    while (blocks[i + 1]?.kind === 'gotcha') i++;
+    out.push(
+      <div key={start} className="art-gotchas">
+        {blocks.slice(start, i + 1).map((g, k) => (
+          <ArticleBlock key={k} block={g} />
+        ))}
+      </div>,
+    );
+  }
+  return <>{out}</>;
+}
+
 /** A grey box for a media slot whose file isn't in yet: what it is, where it comes from, what it shows. */
 function placeholderFor(block: Extract<Block, { kind: 'media' }>): Figure {
   const name = MEDIA_NAME[block.type];
@@ -199,6 +290,27 @@ function placeholderFor(block: Extract<Block, { kind: 'media' }>): Figure {
     caption: { desc: block.text },
   };
 }
+
+/**
+ * The accordion's icons, in the file icon's line style: a component (four diamonds,
+ * Figma's mark for one), a color (a drop), a state (a cursor pressing a button), code.
+ */
+const WAY_ICONS: Record<WayIcon, ReactNode> = {
+  component: <path d="M12 2.9 L15.1 6 L12 9.1 L8.9 6 Z M6 8.9 L9.1 12 L6 15.1 L2.9 12 Z M18 8.9 L21.1 12 L18 15.1 L14.9 12 Z M12 14.9 L15.1 18 L12 21.1 L8.9 18 Z" />,
+  color: (
+    <>
+      <path d="M12 3 C12 3 5.5 10.4 5.5 14.6 A6.5 6.5 0 0 0 18.5 14.6 C18.5 10.4 12 3 12 3 Z" />
+      <path d="M8.9 15.2 A3.2 3.2 0 0 0 12 18.2" />
+    </>
+  ),
+  state: (
+    <>
+      <rect x="2.5" y="4.5" width="15.5" height="9" rx="3" />
+      <path className="art-acc__cursor" d="M12.6 10.6 L12.6 20.6 L15 18.3 L16.9 21.9 L18.7 21 L16.9 17.5 L20.2 17.2 Z" />
+    </>
+  ),
+  code: <path d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M13.6 4.5 L10.4 19.5" />,
+};
 
 /** A Markdown file: a page with its corner folded, the Markdown mark (an M and a down arrow) on it. */
 function MarkdownFileIcon() {

@@ -25,6 +25,23 @@ describe('Callout', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
+  it('is a dashed note by default, with no sign', () => {
+    const { container } = render(<Callout label="TL;DR">Text</Callout>);
+    expect(container.firstElementChild).not.toHaveClass('ui-callout--caution');
+    expect(container.querySelector('svg')).toBeNull();
+  });
+
+  it('draws a caution with a sign hidden from screen readers', () => {
+    const { container } = render(
+      <Callout label="Gotcha" tone="caution">
+        A pushed branch isn't a deployed site.
+      </Callout>,
+    );
+    expect(container.firstElementChild).toHaveClass('ui-callout', 'ui-callout--caution');
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('Gotcha')).toHaveClass('ui-callout__label');
+  });
+
   it('passes className and style through to the box', () => {
     const { container } = render(
       <Callout label="TL;DR" className="extra" style={{ marginTop: '2rem' }}>

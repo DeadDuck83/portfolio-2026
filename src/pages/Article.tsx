@@ -5,7 +5,8 @@ import { useScrollProgress } from '../hooks/useScrollProgress';
 import Grain from '../components/Grain';
 import SiteFooter from '../components/SiteFooter';
 import CaseStudyHeader from '../components/casestudy/CaseStudyHeader';
-import ArticleBlock from '../components/article/ArticleBlock';
+import { ArticleBlocks } from '../components/article/ArticleBlock';
+import ArticleBanner from '../components/article/ArticleBanner';
 import ArticleBulb from '../components/article/ArticleBulb';
 import ArticleGuide from '../components/article/ArticleGuide';
 import RichText from '../components/article/RichText';
@@ -17,7 +18,9 @@ import '../styles/article.css';
  * An article: a long read in one column, rendered from its data file
  * (`src/data/articles/`). Same frame as a case study (its header without the
  * chapter row, the reading-progress line, the case footer), but its own body:
- * numbered sections (the number in the heading, as written), the article's
+ * numbered sections (the number in the heading, as written, or a lead like "In
+ * conclusion" in its place; some on a band of
+ * their own color, some under a picture edge to edge), the article's
  * blocks, optional footnotes, and a guide down the side that marks the section
  * you're in. New articles are new data files.
  */
@@ -61,16 +64,15 @@ export default function Article() {
                 key={section.number}
                 id={`s-${section.number}`}
                 data-chapter={n}
-                className="art-section"
+                className={section.band ? 'art-section art-section--band' : 'art-section'}
                 aria-labelledby={`s-${section.number}-title`}
               >
+                {section.header && <ArticleBanner header={section.header} />}
                 {section.ornament === 'bulb' && <ArticleBulb />}
                 <h2 id={`s-${section.number}-title`} className="art-h2">
-                  <span className="art-h2__num">{section.number}.</span> {section.title}
+                  <span className="art-h2__num">{section.lead ? `${section.lead}:` : `${section.number}.`}</span> {section.title}
                 </h2>
-                {section.blocks.map((block, i) => (
-                  <ArticleBlock key={i} block={block} />
-                ))}
+                <ArticleBlocks blocks={section.blocks} />
               </section>
             ))}
             {article.footnotes && (

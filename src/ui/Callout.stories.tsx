@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { caseStudies } from '../data/caseStudies';
+import { articles } from '../data/articles';
 import Callout from './Callout';
+
+// a real gotcha from "Some Assembly Required" (one with no inline marks)
+const gotcha = articles['some-assembly-required'].sections
+  .flatMap((s) => s.blocks)
+  .find((b) => b.kind === 'gotcha' && b.title.startsWith('the sample files'));
 
 const meta = {
   title: 'UI/Callout',
@@ -30,5 +36,25 @@ export const WithLink: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Show me the images →' }));
     await expect(args.link?.onClick).toHaveBeenCalled();
+  },
+};
+
+/** Caution: a gotcha from "Some Assembly Required", a step the assembly instructions left out. */
+export const Caution: Story = {
+  args: {
+    label: 'Gotcha',
+    tone: 'caution',
+    children:
+      gotcha?.kind === 'gotcha' ? (
+        <>
+          <strong>{gotcha.title}</strong> {gotcha.text}
+        </>
+      ) : null,
+  },
+  play: async ({ canvas, canvasElement }) => {
+    // the sign is decoration: the label says what it is
+    await expect(canvas.getByText('Gotcha')).toBeInTheDocument();
+    await expect(canvas.queryByRole('img')).toBeNull();
+    await expect(canvasElement.querySelector('.ui-callout__sign')).toHaveAttribute('aria-hidden', 'true');
   },
 };

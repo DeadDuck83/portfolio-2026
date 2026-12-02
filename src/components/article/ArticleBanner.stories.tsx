@@ -1,0 +1,49 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
+import { articles } from '../../data/articles';
+import ArticleBanner from './ArticleBanner';
+
+const sections = articles['some-assembly-required'].sections;
+const header = (number: string) => {
+  const found = sections.find((s) => s.number === number)?.header;
+  if (!found) throw new Error(`no header on section ${number}`);
+  return found;
+};
+
+const meta = {
+  title: 'Article/ArticleBanner',
+  component: ArticleBanner,
+  parameters: { layout: 'fullscreen' },
+  // the article's reading column, so the banner reaches back to the edges as it does on the page
+  decorators: [
+    (Story) => (
+      <div className="art" style={{ minHeight: 0 }}>
+        <div className="art-column">
+          <div className="art-read">{Story()}</div>
+        </div>
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof ArticleBanner>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** 3a, the audit: a find-the-components puzzle, line art on the light band. */
+export const Audit: Story = {
+  args: { header: header('3a') },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img')).toHaveAttribute('alt', expect.stringContaining('find-the-components'));
+  },
+};
+
+/** 3b, components: the Component Match game. */
+export const ComponentMatch: Story = { args: { header: header('3b') } };
+
+/** 4, where the human was needed: the robot handing over the Figma gift. */
+export const Gift: Story = {
+  args: { header: header('4') },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('img')).toHaveAttribute('alt', expect.stringContaining('Figma'));
+  },
+};

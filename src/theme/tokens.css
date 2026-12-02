@@ -39,6 +39,8 @@
   --sun-200: #fedb8c;
   --sun-500: #febd05;
 
+  --slate-900: #1e1d25;
+
   --stone-200: #c9c7c2;
   --stone-300: #b0aea9;
   --stone-500: #77746e;
@@ -54,6 +56,7 @@
   /* Semantic: roles, each pointing at a primitive */
   --color-bg: var(--umber-920);
   --color-bg-alt: var(--umber-950);
+  --color-bg-band: var(--slate-900);
   --color-card-active: var(--umber-910);
   --color-card-rest: var(--umber-930);
   --color-text: var(--sand-100);
@@ -67,6 +70,9 @@
   --color-accent-wash: var(--olive-500-a14);
   --color-success: var(--forest-500);
   --color-flag: var(--brick-400);
+  --color-caution: var(--sun-500);
+  --color-surface-light: var(--sand-100);
+  --color-ink-on-light: var(--ink-900);
   --color-placeholder-bg: var(--stone-200);
   --color-placeholder-x: var(--stone-300);
   --color-placeholder-dims: var(--stone-700);

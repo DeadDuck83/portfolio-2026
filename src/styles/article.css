@@ -418,6 +418,279 @@
   outline-offset: 3px;
 }
 
+/* ---- Gotchas: Callout's caution card, out of the text. On a wide screen (1600px
+   and up, where the margin holds a card) the holder hangs in the margin left of the
+   text, beside the block that follows it (it sits at its own place in the flow, so
+   the text keeps its full width). Narrower, the cards stay in the flow. Either way
+   each card slides in from the left as it comes into view. A run of cards shares a
+   holder and stacks. ---- */
+.art-gotchas {
+  margin-top: 1.8rem;
+}
+.art-gotchas > .art-callout {
+  margin: 0;
+}
+.art-gotchas > .art-callout + .art-callout {
+  margin-top: 1.1rem;
+}
+.art-callout--gotcha strong {
+  color: inherit;
+}
+.art-callout--gotcha .art-code {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+/* the margin left of the text: the layout's side margin plus its padding */
+@media (min-width: 1600px) {
+  .art-gotchas {
+    position: absolute;
+    right: calc(100% + 2rem);
+    /* the margin, less the gap to the text and 1.25rem from the window's edge */
+    width: min(18rem, (100vw - var(--layout-max-width)) / 2 + var(--layout-side-pad) - 3.25rem);
+    margin-top: 1.5rem;
+  }
+  .art-gotchas .ui-callout__text {
+    font-size: 0.84rem;
+  }
+}
+/* sliding in, where the browser can tie it to scrolling; with motion off they're just there */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .art-callout--gotcha {
+      animation: art-gotcha-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+@keyframes art-gotcha-in {
+  from {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+}
+
+/* ---- A section on a band of its own color (bgBand), edge to edge, to break up
+   the long read. The band is a box-shadow clipped to the section's height, so it
+   reaches both edges of the window without making anything wider (nothing scrolls
+   sideways). ---- */
+.art-section--band {
+  margin-top: clamp(3rem, 8vh, 5rem);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+  background: var(--color-bg-band);
+  box-shadow: 0 0 0 100vmax var(--color-bg-band);
+  clip-path: inset(0 -100vmax);
+}
+
+/* ---- A section's header picture (ArticleBanner): the whole picture, centered on a
+   light band edge to edge (its white multiplies into the band's color). The section
+   sits in the reading column, so the band reaches back to the window's left edge by
+   the column's offset (the layout's side margin plus its padding). Where the band is
+   wider than the picture, the picture's sides fade into it, so a table or a shape
+   running off its edges doesn't stop in a hard line; on a phone it fills the width,
+   the band takes its height, and it doesn't fade. It passes over the guide as you scroll. Nothing scrolls
+   sideways: .art clips what reaches past the window. ---- */
+.art-banner {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  margin: 0 0 clamp(2.5rem, 6vh, 4rem)
+    calc(-1 * ((100vw - min(100vw, var(--layout-max-width))) / 2 + var(--layout-side-pad)));
+  background: var(--color-surface-light);
+}
+.art-banner > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(220px, 34vw, 540px);
+  margin: 0 auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+@media (min-width: 648px) {
+  .art-banner > img {
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+}
+/* a phone: the picture across the width, the band its own height */
+@media (max-width: 647px) {
+  .art-banner > img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* ---- Numbered steps down a dashed line (the Eyebrow's own dashes): one change
+   followed from where it started to where it landed. Each step holds blocks. ---- */
+.art-steps {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.art-step {
+  position: relative;
+  padding: 0 0 2.6rem 3.4rem;
+}
+.art-step:last-child {
+  padding-bottom: 0;
+}
+.art-step::before {
+  content: '';
+  position: absolute;
+  top: 2.3rem;
+  bottom: 0.5rem;
+  left: 1.05rem;
+  width: 1px;
+  background: repeating-linear-gradient(to bottom, var(--color-accent) 0 4px, transparent 4px 9px);
+}
+.art-step:last-child::before {
+  display: none;
+}
+.art-step__num {
+  position: absolute;
+  top: -0.2rem;
+  left: 0;
+  width: 2.1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--color-accent-bright);
+}
+.art-step__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+.art-step > .art-p:first-of-type {
+  margin-top: 0.6rem;
+}
+@media (max-width: 480px) {
+  .art-step {
+    padding-left: 2.6rem;
+  }
+  .art-step__num {
+    width: 1.7rem;
+    font-size: 1.4rem;
+  }
+  .art-step::before {
+    left: 0.85rem;
+  }
+}
+
+/* ---- An accordion: several ways of doing something, each closed under its title
+   with an icon in a tile. Native <details>, so it opens with a click, Enter or
+   Space, and screen readers hear it as a disclosure. ---- */
+.art-accordion {
+  margin: 1.8rem 0 0;
+  border-top: 1px solid var(--border-hairline-strong);
+}
+.art-acc {
+  border-bottom: 1px solid var(--border-hairline-strong);
+}
+.art-acc__summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.art-acc__summary::-webkit-details-marker {
+  display: none;
+}
+.art-acc__summary:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+.art-acc__icon {
+  flex: none;
+  box-sizing: border-box;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.45rem;
+  border: 1px solid var(--border-accent-soft);
+  border-radius: var(--radius-control);
+  fill: none;
+  stroke: var(--color-accent-bright);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background-color 0.25s ease;
+}
+/* the cursor covers the button's line behind it */
+.art-acc__cursor {
+  fill: var(--color-bg);
+}
+.art-acc[open] .art-acc__icon {
+  background: var(--color-accent-wash);
+}
+.art-acc__title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  transition: color 0.25s ease;
+}
+.art-acc__summary:hover .art-acc__title {
+  color: var(--color-accent-bright);
+}
+.art-acc__chev {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.art-acc[open] .art-acc__chev {
+  transform: rotate(180deg);
+}
+.art-acc__body {
+  padding: 0 0.25rem 1.6rem calc(2.6rem + 1.25rem);
+}
+.art-acc__body > :first-child {
+  margin-top: 0;
+}
+@media (max-width: 480px) {
+  .art-acc__body {
+    padding-left: 0.25rem;
+  }
+}
+
+/* ---- Pictures side by side, each with a small tag ("Before", "After"): two to a
+   row (one alone takes half), stacked on a phone. ---- */
+.art-pair {
+  margin: 1.6rem 0 0;
+}
+.art-pair__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 480px) {
+  .art-pair__items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.art-pair__tag {
+  display: block;
+  margin: 0 0 0.55rem;
+}
+.art-pair .art-img {
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-control);
+}
+
 /* ---- Pictures and videos ---- */
 .art-figure {
   margin: 0;

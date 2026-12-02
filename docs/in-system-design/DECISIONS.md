@@ -1010,7 +1010,7 @@ branch, from `figma-eyebrow`.
   "I don't like the size of the section header numbers. It's too small to figure out
   where you were ... a scrolling guide on the right side that updates you with the
   part you're at." **Status:** Done (wide screens only; on a phone, the headings).
-- **Decision:** the gotchas use Callout as it is. **Why:** Derek: "It's fine that the
+- **Decision (replaced Dec 2: gotchas are Callout's `caution` tone, see "Round two"):** the gotchas use Callout as it is. **Why:** Derek: "It's fine that the
   gotchas reuse the call out. That's a good idea to keep with the design system."
   The body text is 1rem. Derek: "I'm okay with the body text size."
 - **Decision:** Christine Vallaure stays, and her name links to her article. **Why:**
@@ -1205,7 +1205,116 @@ branch, from `figma-eyebrow`.
   the article no longer uses are deleted from `public/` (their sources stay in the
   case-study folder). **Why:** Derek: "That's hard to even understand what that
   means... Keep all of my wording, I'm good with that."
-- **Status:** not committed. No grey slots left.
+- **Status:** shipped Dec 2 (PR #21, merged to `main`). No grey slots left.
+
+### Round two: breaking up the long read (2026-12-02, after launch)
+
+- **Decision:** section 2 ("The setup") sits on a band of its own color, edge to edge:
+  a new `bgBand` role pointing at a new primitive, `slate900` (#1e1d25, the avatar's
+  navy `ink900` at half over `umber950`). The band is a box-shadow clipped to the
+  section, so it reaches both window edges without making anything wider. **Why:**
+  Derek: "swap the background color out. Just to break up the monotony of the site
+  because it's a very long scroll." Of the options tried (a dark olive, a light
+  "paper" band, a navy band, this slate), slate is the one that both reads as a
+  change and keeps grey text above 4.5:1 (`textMuted` 4.64:1). A 14% olive dropped
+  grey text to 4.17:1, and the guide's links float over the band on a wide screen;
+  the paper band would have meant re-theming the diagram, the guide and every piece
+  inside it.
+- **Decision:** a gotcha is a Callout with a new `caution` tone, not the dashed note:
+  a gold caution sign drawn like the bulb (gold plate, navy outline), "Gotcha" in
+  gold, hazard stripes down the left edge, and the text at body size (0.95rem, not
+  0.76rem). On a phone the sign moves up beside the label so the text gets the full
+  width. Gold is a new `caution` role pointing at `sun500`, the bulb's spark. This
+  replaces the earlier "gotchas use Callout as it is" decision; it stays in the
+  design system as a Callout tone, with a story and tests. **Why:** Derek: "The
+  gotchas don't feel like they carry the right weight... maybe we need to add another
+  design or something to make that pop a little bit more."
+- **Decision:** in section 5, "Change one line in Figma" and "Compare before changing
+  anything" are one subsection of three numbered steps down a dashed line: What
+  changed, Where it went, How it updated. Every sentence is Derek's, in its order. The
+  two full-width side-by-sides became three half-width crops of the same frames: the
+  Figma panel in step 1, Storybook before and after side by side in step 3, with one
+  caption (TRIM-LOG.md has the old ones). Slot 13 is retired. New article blocks:
+  `steps` (each step holds blocks) and `pair` (tagged pictures side by side, stacked
+  on a phone). **Why:** Derek: "it feels very repetitive. I feel like we can make that
+  much more organized and condensed... showing what was changed and where it went and
+  how it updated."
+- **Decision:** sections can open with an illustration edge to edge (`header`,
+  ArticleBanner): isometric line drawings in the style of a reference Derek shared
+  (round navy lines, halftone shading, dotted callouts), on the site's olive
+  (`accentBright`, the band the case studies' FlowStrip uses) with the avatar's navy
+  lines. 3a shows the audit scanning every element; 3b shows the pieces grouped into
+  components. They pass over the guide as you scroll. **Why:** Derek: "The sections
+  need an image header to break up the monotony, maybe even a full width image... I
+  think that would be a good style to hold through the rest of the article."
+- **Decision (Dec 2, later; replaces the float below):** on a wide screen (1600px and
+  up) a gotcha card hangs in the margin left of the text column, out of the text,
+  level with the paragraph it belongs with; the text keeps its full width. Cards in a
+  row share one holder and stack, so they can't land on each other; "one line in
+  Figma is a dozen decisions" moved down to after the list it sums up so it clears
+  the card above it. Checked with no overlaps at 1600, 1680, 1728, 1920 and 2560px.
+  Narrower, the card sits in the flow at the column's width. Everywhere it slides in
+  from the left as it comes into view (a scroll-driven animation, off with motion
+  off; browsers without it just show the card). **Why:** Derek: "they should be
+  literally out of the text column. On mobile... and on smaller screens, they can
+  slide in, but I think this is a good way to break it up on large screens."
+- **Decision (replaced: see above; the card look stays):** a gotcha is a card that floats left
+  beside the text it belongs with: a gold strip with a navy caution sign and
+  "Gotcha", over a cream card in navy text, with an olive slab edge down its left and
+  bottom like the platforms in the drawings. Paragraphs wrap round it; lists,
+  headings, code and notes narrow beside it; pictures, tables, the steps and the
+  accordion start below it. Under 720px it's a full-width card in the flow. Since a
+  float sits beside what follows it, each gotcha moved to just before its text
+  (TRIM-LOG.md lists the moves; no wording changed). New roles: `surfaceLight`
+  (`sand100`) and `inkOnLight` (`ink900`, 11.9:1 on the card, 8.8:1 on the gold).
+  A long gotcha before a wide picture leaves some space beside its paragraph ("you
+  have more colors" is the most). **Why:** Derek: "I still don't like the gotchas.
+  They just don't feel right. Maybe they need to float to the left of the text. Like
+  a card."
+- **Decision:** section 4 opens with Derek's picture (a robot handing him a gift box
+  tagged with the Figma logo), whole, on a cream band (`surfaceLight`) edge to edge;
+  its white multiplies into the band, so there's no white box. A section's `header` is
+  now a drawing (`{ svg }`) or a picture file (`{ src, alt, width, height }`).
+  The picture as supplied gave Derek three hands; the third, armless one (the lower
+  far-left hand) is painted out, its outline removed where it only met the background
+  and kept where it edges the other hand, the background refilled from its
+  surroundings (`tools/remove-extra-hand.py` in the case-study folder; the fixed
+  full-size file is `article/build-shots/robot-gift-two-arms.png`). **Why:** Derek:
+  "Here's an image for section 4," then "the guy has 3 arms. Are you able to remove
+  one of the arms?"
+- **Decision:** 3b's header is Derek's Component Match picture (a memory game of
+  matching component cards, Derek at a laptop, the robot pointing at a match), not
+  the isometric drawing; the drawing's file is gone from the repo (the generator in
+  the case-study folder can remake it). Where the light band is wider than a picture,
+  the picture's sides fade into it (5%), so the table and background shape that run
+  off its edges don't stop in a hard line; a phone shows it full width, unfaded.
+  Then 3a's header became Derek's picture too, a hand-drawn find-the-components
+  puzzle (`audit-workspace.jpg`), so the isometric drawings are retired and a header
+  is always a picture file (ArticleBanner lost its drawing variant). Its lettering
+  is misspelled in places ("Butten", "Teggle syitns", "Checkkox", "Drepdown Pield",
+  "Text inpat", "Hamburger nema", "Toast nottication", "Broken copobonent", and on the
+  board and the to-do list); flagged to Derek, who sent a new version without the
+  labels (only "Button", "Dropdown", "Design System Audit" and "Audit To-Do"). It's
+  cropped to the drawing (its white sides were 3:1 margin the band already gives),
+  1800 × 710. On a phone every header picture fills the width and the band takes
+  its height, so there's no empty band above and below. **Why:**
+  Derek: "I changed my mind a little bit for 3B. Here is an image of a component
+  matching game. I'm going to update the 3A images as well with something similar."
+- **Decision:** section 6's four ways are an accordion: native `<details>`, each with
+  its title as a subheading, an icon in an olive tile (a component's four diamonds, a
+  color drop, a cursor pressing a button, code) and a chevron; all closed at first.
+  **Why:** Derek: "the 4 ways to use it... could be an accordion dropdown with an
+  icon."
+- **Decision:** section 7 is the article's conclusion: its heading reads "In
+  conclusion: What I learned along the way" (a section's `lead` stands in for its
+  number in the heading), while the guide keeps "7." so the list of sections still
+  counts. **Why:** Derek: "turn number 7 into a conclusion... keep the number 7 in
+  this article navigation... right now it doesn't feel like there's an ending."
+- **Decision:** the two full-width Eyebrow side-by-sides the steps replaced
+  (`figma-storybook.jpg`, `figma-storybook-before.jpg`) are deleted from `public/`;
+  their sources stay in the case-study folder.
+- **Status:** committed and pushed on `article-some-assembly-required` (Dec 2), in a
+  pull request to `main`; it goes live only when that's merged.
 
 ---
 
