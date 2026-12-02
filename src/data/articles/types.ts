@@ -9,6 +9,9 @@
  */
 export type Rich = string;
 
+/** The icon beside an accordion item: a new component, a color, a state of a component, code. */
+export type WayIcon = 'component' | 'color' | 'state' | 'code';
+
 /** What a media slot will hold once its file is in. */
 export type MediaType = 'video' | 'diagram' | 'screenshot' | 'picture' | 'text' | 'prompt';
 
@@ -69,14 +72,38 @@ export type ArticleBlock =
    * A change to the code, shown file by file: the commit's title, its branch, and
    * each file's path with the code that matters (an excerpt, as written).
    */
-  | { kind: 'change'; title: string; branch: string; files: { path: string; code: string }[] };
+  | { kind: 'change'; title: string; branch: string; files: { path: string; code: string }[] }
+  /**
+   * Numbered steps down a dashed line, each with a short label and its own blocks:
+   * one change followed from where it started to where it landed.
+   */
+  | { kind: 'steps'; steps: { label: string; blocks: ArticleBlock[] }[] }
+  /**
+   * Several ways of doing something, each closed under its title and a small icon;
+   * the reader opens the ones they want. Each holds its own blocks.
+   */
+  | { kind: 'accordion'; items: { title: string; icon: WayIcon; blocks: ArticleBlock[] }[] }
+  /** Pictures side by side, each with a small tag ("Before", "After"), under one caption. */
+  | { kind: 'pair'; items: { src: string; alt: string; width: number; height: number; tag: string }[]; caption?: Rich };
+
+/** A section's header picture: a file in `public/`, with what it shows for screen readers. */
+export type ArticleHeader = { src: string; alt: string; width: number; height: number };
 
 export interface ArticleSection {
   /** As written in the article: "1", "3a". Shown before the title ("1."); also the section's id (`#s-3a`). */
   number: string;
   title: string;
+  /**
+   * Shown in the heading in place of the number, like "In conclusion" ("In
+   * conclusion: What I learned along the way"). The guide keeps the number.
+   */
+  lead?: string;
   /** A drawing beside the heading. `bulb`: a light bulb that lights up as the section comes into view (ArticleBulb). */
   ornament?: 'bulb';
+  /** Set the whole section on a band of its own color (`bgBand`), to break up a long read. */
+  band?: boolean;
+  /** A picture across the top of the section, edge to edge, on a light band (ArticleBanner): a file in `public/`. */
+  header?: ArticleHeader;
   blocks: ArticleBlock[];
 }
 

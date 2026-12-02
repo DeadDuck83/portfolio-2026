@@ -53,6 +53,9 @@ export const primitive = {
   sun200: '#fedb8c',
   sun500: '#febd05',
 
+  // a cool near-black: ink900 half over umber950. Grey text still reads on it (4.6:1)
+  slate900: '#1e1d25',
+
   // neutral greys (image placeholders)
   stone200: '#c9c7c2',
   stone300: '#b0aea9',
@@ -70,6 +73,7 @@ export const primitive = {
 export const colors = {
   bg: primitive.umber920, // page background
   bgAlt: primitive.umber950, // alternating sections
+  bgBand: primitive.slate900, // a section on a band of its own, to break up a long read
   cardActive: primitive.umber910, // slider card, active
   cardRest: primitive.umber930, // slider card, rest
   text: primitive.sand100, // headings, primary text
@@ -83,6 +87,9 @@ export const colors = {
   accentWash: primitive.olive500A14, // outline-button hover fill
   success: primitive.forest500, // "open to work" — soft forest, not neon
   flag: primitive.brick400, // a value that's off: the odd one out in a table, outlined
+  caution: primitive.sun500, // a gotcha: a step the instructions left out (the bulb's gold)
+  surfaceLight: primitive.sand100, // a light surface on the dark page: gotcha cards, a picture's band
+  inkOnLight: primitive.ink900, // text and lines on a light surface or on caution gold (11.9:1, 8.8:1)
   placeholderBg: primitive.stone200, // image placeholder fill
   placeholderX: primitive.stone300, // placeholder corner-to-corner X
   placeholderDims: primitive.stone700, // placeholder pixel dims
