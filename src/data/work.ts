@@ -34,6 +34,8 @@ export interface WorkItem {
   endLabel: string;
   /** Trailing glyph after endLabel: "↗" external, "→" internal, none. */
   endGlyph?: '↗' | '→';
+  /** What it is when it isn't a case study. `article`: its home tile gets a small page icon before the name. */
+  kind?: 'article';
 }
 
 export const work: WorkItem[] = [
@@ -50,6 +52,24 @@ export const work: WorkItem[] = [
     video: { src: '/work/sage-hero-v4.mp4', poster: '/work/sage-hero-v3.jpg', width: 2000, height: 1500 },
     to: '/work/sage',
     endLabel: 'Case study',
+    endGlyph: '→',
+  },
+  {
+    // an article, not a case study: second here, so a phone shows it near the top;
+    // on a wide screen hero.css puts it top right
+    n: '05',
+    title: 'Setting up an AI design system',
+    brand: 'Some Assembly Required',
+    roleTag: 'Article · Design systems',
+    description: 'Figma stays my canvas, the code stays the truth, and an agent carries changes between them.',
+    tags: ['Article', 'Design systems', 'AI', 'Figma'],
+    imageSrc: '/work/some-assembly-required.jpg',
+    imageAlt: 'The Eyebrow component in Figma beside the same Eyebrow in Storybook, each with a dashed line along its top',
+    // the Figma edit, then the line showing up in Storybook (cropped from the article's opening video)
+    video: { src: '/work/some-assembly-required.mp4', poster: '/work/some-assembly-required.jpg', width: 900, height: 562 },
+    to: '/writing/some-assembly-required',
+    kind: 'article',
+    endLabel: 'Article',
     endGlyph: '→',
   },
   {

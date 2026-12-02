@@ -95,46 +95,7 @@
   animation: hxRise 0.9s 0.41s var(--hx-ease) backwards;
 }
 
-/* Same buttons as the contact section: small tracked caps, solid olive for
-   the main action, a hairline outline for the second; 8px corners like the
-   work tiles (tokens.ts `radius.control`). */
-.hx__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 1rem 1.5rem;
-  border: 1px solid rgba(236, 230, 218, 0.15);
-  border-radius: 8px;
-  font-size: 0.74rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #b3a996;
-  background: none;
-  transition:
-    background-color 0.25s var(--hx-ease),
-    color 0.25s var(--hx-ease),
-    transform 0.35s var(--hx-ease);
-}
-.hx__btn:hover {
-  color: #b0b48a;
-  background: rgba(132, 137, 69, 0.14);
-}
-.hx__btn:active {
-  transform: scale(0.97);
-}
-.hx__btn--solid {
-  padding-inline: 1.7rem;
-  border-color: #848945;
-  font-weight: 700;
-  color: #17140f;
-  background: #848945;
-}
-.hx__btn--solid:hover {
-  border-color: #9da767;
-  color: #17140f;
-  background: #9da767;
-}
+/* The buttons are the shared Button (src/ui/Button.css). */
 
 /* takes the column's spare height; the avatar tile grows into it */
 .hx__foot {
@@ -390,59 +351,43 @@
 }
 
 /*
- * Fill: a 2×2 block at least as tall as the name column, so there is no empty
+ * Fill: a block of tiles at least as tall as the name column, so there is no empty
  * band under it and no notches; the stagger lives in the seams.
  *
- * The bottom two tiles (Parker & Ace, PLMC: still images) always show their
- * whole image: each is sized to the image's own shape (1199 × 731) at its
- * column's width. The left column is a little wider, so its bottom tile is
- * taller and the right column's seam sits lower: the right column still
- * reads as dropped, and both columns end on one line. The top two (Sage,
- * Bexa: cover videos made with their key content in the middle) take the
- * rest and crop with cover. They never get squashed past a wide letterbox:
- * if the screen is too short for that, the block grows and the page scrolls
- * a little instead.
+ * Five tiles in two columns, 5 : 4 (Derek, 2026-12-01): Sage over Bexa on the
+ * left, the article over Parker & Ace over PLMC on the right. Six rows: the left
+ * column's two tiles take three each and the right column's three take two each,
+ * so the seams never line up and the block still reads as staggered. Every tile
+ * crops its cover to fill its slot. The block fills the screen's height, unless
+ * that's too short, then it's just tall enough and the page scrolls a little.
  */
 @media (min-width: 1181px) {
   .hx__work {
     min-height: 100svh;
-    /* the grid's width, for the rows below (cqw) */
-    container-type: inline-size;
   }
   .hx__grid {
-    --seam: 8px;
-    --img-ar: calc(1199 / 731);
-    /* column widths: 5 : 4 */
-    --w1: calc((100cqw - var(--seam)) * 5 / 9);
-    --w2: calc((100cqw - var(--seam)) * 4 / 9);
-    /* the screen's height (as before), unless that's too short for the rows'
-       minimums, then just tall enough: a definite height, so the top row is
-       always exactly the rest and never sized by the videos */
     height: max(
       calc(100svh - clamp(1.25rem, 4vh, 2.25rem) - var(--hx-pad)),
-      calc(34rem - clamp(1.25rem, 4vh, 2.25rem) - var(--hx-pad)),
-      calc(var(--w1) / 1.75 + var(--w1) / var(--img-ar) + var(--seam))
+      calc(34rem - clamp(1.25rem, 4vh, 2.25rem) - var(--hx-pad))
     );
     grid-template-columns: 5fr 4fr;
-    grid-template-rows:
-      /* top: the rest (the height above keeps it from going wider than 1.75 : 1) */
-      minmax(0, 1fr)
-      /* the stagger: left bottom tile's height less the right one's */
-      calc(var(--w1) / var(--img-ar) - var(--w2) / var(--img-ar) - var(--seam))
-      /* right bottom tile: its image's shape */
-      calc(var(--w2) / var(--img-ar));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
   }
+  /* the order in src/data/work.ts: Sage, the article, Bexa, Parker & Ace, PLMC */
   .tile:nth-child(1) {
-    grid-area: 1 / 1 / 2 / 2;
+    grid-area: 1 / 1 / 4 / 2;
   }
   .tile:nth-child(2) {
     grid-area: 1 / 2 / 3 / 3;
   }
   .tile:nth-child(3) {
-    grid-area: 2 / 1 / 4 / 2;
+    grid-area: 4 / 1 / 7 / 2;
   }
   .tile:nth-child(4) {
-    grid-area: 3 / 2 / 4 / 3;
+    grid-area: 3 / 2 / 5 / 3;
+  }
+  .tile:nth-child(5) {
+    grid-area: 5 / 2 / 7 / 3;
   }
   .tile__media {
     height: 100%;
@@ -499,6 +444,25 @@
   font-weight: 600;
   letter-spacing: -0.005em;
   color: #fffaf0;
+}
+/* an article among the case studies: a small page icon before its name */
+.tile__kind {
+  display: inline-block;
+  width: 0.82em;
+  height: auto;
+  margin-right: 0.5em;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
+}
+/* its title (shown on hover) lines up with the name, not the icon: the icon's
+   width and gap, 1.32em of the name's 1.02rem */
+.tile__brand:has(.tile__kind) + .tile__title {
+  padding-left: 1.35rem;
 }
 .tile__title {
   grid-column: 1;
@@ -661,7 +625,6 @@
 :root[data-motion='off'] .hx .tile__pic,
 :root[data-motion='off'] .hx .tile__title,
 :root[data-motion='off'] .hx .tile__go,
-:root[data-motion='off'] .hx__btn,
 :root[data-motion='off'] .hx-avatar,
 :root[data-motion='off'] .hx-avatar__go {
   transform: none !important;

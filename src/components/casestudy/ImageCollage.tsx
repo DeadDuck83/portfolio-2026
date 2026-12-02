@@ -3,11 +3,20 @@ import type { Figure } from '../../data/caseStudies/types';
 import { isVideoFigure } from '../../data/caseStudies/figures';
 import { useMotionOff } from '../../lib/motion';
 import { border, colors, fonts, weights } from '../../theme/tokens';
+import Button from '../../ui/Button';
+import Label from '../../ui/Label';
 
 /**
- * Full-viewport collage of case-study images with captions.
- * Click media to open a fill-screen lightbox; Escape backs out
- * (lightbox first, then collage). Backdrop / Close also dismiss.
+ * Every image in a case study at once, in columns with their captions, over the
+ * whole window. Clicking an image opens it full size; Escape backs out (the full-size
+ * view first, then the collage), and Close or the backdrop also closes. Focus starts
+ * on Close; in the full-size view it stays inside the view, and goes back to the
+ * image when the view closes. Open it from the TL;DR Callout's link ("Show me the
+ * images →"), only when the case study has images. Data: a `title` (the case study's name line,
+ * `caseStudy.eyebrowRight`), the `figures` that have an image
+ * (`collectCaseStudyImages(caseStudy)`), and `onClose`.
+ *
+ * @import import ImageCollage from '../components/casestudy/ImageCollage';
  */
 export default function ImageCollage({
   title,
@@ -20,27 +29,38 @@ export default function ImageCollage({
 }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  // the image that opened the full-size view, to go back to when it closes
+  const openerRef = useRef<HTMLElement | null>(null);
   const [lightbox, setLightbox] = useState<Figure | null>(null);
 
+  // once, as it opens: the page behind stops scrolling, and focus starts on Close.
+  // (Not again when the full-size view opens: that would take focus from it.)
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (lightbox) {
-        setLightbox(null);
-        return;
-      }
-      onClose();
-    };
-    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
     };
+  }, []);
+
+  // Escape backs out: the full-size view first, then the collage
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (lightbox) setLightbox(null);
+      else onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [onClose, lightbox]);
+
+  // when the full-size view closes, focus goes back to the image that opened it
+  useEffect(() => {
+    if (lightbox) return;
+    openerRef.current?.focus();
+    openerRef.current = null;
+  }, [lightbox]);
 
   return (
     <div
@@ -81,17 +101,7 @@ export default function ImageCollage({
           }}
         >
           <div>
-            <div
-              style={{
-                fontSize: '0.62rem',
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: colors.accentBright,
-                marginBottom: '0.35rem',
-              }}
-            >
-              Image collage
-            </div>
+            <Label style={{ marginBottom: '0.35rem' }}>Image collage</Label>
             <h2
               id={titleId}
               style={{
@@ -106,34 +116,16 @@ export default function ImageCollage({
               {title}
             </h2>
           </div>
-          <button
+          <Button
             ref={closeRef}
-            type="button"
+            variant="outline"
+            size="compact"
             onClick={onClose}
             aria-label="Close image collage"
-            style={{
-              flex: '0 0 auto',
-              fontFamily: fonts.text,
-              fontSize: '0.7rem',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: colors.textBody,
-              background: 'none',
-              border: `1px solid ${border.hairlineStronger}`,
-              padding: '0.7rem 1rem',
-              cursor: 'pointer',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = colors.accentTint;
-              e.currentTarget.style.borderColor = border.accentMed;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = colors.textBody;
-              e.currentTarget.style.borderColor = border.hairlineStronger;
-            }}
+            style={{ flex: '0 0 auto' }}
           >
             Close
-          </button>
+          </Button>
         </header>
 
         <div
@@ -147,7 +139,10 @@ export default function ImageCollage({
             <CollageItem
               key={`${fig.src}-${fig.placeholder}`}
               figure={fig}
-              onOpen={() => setLightbox(fig)}
+              onOpen={(opener) => {
+                openerRef.current = opener;
+                setLightbox(fig);
+              }}
             />
           ))}
         </div>
@@ -254,7 +249,7 @@ function LoopVideo({
   );
 }
 
-function CollageItem({ figure, onOpen }: { figure: Figure; onOpen: () => void }) {
+function CollageItem({ figure, onOpen }: { figure: Figure; onOpen: (opener: HTMLElement) => void }) {
   const cap = figure.caption;
   const label = figure.alt ?? figure.innerLabel;
   const video = isVideoFigure(figure);
@@ -268,7 +263,7 @@ function CollageItem({ figure, onOpen }: { figure: Figure; onOpen: () => void })
     >
       <button
         type="button"
-        onClick={onOpen}
+        onClick={(e) => onOpen(e.currentTarget)}
         aria-label={video ? `Play larger: ${label}` : `View larger: ${label}`}
         style={{
           display: 'block',
@@ -286,17 +281,7 @@ function CollageItem({ figure, onOpen }: { figure: Figure; onOpen: () => void })
       {(cap?.tag || cap?.lead || cap?.desc || figure.innerLabel) && (
         <figcaption style={{ marginTop: '0.75rem' }}>
           {cap?.tag && (
-            <div
-              style={{
-                fontSize: '0.6rem',
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                color: colors.accentBright,
-                marginBottom: '0.35rem',
-              }}
-            >
-              {cap.tag}
-            </div>
+            <Label style={{ marginBottom: '0.35rem' }}>{cap.tag}</Label>
           )}
           {cap?.lead ? (
             <div
@@ -342,7 +327,11 @@ function CollageItem({ figure, onOpen }: { figure: Figure; onOpen: () => void })
   );
 }
 
+/** A stop in the full-size view's Tab loop: it takes no space and can't be seen. */
+const FOCUS_STOP: CSSProperties = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' };
+
 function Lightbox({ figure, onClose }: { figure: Figure; onClose: () => void }) {
+  const viewRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const label = figure.alt ?? figure.innerLabel;
 
@@ -350,8 +339,15 @@ function Lightbox({ figure, onClose }: { figure: Figure; onClose: () => void }) 
     closeRef.current?.focus();
   }, []);
 
+  // focus stays inside the view: an invisible stop before its controls and one after
+  // them send Tab and Shift+Tab round to the other end (Close, or a video's controls)
+  const controls = () => [...(viewRef.current?.querySelectorAll<HTMLElement>('button, video[controls]') ?? [])];
+  const toFirst = () => controls()[0]?.focus();
+  const toLast = () => controls()[controls().length - 1]?.focus();
+
   return (
     <div
+      ref={viewRef}
       role="dialog"
       aria-modal="true"
       aria-label={label}
@@ -366,6 +362,7 @@ function Lightbox({ figure, onClose }: { figure: Figure; onClose: () => void }) 
       }}
       onClick={onClose}
     >
+      <span tabIndex={0} onFocus={toLast} style={FOCUS_STOP} />
       <div
         style={{
           display: 'flex',
@@ -373,25 +370,9 @@ function Lightbox({ figure, onClose }: { figure: Figure; onClose: () => void }) 
           marginBottom: '0.6rem',
         }}
       >
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close full-size media"
-          style={{
-            fontFamily: fonts.text,
-            fontSize: '0.7rem',
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            color: colors.textBody,
-            background: 'none',
-            border: `1px solid ${border.hairlineStronger}`,
-            padding: '0.65rem 0.95rem',
-            cursor: 'pointer',
-          }}
-        >
+        <Button ref={closeRef} variant="outline" size="compact" onClick={onClose} aria-label="Close full-size media">
           Close
-        </button>
+        </Button>
       </div>
       <div
         style={{
@@ -421,6 +402,7 @@ function Lightbox({ figure, onClose }: { figure: Figure; onClose: () => void }) 
           {figure.caption.desc}
         </p>
       )}
+      <span tabIndex={0} onFocus={toFirst} style={FOCUS_STOP} />
     </div>
   );
 }

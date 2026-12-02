@@ -20,7 +20,7 @@ const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
  */
 export default function PageTransition({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const enterFrom = pathname.startsWith('/work') ? 'slideInRight' : 'slideInLeft';
+  const enterFrom = pathname.startsWith('/work') || pathname.startsWith('/writing') ? 'slideInRight' : 'slideInLeft';
   return (
     <div style={{ overflowX: 'clip' }}>
       {/*

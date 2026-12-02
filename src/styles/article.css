@@ -1,0 +1,650 @@
+/*
+ * The article page (src/pages/Article.tsx, src/components/article/): a long read in
+ * one column. Tokens only (tokens.css variables). What the design system already has
+ * is used as is (Eyebrow, Callout, Aside, Label, PlaceholderFigure); the rest is the
+ * article's own and is logged in GAPS.md: body text styles, lists, the table, inline
+ * code and the to-do marker.
+ */
+.art {
+  position: relative;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  /* clip, not hidden: keeps the sticky header anchored to the window */
+  overflow-x: clip;
+}
+
+/* reading progress, as on a case study */
+.art-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 80;
+}
+
+/* ---- Title ---- */
+.art-hero {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(4rem, 12vh, 8.5rem) var(--layout-side-pad) clamp(2rem, 5vh, 3.5rem);
+  animation: floatIn 0.8s ease both;
+}
+.art-hero__eyebrows {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
+}
+.art-hero__line {
+  flex: 0 0 46px;
+  height: 1px;
+  background: var(--color-accent);
+}
+.art-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+}
+/* the case study title's size (the Display text style) */
+.art-title__lead {
+  display: block;
+  font-size: clamp(3rem, 8.5vw, 7.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+/* the section heading's size (the Heading text style) */
+.art-title__rest {
+  display: block;
+  max-width: 30ch;
+  margin-top: 0.6rem;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  line-height: 1.15;
+  color: var(--color-accent-bright);
+}
+
+/* ---- The reading column: on the title's left edge, a comfortable line long;
+   on a wide screen, the guide beside it ---- */
+.art-column {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-side-pad) clamp(4rem, 10vh, 7rem);
+}
+.art-read {
+  max-width: 46rem;
+  min-width: 0;
+}
+.art-section {
+  padding-top: clamp(3rem, 8vh, 5rem);
+  scroll-margin-top: 90px;
+}
+.art-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  line-height: 1.15;
+}
+.art-h2__num {
+  color: var(--color-accent-bright);
+}
+.art-h3 {
+  margin: 2.4rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+.art-p {
+  margin: 1.1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+.art strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* links in the text: accent, underlined, with the site's focus ring */
+.art-link {
+  color: var(--color-accent-tint);
+  text-decoration: underline;
+  text-decoration-color: var(--border-accent-med);
+  text-underline-offset: 0.2em;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+.art-link:hover {
+  color: var(--color-accent-bright);
+  text-decoration-color: currentColor;
+}
+.art-link:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+/* lists: the case studies' em-dash olive for bullets, olive numerals */
+.art-list {
+  margin: 1.1rem 0 0;
+  padding-left: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+.art-list li + li {
+  margin-top: 0.55rem;
+}
+.art-list:not(.art-list--ordered) {
+  list-style: '—  ';
+}
+.art-list li::marker {
+  color: var(--color-accent);
+}
+/* a list of files: a Markdown file icon leads each item in place of the dash
+   (drawn by hand; GAPS.md). Both classes, to outrank the dash rule above. */
+.art-list.art-list--files {
+  list-style: none;
+  padding-left: 0;
+}
+.art-list--files li {
+  position: relative;
+  padding-left: 2.65rem;
+}
+/* each file is its own short paragraph: a little more air between them */
+.art-list--files li + li {
+  margin-top: 1.15rem;
+}
+.art-file-icon {
+  position: absolute;
+  left: 0;
+  /* centred on the first line (1.75 line height) */
+  top: -0.18rem;
+  width: 1.75rem;
+  height: auto;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the Markdown mark, a touch heavier than the page so it reads at this size */
+.art-file-icon__mark {
+  stroke-width: 1.6;
+}
+
+/* inline code: a monospace stack the site has no token for (GAPS.md) */
+.art-code {
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: 4px;
+  background: var(--color-bg-alt);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  color: var(--color-accent-tint);
+  overflow-wrap: anywhere;
+}
+
+/* design-system pieces in the article: spacing only */
+.art-callout,
+.art-rule,
+.art-aside,
+.art-media,
+.art-table-wrap {
+  margin: 1.8rem 0 0;
+}
+/* a flagged value in a table (bold in the data): one that differs from the rest,
+   outlined in red so it's found at a glance. The negative margin (padding plus
+   border) keeps its text lined up with the column and its row no taller. */
+.art-table strong {
+  display: inline-block;
+  margin: calc(-0.22rem - 1.5px) calc(-0.5rem - 1.5px);
+  padding: 0.22rem 0.5rem;
+  white-space: nowrap;
+  border: 1.5px solid var(--color-flag);
+  border-radius: var(--radius-control);
+  font-weight: inherit;
+}
+.art-rule__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--color-text);
+}
+.art-rule__by,
+.art-aside__text {
+  margin: 0.8rem 0 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+.art-rule__by {
+  color: var(--color-text-muted);
+}
+
+/* the table: header row in the Label's small caps, hairline rows */
+.art-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  color: var(--color-text-body);
+}
+.art-table th,
+.art-table td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--border-hairline-strong);
+  text-align: left;
+  vertical-align: top;
+}
+.art-table thead th {
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.art-table tbody th {
+  font-weight: 600;
+  color: var(--color-text);
+}
+/* on a narrow phone the table tightens up to fit, rather than scroll sideways */
+@media (max-width: 400px) {
+  .art-table {
+    font-size: 0.8rem;
+  }
+  .art-table th,
+  .art-table td {
+    padding-right: 0.55rem;
+  }
+}
+/* the narrowest phones: a little smaller again, and snugger flag boxes */
+@media (max-width: 360px) {
+  .art-table {
+    font-size: 0.74rem;
+  }
+  .art-table th,
+  .art-table td {
+    padding-right: 0.4rem;
+  }
+  .art-table strong {
+    margin: calc(-0.18rem - 1.5px) calc(-0.3rem - 1.5px);
+    padding: 0.18rem 0.3rem;
+  }
+}
+
+/* to-dos: the author's blanks, impossible to miss */
+.art-todo {
+  padding: 0.1em 0.45em;
+  border: 1px dashed var(--color-accent-bright);
+  border-radius: 4px;
+  background: var(--color-accent-wash);
+  color: var(--color-accent-tint);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.art-todo__tag {
+  white-space: nowrap;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.art-tasks {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.art-tasks li + li {
+  margin-top: 0.6rem;
+}
+
+/* ---- A change to the code: the commit, then each file's excerpt ---- */
+.art-change {
+  margin-top: 1.8rem;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--color-bg-alt);
+}
+.art-change__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border-hairline-strong);
+}
+.art-change__title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+.art-file {
+  margin: 0;
+}
+.art-file + .art-file {
+  border-top: 1px solid var(--border-hairline);
+}
+.art-file__path {
+  padding: 0.8rem 1.1rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+/* long lines wrap rather than scroll: nothing on a phone scrolls sideways */
+.art-pre {
+  margin: 0;
+  padding: 0.6rem 1.1rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+}
+.art-pre:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: -2px;
+}
+
+/* ---- The footnote after the last section ---- */
+.art-footnote {
+  margin-top: clamp(3rem, 8vh, 5rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-hairline-strong);
+}
+.art-footnote__note + .art-footnote__note {
+  margin-top: 1.6rem;
+}
+.art-footnote__text {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+/* ---- The guide: the sections down the side, the one you're in marked.
+   On the page it shows only on a wide screen, beside the reading column. ---- */
+.art-column > .art-guide {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .art-column {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(12rem, 16rem);
+    justify-content: space-between;
+    column-gap: 4rem;
+    align-items: start;
+  }
+  .art-column > .art-guide {
+    display: block;
+    position: sticky;
+    /* below the sticky header */
+    top: 6.5rem;
+    margin-top: clamp(3rem, 8vh, 5rem);
+  }
+}
+.art-guide__list {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.art-guide__link {
+  display: block;
+  padding: 0.42rem 0 0.42rem 0.9rem;
+  border-left: 2px solid var(--border-hairline-strong);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.art-guide__num {
+  color: var(--color-accent);
+}
+.art-guide__link:hover {
+  color: var(--color-accent-bright);
+}
+.art-guide__link[aria-current] {
+  border-left-color: var(--color-accent-bright);
+  color: var(--color-text);
+}
+.art-guide__link:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+/* ---- Pictures and videos ---- */
+.art-figure {
+  margin: 0;
+}
+.art-video,
+.art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-bg-alt);
+}
+.art-figcap {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ---- Snippets to copy: a prompt or a command's output ---- */
+.art-snippet {
+  margin: 1.8rem 0 0;
+  border: 1px solid var(--border-hairline-strong);
+  background: var(--color-bg-alt);
+}
+.art-snippet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.8rem 0.6rem 1.1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.art-pre--wrap {
+  padding-top: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* several snippets under one disclosure */
+.art-snippets {
+  margin-top: 1.8rem;
+}
+.art-snippets__summary {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--color-accent-tint);
+  list-style: none;
+}
+.art-snippets__summary::-webkit-details-marker {
+  display: none;
+}
+.art-snippets__summary::before {
+  content: '+ ';
+  color: var(--color-accent);
+}
+.art-snippets[open] > .art-snippets__summary::before {
+  content: '− ';
+}
+.art-snippets__summary:hover {
+  color: var(--color-accent-bright);
+}
+.art-snippets__summary:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+.art-snippets > .art-snippet:first-of-type {
+  margin-top: 1rem;
+}
+
+/* ---- Diagrams, inline SVG ---- */
+/* a diagram shrinks to the column's width: nothing on a phone scrolls sideways */
+.art-svg > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* the diagrams stop their own animations under reduced motion; Pause motion does the rest */
+:root[data-motion='off'] .art-svg .mover {
+  display: none;
+}
+
+/* a picture is a link to itself, full size */
+.art-img-link {
+  display: block;
+  cursor: zoom-in;
+}
+.art-img-link:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+/* ---- The light bulb (ArticleBulb): drawn like Derek's avatar (navy outlines, flat
+   fills, golden sparks; the drawing-* tokens). Beside a section's heading it
+   slides in unlit, flickers on, then the sparkles pop in, once.
+   Narrow: it floats at the heading's right and comes in from the right. Wide (the
+   margin can hold it): it sits left of the heading and comes in from the left. ---- */
+.art-section {
+  position: relative;
+}
+.art-bulb {
+  --bulb-from: 3.5rem;
+  float: right;
+  width: 5rem;
+  margin: -0.6rem 0 0.4rem 1rem;
+  opacity: 0;
+}
+@media (min-width: 1400px) {
+  .art-bulb {
+    --bulb-from: -4rem;
+    float: none;
+    position: absolute;
+    top: calc(clamp(3rem, 8vh, 5rem) - 1.8rem);
+    right: calc(100% + 1.75rem);
+    width: 7.5rem;
+    margin: 0;
+  }
+}
+/* the margin grows with the window: so can the bulb */
+@media (min-width: 1520px) {
+  .art-bulb {
+    top: calc(clamp(3rem, 8vh, 5rem) - 2.4rem);
+    width: 9.5rem;
+  }
+}
+.art-bulb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-bulb__glass {
+  stroke: var(--color-drawing-line);
+  stroke-width: 4.5;
+}
+.art-bulb__glass--off {
+  fill: var(--color-text-muted);
+}
+.art-bulb__glass-core {
+  stop-color: var(--color-text);
+}
+.art-bulb__glass-edge {
+  stop-color: var(--color-drawing-glow);
+}
+.art-bulb__shine {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 4;
+}
+.art-bulb__filament--off,
+.art-bulb__filament--on {
+  fill: none;
+  stroke-width: 3.5;
+}
+.art-bulb__filament--off {
+  stroke: var(--color-drawing-line);
+}
+.art-bulb__filament--on {
+  stroke: var(--color-drawing-spark);
+}
+.art-bulb__base path {
+  fill: var(--color-text-body);
+  stroke: var(--color-drawing-line);
+  stroke-width: 4.5;
+}
+.art-bulb__base .art-bulb__thread {
+  fill: none;
+  stroke-width: 3.5;
+}
+.art-bulb__base .art-bulb__tip {
+  fill: var(--color-drawing-line);
+}
+.art-bulb__spark {
+  fill: none;
+  stroke: var(--color-drawing-spark);
+  stroke-width: 5;
+}
+.art-bulb__sparkle,
+.art-bulb__dot {
+  fill: var(--color-drawing-spark);
+}
+.art-bulb__sparks {
+  transform-box: view-box;
+  transform-origin: 80px 80px;
+}
+.art-bulb__on,
+.art-bulb__sparks {
+  opacity: 0;
+}
+.art-bulb[data-lit='true'] {
+  animation: art-bulb-in 1s cubic-bezier(0.33, 0.55, 0.3, 1) both;
+}
+.art-bulb[data-lit='true'] .art-bulb__on {
+  animation: art-bulb-flicker 1.2s linear 0.95s both;
+}
+.art-bulb[data-lit='true'] .art-bulb__sparks {
+  animation: art-bulb-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 1.85s both;
+}
+@keyframes art-bulb-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--bulb-from)) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* an old bulb catching: a few stutters, then it holds */
+@keyframes art-bulb-flicker {
+  0% { opacity: 0; }
+  6% { opacity: 0.8; }
+  10% { opacity: 0.1; }
+  17% { opacity: 0.65; }
+  21% { opacity: 0.15; }
+  32% { opacity: 0.95; }
+  38% { opacity: 0.5; }
+  52%, 100% { opacity: 1; }
+}
+@keyframes art-bulb-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

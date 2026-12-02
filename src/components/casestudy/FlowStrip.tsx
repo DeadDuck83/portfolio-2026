@@ -4,6 +4,7 @@ import type { Brand, FlowDevice, ProductFlow } from '../../data/caseStudies/type
 import { motionOff } from '../../lib/motion';
 import { colors, fonts, weights } from '../../theme/tokens';
 import styles from './flowStrip.module.css';
+import Label from '../../ui/Label';
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -18,9 +19,16 @@ const SCREEN_AR: Record<FlowDevice, number> = {
 };
 
 /**
- * The finished product, first: one card per flow on a strip that runs off the
- * right edge. Scroll it sideways (trackpad or touch); click a card to see every
- * screen in that flow.
+ * The finished product, first: one card per flow on a full-width band in the
+ * product's colour, running off the right edge. Scroll it sideways (trackpad, touch
+ * or the ← → buttons); click a card to see every screen in that flow. Two variants,
+ * picked by the data: Screens (bare phone screens rising from a line) when no flow
+ * has a `frame`, and Devices (each flow's whole device picture floating on the band,
+ * with a soft glow) when they do. Use it at the end of a case study's hero, in place
+ * of the hero figure. Data: `caseStudy.flows` (`ProductFlow[]`) and
+ * `caseStudy.brand`; without a brand the band is the portfolio's olive.
+ *
+ * @import import FlowStrip from '../components/casestudy/FlowStrip';
  */
 export default function FlowStrip({ flows, brand }: { flows: ProductFlow[]; brand?: Brand }) {
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -276,9 +284,10 @@ function FlowViewer({
     >
       <div className={styles.bar}>
         <div className={styles.barText}>
-          <span className={styles.eyebrow}>
+          {/* .counter: hidden on very short screens (flowStrip.module.css) */}
+          <Label tone="muted" as="span" className={styles.counter}>
             Flow {num(index)} / {num(last)}
-          </span>
+          </Label>
           <h2 id={titleId} className={styles.viewTitle} style={{ fontFamily: fonts.display, fontWeight: weights.display }}>
             {f.title}
             <span style={{ color: colors.accent }}>.</span>

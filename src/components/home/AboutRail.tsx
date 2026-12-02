@@ -4,6 +4,9 @@ import { track } from '../../lib/analytics';
 import { useGuideFocus } from '../../lib/guide';
 import { motionOff, subscribeMotion } from '../../lib/motion';
 import { border, colors, fonts, layout } from '../../theme/tokens';
+import Button from '../../ui/Button';
+import CellGrid from '../../ui/CellGrid';
+import Chip from '../../ui/Chip';
 import CompanyPopover from './CompanyPopover';
 import { createSquares, type SquaresController } from './aboutRailSquares';
 import '../../styles/about-rail.css';
@@ -301,7 +304,9 @@ export default function AboutRail() {
               <p className="about-rail__lede">{c.body}</p>
               <ul className="about-rail__tags" aria-label="Skills">
                 {c.tags.map((t) => (
-                  <li key={t}>{t}</li>
+                  <Chip as="li" key={t}>
+                    {t}
+                  </Chip>
                 ))}
               </ul>
             </li>
@@ -314,14 +319,14 @@ export default function AboutRail() {
           {aboutToday.titleLead} <em>{aboutToday.titleEm}</em>
         </h3>
         <p className="about-rail__lede">{aboutToday.body}</p>
-        <dl className="about-rail__stats">
+        <CellGrid as="dl" className="about-rail__stats">
           {aboutToday.stats.map((s) => (
             <div key={s.label} className="about-rail__stat">
               <dt>{s.big}</dt>
               <dd>{s.label}</dd>
             </div>
           ))}
-        </dl>
+        </CellGrid>
         <SkillsButton />
       </div>
     </section>
@@ -338,9 +343,9 @@ function SkillsButton() {
   }, []);
   return (
     <>
-      <button
+      <Button
         ref={btnRef}
-        type="button"
+        variant="outline"
         className="about-rail__btn"
         aria-haspopup="dialog"
         onClick={() => {
@@ -349,7 +354,7 @@ function SkillsButton() {
         }}
       >
         View my skills
-      </button>
+      </Button>
       {open && (
         <Suspense fallback={null}>
           <SkillsView onClose={close} />

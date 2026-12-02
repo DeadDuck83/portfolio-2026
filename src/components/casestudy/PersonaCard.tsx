@@ -1,16 +1,20 @@
 import type { Persona } from '../../data/caseStudies/types';
 import { colors, fonts, weights } from '../../theme/tokens';
+import Label from '../../ui/Label';
 
 /**
- * A persona cell in the 02 Users grid: label, serif name, italic subtitle, and
- * three em-dash needs. Rendered inside a 1px-gap grid that draws its own lines.
+ * One user in a case study's Users chapter: a Label, the user's name in the display
+ * face, an italic subtitle, and their needs, each after an em dash. Use two side by
+ * side inside a CellGrid (`min="300px"`), which draws the lines between them; the
+ * card draws none of its own. Data: a `Persona` (`label`, `name`, `subtitle`, three
+ * `needs`), from `caseStudy.users.personas`.
+ *
+ * @import import PersonaCard from '../components/casestudy/PersonaCard';
  */
 export default function PersonaCard({ persona }: { persona: Persona }) {
   return (
     <div style={{ background: colors.bg, padding: 'clamp(1.6rem, 3.5vw, 2.4rem)' }}>
-      <div style={{ fontSize: '0.62rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: colors.accentBright }}>
-        {persona.label}
-      </div>
+      <Label>{persona.label}</Label>
       <div style={{ fontFamily: fonts.display, fontWeight: weights.display, fontSize: 'clamp(1.5rem, 3vw, 2rem)', marginTop: '0.9rem' }}>
         {persona.name}
       </div>
@@ -19,7 +23,7 @@ export default function PersonaCard({ persona }: { persona: Persona }) {
           fontFamily: fonts.text,
           fontStyle: 'italic',
           fontSize: '1rem',
-          color: colors.textFaint,
+          color: colors.textMuted,
           marginTop: '0.3rem',
         }}
       >

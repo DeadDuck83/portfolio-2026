@@ -1,29 +1,26 @@
 import type { ChapterMeta } from '../../data/caseStudies/types';
 import { colors, fonts } from '../../theme/tokens';
+import Eyebrow from '../../ui/Eyebrow';
 
 /**
- * Chapter heading: uppercase label and an italic subtitle, baseline-aligned in
- * a wrapping row. No numerals: the order speaks for itself.
+ * The heading at the top of each chapter of a case study: the chapter's name as an
+ * Eyebrow with its dashed line (`rule`), and an italic subtitle on the same
+ * baseline, in a row that wraps on a narrow screen. No numerals: the order speaks
+ * for itself. Use it once per chapter, first thing in the section. Data: a
+ * `ChapterMeta` (`label`, `subtitle`), such as `caseStudy.process.chapter`.
+ *
+ * @import import ChapterHeading from '../components/casestudy/ChapterHeading';
  */
 export default function ChapterHeading({ meta }: { meta: ChapterMeta }) {
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.4rem', flexWrap: 'wrap' }}>
-      <span
-        style={{
-          fontSize: '0.68rem',
-          letterSpacing: '0.24em',
-          textTransform: 'uppercase',
-          color: colors.textMuted,
-        }}
-      >
-        {meta.label}
-      </span>
+      <Eyebrow rule>{meta.label}</Eyebrow>
       <span
         style={{
           fontFamily: fonts.text,
           fontStyle: 'italic',
           fontSize: '1.05rem',
-          color: colors.textFaint,
+          color: colors.textMuted,
         }}
       >
         {meta.subtitle}

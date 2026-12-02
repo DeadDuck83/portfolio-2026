@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { border, colors, fonts, radius } from '../../theme/tokens';
+import { border, colors, fonts } from '../../theme/tokens';
+import Button from '../../ui/Button';
+import Label from '../../ui/Label';
 
 /** Fixed scatter transforms per chip (rotation + offset), from the reference. */
 const SCATTER = [
@@ -13,10 +15,15 @@ const SCATTER = [
 ];
 
 /**
- * The 01 Context interactive panel: scattered data-source chips with a
- * "Tidy it up →" button that animates them to an aligned, accent-bordered
- * state (0.8s spring, 60ms stagger) and swaps the caption. Toggles back with
- * "← Scatter it again".
+ * The interactive panel beside the text in a case study's Context chapter: the
+ * problem's pieces as scattered tags, and a "Tidy it up →" toggle (Button, with
+ * `aria-pressed`) that lines them up, turns them accent (0.8s, 60ms apart) and swaps
+ * the caption. "← Scatter it again" undoes it. Use it once, to show the mess the
+ * project started from. Data: from `caseStudy.context`: `panelLabel`, the `chips`
+ * (up to seven have their own scatter; more repeat the pattern), `captionBefore`
+ * and `captionAfter`.
+ *
+ * @import import ContextPanel from '../components/casestudy/ContextPanel';
  */
 export default function ContextPanel({
   panelLabel,
@@ -33,16 +40,7 @@ export default function ContextPanel({
 
   return (
     <div style={{ border: `1px solid ${border.hairlineStrong}`, padding: 'clamp(1.4rem, 3vw, 2.2rem)' }}>
-      <div
-        style={{
-          fontSize: '0.62rem',
-          letterSpacing: '0.18em',
-          textTransform: 'uppercase',
-          color: colors.textFaint,
-        }}
-      >
-        {panelLabel}
-      </div>
+      <Label tone="muted">{panelLabel}</Label>
 
       <div
         style={{
@@ -89,31 +87,15 @@ export default function ContextPanel({
           flexWrap: 'wrap',
         }}
       >
-        <button
-          onClick={() => setHerded((h) => !h)}
-          style={{
-            background: 'none',
-            border: `1px solid ${border.accentStrong}`,
-            borderRadius: radius.control,
-            color: colors.accentTint,
-            fontFamily: fonts.text,
-            fontSize: '0.66rem',
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            padding: '0.6rem 1rem',
-            cursor: 'pointer',
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(132,137,69,0.14)')}
-          onMouseLeave={(e) => (e.currentTarget.style.background = 'none')}
-        >
+        <Button variant="outline" size="compact" aria-pressed={herded} onClick={() => setHerded((h) => !h)}>
           {herded ? '← Scatter it again' : 'Tidy it up →'}
-        </button>
+        </Button>
         <span
           style={{
             fontFamily: fonts.text,
             fontStyle: 'italic',
             fontSize: '0.95rem',
-            color: colors.textFaint,
+            color: colors.textMuted,
           }}
         >
           {herded ? captionAfter : captionBefore}
