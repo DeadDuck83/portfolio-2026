@@ -45,6 +45,14 @@ export const primitive = {
 
   forest500: '#5a9a6e',
 
+  // a warm brick red, for flags (5:1 on the page background)
+  brick400: '#e0604f',
+
+  // drawings: taken from Derek's illustrated avatar (its outline, its yellow, its sparks)
+  ink900: '#25263b',
+  sun200: '#fedb8c',
+  sun500: '#febd05',
+
   // neutral greys (image placeholders)
   stone200: '#c9c7c2',
   stone300: '#b0aea9',
@@ -74,11 +82,15 @@ export const colors = {
   accentTint: primitive.olive300, // active nav, outlined-CTA text
   accentWash: primitive.olive500A14, // outline-button hover fill
   success: primitive.forest500, // "open to work" — soft forest, not neon
+  flag: primitive.brick400, // a value that's off: the odd one out in a table, outlined
   placeholderBg: primitive.stone200, // image placeholder fill
   placeholderX: primitive.stone300, // placeholder corner-to-corner X
   placeholderDims: primitive.stone700, // placeholder pixel dims
   placeholderLabel: primitive.stone500, // placeholder labels
   buttonTextOnAccent: primitive.umber940, // solid CTA label
+  drawingLine: primitive.ink900, // illustrations: outlines, the avatar's navy
+  drawingGlow: primitive.sun200, // illustrations: a lit bulb's glass
+  drawingSpark: primitive.sun500, // illustrations: sparks, a lit filament
 } as const;
 
 /**

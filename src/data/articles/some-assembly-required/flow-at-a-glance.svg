@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="flow-title flow-desc" class="isd-flow">
+  <title id="flow-title">The In-System Design flow at a glance</title>
+  <desc id="flow-desc">Six steps in order: 1 Code, components and tokens. 2 Storybook, whose agent add-on reads them. 3 Rules, a file the agent follows. 4 Figma, a library built from the code. 5 Branches, one prototype per branch. 6 Review, where you check and then merge.</desc>
+  <style>
+    .isd-flow {
+      --f-bg: var(--color-bg, #1a1712);
+      --f-card: var(--color-card-rest, #181510);
+      --f-card-on: var(--color-card-active, #1d1912);
+      --f-line: var(--sand-100-a12, rgba(236,230,218,0.12));
+      --f-text: var(--color-text, #ece6da);
+      --f-muted: var(--color-text-muted, #8f8674);
+      --f-accent: var(--color-accent, #848945);
+      --f-accent-bright: var(--color-accent-bright, #9da767);
+    }
+    .isd-flow .bg { fill: var(--f-bg); }
+    .isd-flow .track { fill: none; stroke: var(--f-accent); stroke-width: 1.5; stroke-dasharray: 6 6; stroke-linecap: round; opacity: .7; animation: isd-flow-dash 1.6s linear infinite; }
+    .isd-flow .card { fill: var(--f-card); stroke: var(--f-line); stroke-width: 1; animation: isd-flow-card 12s ease-in-out infinite; }
+    .isd-flow .num { font: 600 12px 'Host Grotesk', system-ui, sans-serif; letter-spacing: .16em; fill: var(--f-accent); }
+    .isd-flow .rule { stroke: var(--f-accent); stroke-width: 1; stroke-dasharray: 2 2.5; }
+    .isd-flow .name { font: 800 28px 'Big Shoulders', 'Arial Narrow', sans-serif; letter-spacing: .02em; fill: var(--f-text); text-transform: uppercase; }
+    .isd-flow .sub { font: 400 15px 'Host Grotesk', system-ui, sans-serif; fill: var(--f-muted); }
+    .isd-flow .dot { fill: var(--f-accent-bright); }
+    .isd-flow .halo { fill: var(--f-accent); opacity: .25; }
+    .isd-flow .s2 .card { animation-delay: 2s; }
+    .isd-flow .s3 .card { animation-delay: 4s; }
+    .isd-flow .s4 .card { animation-delay: 6s; }
+    .isd-flow .s5 .card { animation-delay: 8s; }
+    .isd-flow .s6 .card { animation-delay: 10s; }
+    @keyframes isd-flow-dash { to { stroke-dashoffset: -24; } }
+    @keyframes isd-flow-card {
+      0%, 14% { fill: var(--f-card-on); stroke: var(--f-accent); }
+      24%, 100% { fill: var(--f-card); stroke: var(--f-line); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .isd-flow .track, .isd-flow .card { animation: none; }
+      .isd-flow .mover { display: none; }
+    }
+  </style>
+
+  <rect class="bg" width="960" height="440" rx="0"/>
+
+  <!-- The path runs through each card's centre; cards are drawn on top, so only the links between them show. -->
+  <path id="isd-flow-path" class="track" d="M170 110 H480 H790 V330 H480 H170"/>
+
+  <g class="mover">
+    <circle class="halo" r="9"/>
+    <circle class="dot" r="4"/>
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;0.2123;0.4247;0.5753;0.7877;1;1"
+      keyTimes="0;0.1667;0.3333;0.5;0.6667;0.8333;1">
+      <mpath href="#isd-flow-path"/>
+    </animateMotion>
+  </g>
+
+  <g class="s1">
+    <rect class="card" x="40" y="45" width="260" height="130" rx="6"/>
+    <line class="rule" x1="64" y1="72" x2="104" y2="72"/>
+    <text class="num" x="64" y="90">01</text>
+    <text class="name" x="64" y="124">Code</text>
+    <text class="sub" x="64" y="150">Components and tokens</text>
+  </g>
+  <g class="s2">
+    <rect class="card" x="350" y="45" width="260" height="130" rx="6"/>
+    <line class="rule" x1="374" y1="72" x2="414" y2="72"/>
+    <text class="num" x="374" y="90">02</text>
+    <text class="name" x="374" y="124">Storybook</text>
+    <text class="sub" x="374" y="150">Its agent add-on reads them</text>
+  </g>
+  <g class="s3">
+    <rect class="card" x="660" y="45" width="260" height="130" rx="6"/>
+    <line class="rule" x1="684" y1="72" x2="724" y2="72"/>
+    <text class="num" x="684" y="90">03</text>
+    <text class="name" x="684" y="124">Rules</text>
+    <text class="sub" x="684" y="150">A file the agent follows</text>
+  </g>
+  <g class="s4">
+    <rect class="card" x="660" y="265" width="260" height="130" rx="6"/>
+    <line class="rule" x1="684" y1="292" x2="724" y2="292"/>
+    <text class="num" x="684" y="310">04</text>
+    <text class="name" x="684" y="344">Figma</text>
+    <text class="sub" x="684" y="370">A library built from code</text>
+  </g>
+  <g class="s5">
+    <rect class="card" x="350" y="265" width="260" height="130" rx="6"/>
+    <line class="rule" x1="374" y1="292" x2="414" y2="292"/>
+    <text class="num" x="374" y="310">05</text>
+    <text class="name" x="374" y="344">Branches</text>
+    <text class="sub" x="374" y="370">One prototype per branch</text>
+  </g>
+  <g class="s6">
+    <rect class="card" x="40" y="265" width="260" height="130" rx="6"/>
+    <line class="rule" x1="64" y1="292" x2="104" y2="292"/>
+    <text class="num" x="64" y="310">06</text>
+    <text class="name" x="64" y="344">Review</text>
+    <text class="sub" x="64" y="370">You check, then merge</text>
+  </g>
+</svg>

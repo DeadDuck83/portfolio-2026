@@ -32,6 +32,13 @@
 
   --forest-500: #5a9a6e;
 
+  --brick-400: #e0604f;
+
+  --ink-900: #25263b;
+
+  --sun-200: #fedb8c;
+  --sun-500: #febd05;
+
   --stone-200: #c9c7c2;
   --stone-300: #b0aea9;
   --stone-500: #77746e;
@@ -59,11 +66,15 @@
   --color-accent-tint: var(--olive-300);
   --color-accent-wash: var(--olive-500-a14);
   --color-success: var(--forest-500);
+  --color-flag: var(--brick-400);
   --color-placeholder-bg: var(--stone-200);
   --color-placeholder-x: var(--stone-300);
   --color-placeholder-dims: var(--stone-700);
   --color-placeholder-label: var(--stone-500);
   --color-button-text-on-accent: var(--umber-940);
+  --color-drawing-line: var(--ink-900);
+  --color-drawing-glow: var(--sun-200);
+  --color-drawing-spark: var(--sun-500);
 
   --border-hairline: var(--sand-100-a08);
   --border-hairline-strong: var(--sand-100-a10);

@@ -987,6 +987,226 @@ code.
   - Descriptions: Eyebrow.tsx's comment (Storybook's description) and the Figma set's
     description both say when to use `rule`. Each Figma variant has its own line.
 
+## Article: "Some Assembly Required" (2026-12-01, branch `article-some-assembly-required`)
+
+The article came from Claude Docs as a hand-off (`portfolio-2026-case-study/handoff/`):
+the text, two diagrams, and a HANDOFF.md with its rules and media map. Built on its own
+branch, from `figma-eyebrow`.
+
+- **Decision:** an article template, not a case study. Its address is
+  `/writing/:slug`, rendered from a data file in `src/data/articles/`, so another
+  article is a new data file. **Why:** Derek: "It's definitely not a case study ...
+  It's kind of a exploration ... more like an article ... an article template.
+  Assuming I make more of these." **Status:** Done.
+- **Decision:** Derek's wording stays as he wrote it.
+  - A script compares the page with the Markdown word for word (0 differences).
+  - The typos Derek approved are fixed: a double space, "Design System",
+    "colour", "one off".
+  - "Censored moments" stays. Derek: "that was mostly a joke on me cursing."
+
+  **Status:** Done.
+- **Decision:** each section number sits in its heading, as written ("1. …"), and a
+  guide down the right-hand side marks the section you're reading. **Why:** Derek:
+  "I don't like the size of the section header numbers. It's too small to figure out
+  where you were ... a scrolling guide on the right side that updates you with the
+  part you're at." **Status:** Done (wide screens only; on a phone, the headings).
+- **Decision:** the gotchas use Callout as it is. **Why:** Derek: "It's fine that the
+  gotchas reuse the call out. That's a good idea to keep with the design system."
+  The body text is 1rem. Derek: "I'm okay with the body text size."
+- **Decision:** Christine Vallaure stays, and her name links to her article. **Why:**
+  Claude advised keeping the credit, since her rule is quoted. Derek: "Let's leave
+  Christine in there, but. Mostly just link it to her article of design systems."
+  The thank-you line goes. Section 6 becomes a short "What's next" footnote about a
+  Figma plugin, drafted from what Derek said.
+- **Decision:** Eyebrow's dashed line is at least 0.5px. On a standard (1×) screen it's
+  now 0.5px. High-resolution screens keep Figma's 0.25px: at 2× the label is 0 px
+  different. **Why:** the article says "I chose 0.5px as the minimum width"
+  (Derek's words for the blank), so the code makes it true. Derek let Claude decide
+  how ("have you answer whatever sounds right"). **Status:** Done
+  (`src/ui/Eyebrow.css`; GAPS.md's Figma row updated).
+- **Decision:** the pull-request blank becomes the change itself. It's a code block
+  of the "Eyebrow rule from Figma" commit, with the three excerpts Derek pasted
+  (Eyebrow.css, Eyebrow.tsx, ChapterHeading.tsx). **Why:** Derek: "recreate one
+  based on what I give you."
+- **Decision:** the prompts Derek ran become copyable snippets, not screenshots.
+  - The four Figma-library prompts and the compare prompt are copied from the
+    Nov 30 session, with each Figma link replaced by a placeholder.
+  - The connection check is `claude mcp list`'s two lines. The recording never
+    showed `/mcp`, so these are real output from running it now.
+
+  **Why:** Derek: "turn some of those screenshots into text snippets for people to
+  use ... as well as establishing some of the prompts that I used."
+- **Decision:** nothing in `public/` shows Derek's folders, and nothing is blurred.
+  The videos are cropped to the Figma window (and, in library-build, the Storybook
+  parts to the same size around the docs), so the terminal is out of frame. The
+  few frames where the screen slides past the terminal are cut, so each switch to
+  Figma is a straight cut to the settled screen. The Figma stills are Derek's own
+  screenshots, paired with Claude Code's words as text. **Why:** Derek: "I'd rather
+  them not know, All of my directories". A first version blurred the terminal and
+  the slides instead. Derek: "Honestly, I had the 1st video with the whole section
+  blurred out. Annoying ... when you go back, the whole screen is blurred out, so I
+  can't even see the comparison view of the figma screen."
+- **Decision:** both diagrams are inline SVG, as the hand-off asked, so their
+  animation, hover and keyboard focus work. On every re-render, React rewrote the
+  SVG, which restarted flow-at-a-glance's moving dot; the markup object is now kept
+  stable. "Components and tokens" also wraps onto two lines to fit its card. On a phone,
+  each diagram scrolls sideways at 600px wide rather than shrinking its text
+  (replaced Dec 2: nothing scrolls sideways on a phone; see below).
+  Pause motion stops the dot too, not only the system setting. The article page
+  loads on its own, when it's opened, so the home page's bundle doesn't grow.
+- **Decision:** the article is a fifth tile on the home page. On a wide screen it's
+  two columns, Sage over Bexa on the left, and the article over Parker & Ace over
+  PLMC on the right. **Why:** Derek: "I like option two, but the top left should be
+  sage, the bottom Left should be Bexa. The top right should be the article."
+  - The tile rests on the Eyebrow in Figma with the coded Eyebrow on a card. The
+    Eyebrow alone "looks funny".
+  - Its video, played on hover, is the Figma edit with the line then showing up in
+    Storybook.
+- **Decision:** sections 3a and 3b use the build's own captures from the case-study
+  folder (steps 2 to 21): the branch, the two token layers and their test,
+  Storybook's sample stories, the labels contact sheet, the 47-card contact sheet, a
+  before/after/diff, the hover bug, the focus-ring check, a story against its page
+  block, and the focus-ring fix. Slot 3's Claude Code answer was never captured, so
+  the question was asked again in a fresh session on Dec 1 and the real answer is
+  shown as text, marked as asked again. Three Button shots were left out because
+  they show Derek's email. Pictures open full size. **Why:** Derek: "Specifically
+  for step 3 A and B, the build, I think that would be really essential."
+- **Decision:** "Who owns what" (slot 18) is Derek's own FigJam map of how the work
+  flows, redrawn as an SVG in the FigJam board's style, in place of the
+  who-owns-what diagram from the hand-off. It runs as one vertical column: Single
+  Run (set up once) ends in the core files, marked "Kept current after every
+  change", and The work is done is a loop, with Deploy feeding back into "Tickets
+  come in here" ("More tickets come in"). One step is added, "Edits in Figma;
+  Claude Code compares and updates the code", so it matches section 5's round
+  trip, and its note "Claude Code updates the core files" points back up to them.
+  Typos fixed with Derek's OK. A first version kept the board's side-by-side rows,
+  stacked; Derek: "it looks like it's not balanced correctly. Let's format
+  everything to be in more of a vertical format," and "It's missing the part, where
+  the work is sort of, like once it's done, more tickets come in here. That's sort
+  of a loop." Its colors are
+  FigJam's (board grey, salmon stickies, teal side boxes), not site tokens, on
+  purpose; logged in GAPS.md. Built by `handoff/make-how-the-work-flows.py` in the
+  case-study folder. **Why:** Derek: "I never really liked the who owns what flow.
+  It doesn't feel right to me," and "let's stick with the fig jam board style. And
+  you can recreate that to be more appropriate sized and look sharper."
+- **Decision:** slot 12 (the stroke settings, clip1-2600) is dropped. Derek: "Im not
+  sure what a good image would be for the clip-1-2600.jpg would actually be. Seems not
+  needed." The other slots keep their hand-off numbers, so the article test now
+  checks that slots are in order rather than that they have no gaps.
+- **Decision:** under the compare image (slot 13), a picture of the Eyebrow in Figma
+  beside the same Eyebrow in Storybook. **Why:** Derek asked for "screenshots of both
+  the Figma and the Storybook display ... side by side," taken from the videos, and
+  then: "that could go batter under the "compare" image". Both halves are frames
+  from the full-size recordings behind the hook video (clip1 at 26:34.2, Figma at
+  1016%; clip5 at 1:16.3, Storybook at 100%), cropped to the canvas only, so no
+  terminal, folder or browser bar shows. The Eyebrow is the same width in both:
+  Storybook stays at its recorded size and Figma is scaled down to match, with a
+  light sharpen on the Storybook half for the video's softness. Made by
+  `article/build-shots/figma-storybook.html` in the case-study folder.
+- **Decision:** section 2 says plainly that Christine's series was the inspiration and
+  that the tedious parts are what Derek ran into on his own site, not a criticism of
+  her flow. A new paragraph sits just before "One confession before we start", and
+  "The guide I started from" now says it was written for this site, not part of her
+  series. **Why:** Derek: "I really want to make sure that people don't think I'm
+  judging her, um, structure as difficult or convoluted. I just want to make sure
+  that they know that it was so interesting to me that I thought I had to try it.
+  And I found out some of the more tedious tasks along the way."
+- **Decision:** "her two-part series" is now "her three-part series", linked to Part 1.
+  Christine calls it "In-System Design: a three-part series" on all three posts (Oct
+  27, Nov 3 and Nov 10); the "In-System Design flow" link stays on Part 3. **Why:**
+  Derek: "It is a 3 part series."
+- **Decision:** section 2 gets a hand-drawn light bulb beside its heading
+  (ArticleBulb, set by `ornament: 'bulb'` on the section). When the section scrolls
+  into view it slides in from the side, flickers on like an old bulb, then puts out
+  its rays, once. With motion off it's simply there, lit. On a wide screen (1400px
+  and up) it sits in the margin left of the heading, larger from 1520px; narrower,
+  it floats at the heading's right and comes in from the right. It's drawn in the
+  site's tokens, so it lights olive-white, not the yellow of Derek's sketch; a
+  yellow would need a new token. **Why:** Derek: "I also thought it might be fun to
+  have a little light bulb come in from the side and light, like an old school
+  halogen bulb when it got to that part of the article."
+- **Decision:** a light trim, after a critique (29 desktop screens, 26 media, each point
+  made 3 to 7 times). Derek chose: light trim; for designers copying the flow, so the
+  install gotchas, the branch-naming note, the setup snippets and every prompt stay; the
+  recipe shape, finished result first; the 11 labels as a real table. Cut: 18 repeated or
+  story sentences, 12 pictures and snippets (grey slots 15, 16 and 17 won't be shot).
+  Moved: "The files that keep it running" up to section 2, the hover-bug picture to
+  section 4, the commit block up to its own subsection. The hook's poster is now the
+  finished result. Every cut is listed, with the files from before, in
+  `handoff/before-trim/` in the case-study folder. Result: about 23 desktop screens, 14
+  media. **Why:** Derek: "It feels very long, if I'm being honest," and "I like the
+  concept of, The recipe where you see the end product up front and then all the steps
+  to get there."
+- **Decision:** the bulb is redrawn in the style of Derek's new illustrated avatar: bold
+  navy outlines over flat fills, a pale yellow blob behind, golden sparks, and the
+  four-point sparkles from his sketch. Unlit it's a grey bulb; lit, the glass warms to
+  cream and yellow, the filament turns gold, then the blob and sparkles pop in. Its
+  colours are three new tokens taken from the avatar (`ink900` #25263b, `sun200`
+  #fedb8c, `sun500` #febd05, as the roles `drawingLine`, `drawingGlow` and
+  `drawingSpark`), so the yellow is the avatar's, not invented. The Figma library
+  doesn't have them yet (GAPS.md). **Why:** Derek: "For the light bulb, I have a
+  slightly different design direction ... the 2nd one is the updated design for the
+  avatar that I'm going to use. They should be similar if possible."
+- **Decision:** the yellow blob behind the bulb is gone; the bulb and its sparkles
+  stand on the page's own background. The glass still warms to the avatar's yellow.
+  **Why:** Derek: "The background of the light looks weird. Maybe remove it. That
+  weird, uh, vector thing in the background."
+- **Decision:** the list of files in section 2 (CLAUDE.md, GUIDE.md, DECISIONS.md,
+  GAPS.md) leads each item with a small Markdown file icon instead of the olive dash:
+  a page with a folded corner and the Markdown mark (M and a down arrow), in the
+  accent. It's a list option (`marker: 'file'`), so other lists keep their dashes.
+  The design system has no icons, so it's drawn by hand (GAPS.md). The icon is 1.75rem
+  wide, no dash beside it, with a little more space between the items than other lists
+  get. **Why:** Derek: "Make these into icons that represent MD files instead of little
+  dashes," then "make it 30% larger and remove the hyphen, it's not needed anymore. Also
+  add a little bit of space between each one of the paragraphs."
+- **Decision:** in the 11-labels table, the values that differ are outlined in a red,
+  rounded box instead of set in bold, and the caption says "Values outlined in red".
+  The red is a new token, `flag` (`brick400`, #e0604f), 5:1 on the page background,
+  since the system had no red. **Why:** Derek: "people are just going to glance over
+  this and not really quite get the correlation right away."
+- **Decision:** on the home page, the article's tile has a small page icon (a page
+  with lines of text) before its name, so it reads as an article among the case
+  studies. The case-study tiles don't change: it's a `kind: 'article'` on the work
+  item. Screen readers hear "Article" before the name. On hover, its title lines up
+  with the name, not the icon. **Why:** Derek: "I don't want to change the case
+  studies. I just want to call out the article a little bit so maybe... There's like
+  an article icon in the, in the tile or something subtle."
+- **Decision:** the article gets two closing sections and a second footnote. Section 6,
+  "Four other ways to use it", walks through four hypothetical runs of the same loop
+  (a new component, a brand color change, a new state for an existing component, a
+  change that starts in code) as short numbered steps, no screenshots, and says they
+  weren't recorded. Section 7, "What I learned along the way", has Derek's two
+  learnings (it took longer than expected; most designers would find the setup a lot
+  of work, system designers not) and two suggested from the build (the cleanup paid
+  off on its own; the job became reviewing and deciding). "Would I do it again?" is a
+  footnote above "What's next", so `footnote` became `footnotes`, a list. **Why:**
+  Derek: "I also want to add in some kind of learnings along the way, because I think
+  that's important," and "it would be fun to put like 3 or 4 case studies in how to
+  use the integration... it doesn't have to be screenshots."
+- **Decision:** nothing in the article scrolls sideways on a phone. The diagrams shrink
+  to the column's width (the workflow map's text gets small on a phone, about 6px),
+  code in the change block wraps instead of scrolling, and the tables tighten their
+  text and padding under 400px and again under 360px. The diagrams and the code
+  aren't keyboard stops anymore, since there's nothing to scroll. Checked at 320,
+  360, 390 and 430px. **Why:** Derek: "Never allow side scroll on phones. Shrink it
+  if it needs to be. Fitting within the screen."
+- **Decision:** slot 13 is a "before" picture on the same layout as the Figma and
+  Storybook side-by-side under it: Figma unchanged, Storybook with the line as tight
+  dots, the bug that needed fixing. The recordings caught those dots on CONTEXT, not
+  EYEBROW, so the Storybook half is the after frame with its dashes replaced by dots
+  at the recording's size, spacing and colour, scaled to this zoom; its caption says
+  it's recreated. The picture under it now starts "After the fix". **Why:** Derek:
+  "recreate the issue we initially saw... make it the exact same proportions as the
+  image on the bottom, just the incorrect stroke."
+- **Decision:** "The other eight all came from my one line" became "The other eight
+  were all caused by the one dashed line I'd added in Figma. Here are the main ones:",
+  since five are listed. Derek's other wording stays as he wrote it. The nine pictures
+  the article no longer uses are deleted from `public/` (their sources stay in the
+  case-study folder). **Why:** Derek: "That's hard to even understand what that
+  means... Keep all of my wording, I'm good with that."
+- **Status:** not committed. No grey slots left.
+
 ---
 
 ## Scope and governance (from the chat about the guide)

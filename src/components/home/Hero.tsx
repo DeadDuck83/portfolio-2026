@@ -1,6 +1,6 @@
 /*
  * THESIS: The work is the hero. Name and title own a fixed column; the four
- * case studies fill the rest of the first viewport. Refuses the statement
+ * case studies and the article fill the rest of the first viewport. Refuses the statement
  * headline + paragraph + CTA pair with the work two sections down.
  * OWN-WORLD: Warm near-black, bone text, one olive dot. A big two-line name in
  * Big Shoulders 800, Host Grotesk for everything else, no tracked caps, no
@@ -10,8 +10,9 @@
  * Systems Designer) and sees the proof (four products). One click opens a
  * case study.
  * FIRST VIEWPORT: Left ~22rem column: name, title, one short line, Get in touch
- * / About me; avatar invite and links at its foot. Right: 2×2 flush grid that
- * fills the viewport height; the seams are offset so it still reads staggered.
+ * / About me; avatar invite and links at its foot. Right: five tiles in two
+ * columns (two left, three right) that fill the viewport height; the seams are
+ * offset so it still reads staggered.
  * Phone: name block, then the tiles.
  * FORM: Mayank Kinger's work-first split (Derek pinned it). Signature motion:
  * a rack focus. Tiles pull into focus as they arrive, and hovering one throws
@@ -123,6 +124,21 @@ function trackWorkItem(item: WorkItem, position: number) {
   track('WorkItemClick', { projectId, position, source: 'hero-grid' });
 }
 
+/**
+ * Marks an article among the case studies: a page with its corner folded and
+ * lines of text, in the name's colour. Screen readers hear "Article" before the
+ * name. Hand-drawn (GAPS.md).
+ */
+function ArticleIcon() {
+  return (
+    <svg className="tile__kind" viewBox="0 0 20 24" role="img" aria-label="Article" focusable="false">
+      <path d="M3.5 1.5 H12.5 L17 6 V22.5 H3.5 Z" />
+      <path d="M12.5 1.5 V6 H17" />
+      <path d="M6.5 11 H14 M6.5 14.5 H14 M6.5 18 H11" />
+    </svg>
+  );
+}
+
 function Tile({ item, position, eager }: { item: WorkItem; position: number; eager: boolean }) {
   const onClick = () => trackWorkItem(item, position);
 
@@ -148,7 +164,10 @@ function Tile({ item, position, eager }: { item: WorkItem; position: number; eag
         )}
       </span>
       <span className="tile__cap">
-        <span className="tile__brand">{item.brand}</span>
+        <span className="tile__brand">
+          {item.kind === 'article' && <ArticleIcon />}
+          {item.brand}
+        </span>
         <span className="tile__title">{item.title}</span>
         <span className="tile__go" aria-hidden="true">
           →

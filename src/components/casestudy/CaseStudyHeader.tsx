@@ -74,48 +74,51 @@ export default function CaseStudyHeader({
         </nav>
       </div>
 
-      <nav style={{ borderTop: `1px solid ${border.hairlineFaint}`, overflowX: 'auto' }}>
-        <div
-          className="cs-head__chapters"
-          style={{
-            maxWidth: 1240,
-            margin: '0 auto',
-            padding: '0 clamp(1.5rem, 6vw, 6rem)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.9rem',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {chapters.map((c, i) => {
-            const isActive = i === active;
-            return (
-              <Fragment key={c.id}>
-                {i > 0 && (
-                  <span aria-hidden="true" style={{ color: colors.textFaintest, fontSize: '0.8rem', lineHeight: 1 }}>
-                    ·
-                  </span>
-                )}
-                <a
-                  href={`#${c.id}`}
-                  style={{
-                    display: 'inline-block',
-                    padding: '0.7rem 0',
-                    fontSize: '0.62rem',
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    color: isActive ? colors.accentTint : colors.textFaint,
-                    borderBottom: `2px solid ${isActive ? colors.accent : 'transparent'}`,
-                    transition: 'color 0.3s ease, border-color 0.3s ease',
-                  }}
-                >
-                  {c.label}
-                </a>
-              </Fragment>
-            );
-          })}
-        </div>
-      </nav>
+      {/* the chapter row; an article passes no chapters and has none */}
+      {chapters.length > 0 && (
+        <nav style={{ borderTop: `1px solid ${border.hairlineFaint}`, overflowX: 'auto' }}>
+          <div
+            className="cs-head__chapters"
+            style={{
+              maxWidth: 1240,
+              margin: '0 auto',
+              padding: '0 clamp(1.5rem, 6vw, 6rem)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.9rem',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {chapters.map((c, i) => {
+              const isActive = i === active;
+              return (
+                <Fragment key={c.id}>
+                  {i > 0 && (
+                    <span aria-hidden="true" style={{ color: colors.textFaintest, fontSize: '0.8rem', lineHeight: 1 }}>
+                      ·
+                    </span>
+                  )}
+                  <a
+                    href={`#${c.id}`}
+                    style={{
+                      display: 'inline-block',
+                      padding: '0.7rem 0',
+                      fontSize: '0.62rem',
+                      letterSpacing: '0.18em',
+                      textTransform: 'uppercase',
+                      color: isActive ? colors.accentTint : colors.textFaint,
+                      borderBottom: `2px solid ${isActive ? colors.accent : 'transparent'}`,
+                      transition: 'color 0.3s ease, border-color 0.3s ease',
+                    }}
+                  >
+                    {c.label}
+                  </a>
+                </Fragment>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
