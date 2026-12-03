@@ -25,6 +25,7 @@ it can be built. The decisions are in `docs/in-system-design/DECISIONS.md`, unde
 | Component | Where it renders | Should go | Waiting on |
 |---|---|---|---|
 | SiteFooter | `src/pages/Home.tsx:49`, `src/pages/CaseStudy.tsx:535`, `src/pages/Gallery.tsx:92` | Storybook's Site folder | Prompt L (Move 22) |
+| AvatarToggle: the cartoon / real avatar switch, his two faces either side of a small track (`src/components/AvatarToggle.tsx`, `AvatarToggle.css`; added 2026-12-03) | SiteFooter, next to Pause motion | A Switch in `src/ui/`, with an optional image or icon on each side | There's no switch in `src/ui/` yet; built by hand from tokens.css variables |
 
 ChapterHeading, PlaceholderFigure and PersonaCard left this table on 2026-11-20: they have
 stories in the Case study folder (Prompt K), with the other six case-study blocks.

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { track } from '../../lib/analytics';
-import { AVATAR_BASE } from './lines';
+import { lookAsset, useAvatarLook } from './look';
 import { cornerStyle, loadCorner, saveCorner, type Corner } from './corner';
 import { AVATAR_OPEN_EVENT, dockMounted, dockVisible, setCallOpen, subscribeDock, unlockAvatarAudio } from './dock';
 import styles from './avatarGuide.module.css';
@@ -29,6 +29,7 @@ function wasDismissed(): boolean {
  * later visits start closed.
  */
 export default function AvatarGuide() {
+  const look = useAvatarLook();
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
   const [minTimeUp, setMinTimeUp] = useState(false);
@@ -109,7 +110,7 @@ export default function AvatarGuide() {
           }}
           aria-label="Talk to Derek's avatar"
         >
-          <img src={`${AVATAR_BASE}/face.webp`} alt="" width={64} height={64} />
+          <img src={lookAsset(look, 'face.webp')} alt="" width={64} height={64} />
         </button>
       )}
     </>

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useMotionOff } from '../../lib/motion';
-import { AVATAR_BASE } from './lines';
+import { lookAsset, useAvatarLook, type AvatarLook } from './look';
 import { callOpen, openAvatar, registerDockSlot, setDockVisible, subscribeDock } from './dock';
 
 // The Rive runtime + avatar load only after the page has.
@@ -16,7 +16,10 @@ export default function HeroAvatar() {
   const ref = useRef<HTMLButtonElement | null>(null);
   const [inView, setInView] = useState(false);
   const [load, setLoad] = useState(false);
-  const [live, setLive] = useState(false);
+  const look = useAvatarLook();
+  // which avatar has gone live: after a switch, the other's poster shows until it has
+  const [liveLook, setLiveLook] = useState<AvatarLook | null>(null);
+  const live = liveLook === look;
   const away = useSyncExternalStore(subscribeDock, callOpen, () => false);
   // motion off (paused, or reduced): he loads, draws one frame and holds still
   const still = useMotionOff();
@@ -63,14 +66,19 @@ export default function HeroAvatar() {
         <span className="hx-avatar__frame">
           <img
             className="hx-avatar__poster"
-            src={`${AVATAR_BASE}/poster.webp`}
+            src={lookAsset(look, 'poster.webp')}
             alt=""
             width={440}
             height={550}
           />
           {load && (
             <Suspense fallback={null}>
-              <HeroAvatarLive active={inView && !away && !still} onReady={() => setLive(true)} />
+              <HeroAvatarLive
+                key={look}
+                look={look}
+                active={inView && !away && !still}
+                onReady={() => setLiveLook(look)}
+              />
             </Suspense>
           )}
         </span>

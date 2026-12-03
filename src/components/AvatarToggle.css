@@ -1,0 +1,61 @@
+/*
+ * AvatarToggle: the footer's cartoon / real avatar switch. His two faces with a
+ * small track between them; the knob sits toward the face on show, and the
+ * other face is dimmed. tokens.css variables only. Built by hand (no switch in
+ * src/ui yet): see GAPS.md. The button reset is global.css's :where() rule.
+ */
+.avatar-toggle {
+  gap: 0.45rem;
+}
+.avatar-toggle__face {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.45;
+  filter: grayscale(0.7);
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.avatar-toggle__face[data-on] {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 1.5px var(--color-accent-bright);
+}
+.avatar-toggle__track {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-chip);
+  background: var(--border-control);
+  transition: border-color 0.2s ease;
+}
+.avatar-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent-bright);
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.avatar-toggle[data-look='real'] .avatar-toggle__knob {
+  transform: translateX(14px);
+}
+.avatar-toggle:hover .avatar-toggle__track {
+  border-color: var(--color-accent-bright);
+}
+.avatar-toggle:hover .avatar-toggle__face:not([data-on]) {
+  opacity: 0.75;
+}
+.avatar-toggle:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+  border-radius: var(--radius-control);
+}

@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
-import { Alignment, Fit, Layout, useRive } from '@rive-app/react-webgl2';
+import type { Rive } from '@rive-app/react-webgl2';
 import { noteCaseStudySource, track, trackOnce, type AvatarPromptKind } from '../../lib/analytics';
 import { guideFocus, setGuideShirt, useGuideNudge } from '../../lib/guide';
 import { AvatarController, State } from './controller';
 import {
-  AVATAR_BASE,
   CASE_WALKS,
   CHIPS,
   KEEP_GOING_FROM,
@@ -25,6 +24,8 @@ import { dockSlotRect, registerAudioUnlock } from './dock';
 import { motionOff } from '../../lib/motion';
 import { useEyeFollow } from './eyeFollow';
 import SkillsShare from './SkillsShare';
+import AvatarStage from './AvatarStage';
+import { useAvatarLook } from './look';
 import { SKILLS_LINE, cueMoments, skillCues, type SkillCues } from './skills';
 import styles from './avatarGuide.module.css';
 
@@ -67,13 +68,9 @@ type Props = {
  */
 export default function AvatarCall({ open, auto, corner, onCorner, onReady, onClose }: Props) {
   const navigate = useNavigate();
-  const { rive, RiveComponent } = useRive({
-    src: `${AVATAR_BASE}/avatar.riv`,
-    stateMachines: 'Avatar',
-    autoplay: true,
-    autoBind: true,
-    layout: new Layout({ fit: Fit.Cover, alignment: Alignment.TopCenter }),
-  });
+  // the avatar on show (footer: cartoon or real); AvatarStage hands up its Rive instance
+  const look = useAvatarLook();
+  const [rive, setRive] = useState<Rive | null>(null);
   const ctl = useRef<AvatarController | null>(null);
   const [ctlReady, setCtlReady] = useState(false);
   const [live, setLive] = useState(false);
@@ -121,16 +118,37 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
     try {
       ctl.current = new AvatarController(rive);
       void ctl.current.track('join');
+      // after a switch to the other avatar: the same sound setting and shirt
+      ctl.current.setMuted(muted);
+      if (shirt) ctl.current.set('shirt', shirt);
       setCtlReady(true);
       onReady();
     } catch (err) {
       console.error(err);
       trackOnce('avatar-load', 'AvatarError', { errorCategory: 'avatar-load' });
     }
-    return () => ctl.current?.dispose();
-    // onReady is stable enough; re-running would rebuild the controller
+    return () => {
+      ctl.current?.dispose();
+      // while the other avatar loads there's no one to speak
+      ctl.current = null;
+    };
+    // onReady is stable enough; re-running would rebuild the controller;
+    // muted and shirt are read once, for the new avatar
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rive]);
+
+  // switching avatars (footer) cuts the line and ends any walk, as minimizing does
+  const lookShown = useRef(look);
+  useEffect(() => {
+    if (lookShown.current === look) return;
+    lookShown.current = look;
+    askToken.current++;
+    ctl.current?.stop();
+    setBusy(null);
+    hideShare(0, ++shareSeq.current);
+    // hideShare only touches refs and state setters
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [look]);
 
   // the tap that opens the card (hero tile, floating button) unlocks his voice,
   // even if the avatar is still loading
@@ -689,7 +707,7 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
       <div className={`${styles.tile} ${camera ? '' : styles.camOff}`}>
         {/* blurred only while the avatar is still loading ("connecting") */}
         <div className={`${styles.avatar} ${live || ctlReady ? '' : styles.waiting}`} aria-hidden={!camera}>
-          <RiveComponent />
+          <AvatarStage key={look} look={look} onRive={setRive} />
         </div>
         {!camera && (
           <div className={styles.off}>

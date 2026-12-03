@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import Wordmark from '../ui/Wordmark';
 import EmailLink from '../ui/EmailLink';
 import MotionToggle from './MotionToggle';
+import AvatarToggle from './AvatarToggle';
 import TextLink from '../ui/TextLink';
 import { textLinkClass } from '../ui/textLinkClass';
 import { border, colors, layout } from '../theme/tokens';
@@ -38,7 +39,7 @@ export default function SiteFooter({ variant = 'home' }: { variant?: 'home' | 'c
       >
         <Wordmark size={1.3} />
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem 1.6rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.8rem 1.6rem' }}>
           {variant === 'home' ? (
             <>
               <TextLink href="#about">About</TextLink>
@@ -60,6 +61,8 @@ export default function SiteFooter({ variant = 'home' }: { variant?: 'home' | 'c
           {/* the site-wide pause for the videos and animations: tucked down
               here so it doesn't take room in the header */}
           <MotionToggle source="footer" className={textLinkClass()} />
+          {/* cartoon or real avatar (Derek 2026-12-03: the toggle lives at the very bottom) */}
+          <AvatarToggle source="footer" />
         </div>
 
         <div style={{ fontSize: '0.66rem', letterSpacing: '0.1em', color: colors.textFaint }}>
