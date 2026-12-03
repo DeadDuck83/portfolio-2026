@@ -177,6 +177,29 @@ a {
   height: 0.8em;
   flex: none;
 }
+/* The part of the site a page lives in, beside the wordmark ("Writing" on an
+   article), after a hairline. On a phone it sits under the wordmark instead. */
+.cs-head__where {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.cs-head__sep {
+  width: 1px;
+  height: 1.1rem;
+  background: var(--border-hairline-stronger);
+}
+@media (max-width: 480px) {
+  .cs-head__where {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+  .cs-head__sep {
+    display: none;
+  }
+}
 /* Case-study header on phones (CaseStudyHeader): the wordmark, ← Work and
    Contact share one line down to 320px wide */
 @media (max-width: 480px) {

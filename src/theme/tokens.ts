@@ -87,9 +87,8 @@ export const colors = {
   accentWash: primitive.olive500A14, // outline-button hover fill
   success: primitive.forest500, // "open to work" — soft forest, not neon
   flag: primitive.brick400, // a value that's off: the odd one out in a table, outlined
-  caution: primitive.sun500, // a gotcha: a step the instructions left out (the bulb's gold)
-  surfaceLight: primitive.sand100, // a light surface on the dark page: gotcha cards, a picture's band
-  inkOnLight: primitive.ink900, // text and lines on a light surface or on caution gold (11.9:1, 8.8:1)
+  caution: primitive.sun500, // a gotcha's rule: a step the instructions left out (the bulb's gold)
+  surfaceLight: primitive.sand100, // a light surface on the dark page: a header picture's band
   placeholderBg: primitive.stone200, // image placeholder fill
   placeholderX: primitive.stone300, // placeholder corner-to-corner X
   placeholderDims: primitive.stone700, // placeholder pixel dims

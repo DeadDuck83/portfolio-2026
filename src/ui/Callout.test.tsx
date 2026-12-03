@@ -31,15 +31,16 @@ describe('Callout', () => {
     expect(container.querySelector('svg')).toBeNull();
   });
 
-  it('draws a caution with a sign hidden from screen readers', () => {
+  it('draws a caution as a note with its label for screen readers only', () => {
     const { container } = render(
       <Callout label="Gotcha" tone="caution">
-        A pushed branch isn't a deployed site.
+        Pushed isn't published.
       </Callout>,
     );
     expect(container.firstElementChild).toHaveClass('ui-callout', 'ui-callout--caution');
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByText('Gotcha')).toHaveClass('ui-callout__label');
+    expect(container.querySelector('svg')).toBeNull();
+    expect(screen.getByText('Gotcha')).toHaveClass('ui-callout__sr');
+    expect(screen.getByText("Pushed isn't published.")).toHaveClass('ui-callout__text');
   });
 
   it('passes className and style through to the box', () => {

@@ -29,7 +29,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A gotcha: a step the assembly instructions left out, a card (Callout's caution tone). On the page it floats beside the text it belongs with. */
+/** A gotcha: a step the assembly instructions left out, as a quick note in the margin of the text (Callout's caution tone: a gold rule, "Gotcha" for screen readers only). */
 export const Gotcha: Story = { args: { block: first('gotcha') } };
 
 /** A labelled note ("Still refining"), also a Callout. */
