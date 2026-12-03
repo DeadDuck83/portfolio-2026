@@ -115,7 +115,14 @@ export interface Article {
   /** Shown under the title. */
   date: string;
   author: string;
+  /** A short paragraph under the title that sets the article up, a size up from the body text. */
+  intro?: Rich;
   sections: ArticleSection[];
+  /**
+   * The full-width "Next case study" row after the article, as on a case study
+   * (NextCaseFooter): the case study's name, an optional italic note, and its route.
+   */
+  nextCase?: { label: string; note?: string; to?: string };
   /** Short notes after the last section, like "Would I do it again?" and what's next, in order. */
   footnotes?: { label: string; text: Rich }[];
 }

@@ -4,7 +4,14 @@ import type { ArticleBlock } from '../../data/articles/types';
 import { articles } from '../../data/articles';
 import ArticleSnippet from './ArticleSnippet';
 
-const blocks = articles['some-assembly-required'].sections.flatMap((s) => s.blocks);
+// every block, including the ones inside numbered steps and an accordion (the compare prompt is in a step)
+const flat = (b: ArticleBlock): ArticleBlock[] =>
+  b.kind === 'steps'
+    ? [b, ...b.steps.flatMap((s) => s.blocks.flatMap(flat))]
+    : b.kind === 'accordion'
+      ? [b, ...b.items.flatMap((item) => item.blocks.flatMap(flat))]
+      : [b];
+const blocks = articles['some-assembly-required'].sections.flatMap((s) => s.blocks.flatMap(flat));
 const snippet = blocks.find((b): b is Extract<ArticleBlock, { kind: 'snippet' }> => b.kind === 'snippet' && b.label === 'The compare prompt');
 if (!snippet) throw new Error('no compare prompt');
 

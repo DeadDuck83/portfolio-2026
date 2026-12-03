@@ -7,7 +7,7 @@ import Callout from './Callout';
 // a real gotcha from "Some Assembly Required" (one with no inline marks)
 const gotcha = articles['some-assembly-required'].sections
   .flatMap((s) => s.blocks)
-  .find((b) => b.kind === 'gotcha' && b.title.startsWith('the sample files'));
+  .find((b) => b.kind === 'gotcha' && b.title.startsWith("Storybook's starter files"));
 
 const meta = {
   title: 'UI/Callout',
@@ -39,7 +39,7 @@ export const WithLink: Story = {
   },
 };
 
-/** Caution: a gotcha from "Some Assembly Required", a step the assembly instructions left out. */
+/** Caution: a gotcha from "Some Assembly Required", a quick note in the margin of the text with a gold rule. "Gotcha" is read out, not shown. */
 export const Caution: Story = {
   args: {
     label: 'Gotcha',
@@ -51,10 +51,9 @@ export const Caution: Story = {
         </>
       ) : null,
   },
-  play: async ({ canvas, canvasElement }) => {
-    // the sign is decoration: the label says what it is
-    await expect(canvas.getByText('Gotcha')).toBeInTheDocument();
+  play: async ({ canvas }) => {
+    // the label is there for screen readers, in a visually hidden span; nothing else is drawn
+    await expect(canvas.getByText('Gotcha')).toHaveClass('ui-callout__sr');
     await expect(canvas.queryByRole('img')).toBeNull();
-    await expect(canvasElement.querySelector('.ui-callout__sign')).toHaveAttribute('aria-hidden', 'true');
   },
 };

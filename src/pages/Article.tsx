@@ -5,7 +5,8 @@ import { useScrollProgress } from '../hooks/useScrollProgress';
 import Grain from '../components/Grain';
 import SiteFooter from '../components/SiteFooter';
 import CaseStudyHeader from '../components/casestudy/CaseStudyHeader';
-import { ArticleBlocks } from '../components/article/ArticleBlock';
+import NextCaseFooter from '../components/casestudy/NextCaseFooter';
+import ArticleBlock from '../components/article/ArticleBlock';
 import ArticleBanner from '../components/article/ArticleBanner';
 import ArticleBulb from '../components/article/ArticleBulb';
 import ArticleGuide from '../components/article/ArticleGuide';
@@ -17,8 +18,9 @@ import '../styles/article.css';
 /**
  * An article: a long read in one column, rendered from its data file
  * (`src/data/articles/`). Same frame as a case study (its header without the
- * chapter row, the reading-progress line, the case footer), but its own body:
- * numbered sections (the number in the heading, as written, or a lead like "In
+ * chapter row, the reading-progress line, the "Next case study" row and the case
+ * footer), but its own body:
+ * a short intro under the title, numbered sections (the number in the heading, as written, or a lead like "In
  * conclusion" in its place; some on a band of
  * their own color, some under a picture edge to edge), the article's
  * blocks, optional footnotes, and a guide down the side that marks the section
@@ -40,7 +42,7 @@ export default function Article() {
     <div ref={rootRef} className="art">
       <div ref={barRef} className="art-progress" />
       <Grain enabled />
-      <CaseStudyHeader chapters={[]} active={-1} />
+      <CaseStudyHeader chapters={[]} active={-1} section="Writing" />
 
       <article>
         <header className="art-hero">
@@ -55,6 +57,11 @@ export default function Article() {
             <span className="art-title__lead">{article.title.lead}</span>{' '}
             <span className="art-title__rest">{article.title.rest}</span>
           </h1>
+          {article.intro && (
+            <p className="art-intro">
+              <RichText text={article.intro} />
+            </p>
+          )}
         </header>
 
         <div className="art-column">
@@ -72,7 +79,9 @@ export default function Article() {
                 <h2 id={`s-${section.number}-title`} className="art-h2">
                   <span className="art-h2__num">{section.lead ? `${section.lead}:` : `${section.number}.`}</span> {section.title}
                 </h2>
-                <ArticleBlocks blocks={section.blocks} />
+                {section.blocks.map((block, i) => (
+                  <ArticleBlock key={i} block={block} />
+                ))}
               </section>
             ))}
             {article.footnotes && (
@@ -92,6 +101,7 @@ export default function Article() {
         </div>
       </article>
 
+      {article.nextCase && <NextCaseFooter nextCase={article.nextCase} />}
       <SiteFooter variant="case" />
     </div>
   );

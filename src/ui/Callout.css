@@ -1,7 +1,8 @@
 /*
  * Callout (Callout.tsx): a short note in a dashed box, with a Label beside it and,
  * optionally, a link underneath (TL;DR with "Show me the images →", Feature this);
- * or, with the caution tone, a warning (an article's gotchas).
+ * or, with the caution tone, a quick note in the margin of the text (an article's
+ * gotchas).
  * Taken from the two hand-built boxes in CaseStudy.tsx, which matched. Uses
  * tokens.css variables only.
  */
@@ -46,56 +47,34 @@
   outline-offset: 3px;
 }
 
-/* ---- caution: a warning the reader shouldn't skim past, as a card (an article's
-   gotchas). A gold strip with the caution sign and the label, over a light card
-   in navy text; its olive edge down the left and bottom is a slab's side, like the
-   platforms in the article's drawings. ---- */
+/* ---- caution: a quick note in the margin of the text (an article's gotchas). A
+   2px caution-gold rule down its left, no box; the bold title in the text colour
+   and the short line after it in the body colour, a little smaller than body text.
+   The label isn't shown: it's there for screen readers only. ---- */
 .ui-callout--caution {
   display: block;
-  padding: 0;
+  padding: 0.1rem 0 0.1rem 1rem;
   border: none;
-  border-radius: var(--radius-control);
-  background: var(--color-surface-light);
-  box-shadow: -5px 5px 0 var(--color-accent);
-  overflow: hidden;
-}
-.ui-callout__head {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.6rem 1rem 0.55rem;
-  background: var(--color-caution);
-}
-.ui-callout__sign {
-  flex: none;
-  width: 1.3rem;
-  height: auto;
-  overflow: visible;
-}
-.ui-callout__sign-plate {
-  fill: var(--color-ink-on-light);
-  stroke: var(--color-ink-on-light);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-}
-.ui-callout__sign-mark {
-  fill: none;
-  stroke: var(--color-caution);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.ui-callout__sign-dot {
-  fill: var(--color-caution);
-}
-.ui-callout--caution .ui-callout__label {
-  font-weight: 600;
-  color: var(--color-ink-on-light);
-}
-.ui-callout--caution .ui-callout__body {
-  padding: 0.85rem 1rem 1.05rem;
+  border-left: 2px solid var(--color-caution);
 }
 .ui-callout--caution .ui-callout__text {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--color-ink-on-light);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-text-body);
+}
+.ui-callout--caution .ui-callout__text strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+/* read by screen readers, not shown */
+.ui-callout__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

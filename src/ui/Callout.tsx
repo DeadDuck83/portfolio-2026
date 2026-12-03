@@ -3,7 +3,7 @@ import Label from './Label';
 import './Callout.css';
 
 export type CalloutProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  /** The short label beside the text, shown as a green Label ("TL;DR", "Feature this"). */
+  /** The short label beside the text, shown as a green Label ("TL;DR", "Feature this"); with `caution`, read by screen readers only ("Gotcha"). */
   label: ReactNode;
   /** The note itself, one or two sentences. */
   children: ReactNode;
@@ -13,10 +13,9 @@ export type CalloutProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
    */
   link?: { label: ReactNode; onClick: () => void };
   /**
-   * `note` (the default) is the dashed box. `caution` is a warning the reader
-   * shouldn't skim past, as a card: a gold strip with a caution sign and the label,
-   * over a light card in navy text (an article's "Gotcha"). Where it sits (an
-   * article floats it beside the text) is up to the page.
+   * `note` (the default) is the dashed box. `caution` is a quick note in the margin
+   * of the text (an article's "Gotcha"): a gold rule down its left, no box, and the
+   * label for screen readers only.
    */
   tone?: 'note' | 'caution';
 };
@@ -37,12 +36,8 @@ export default function Callout({ label, children, link, tone = 'note', classNam
   return (
     <div {...props} className={cls}>
       {tone === 'caution' ? (
-        <div className="ui-callout__head">
-          <CautionSign />
-          <Label as="span" className="ui-callout__label">
-            {label}
-          </Label>
-        </div>
+        // the rule says "careful" to the eye; the label says it to a screen reader
+        <span className="ui-callout__sr">{label}</span>
       ) : (
         <Label as="span" className="ui-callout__label">
           {label}
@@ -60,13 +55,3 @@ export default function Callout({ label, children, link, tone = 'note', classNam
   );
 }
 
-/** A caution sign drawn like the site's illustrations: a navy triangle with a gold mark, on the gold strip. Decoration: the label says it. */
-function CautionSign() {
-  return (
-    <svg className="ui-callout__sign" viewBox="0 0 32 29" aria-hidden="true" focusable="false">
-      <path className="ui-callout__sign-plate" d="M16 2.5 L30 26.5 H2 Z" />
-      <path className="ui-callout__sign-mark" d="M16 10.5 V18" />
-      <circle className="ui-callout__sign-dot" cx="16" cy="22.4" r="1.75" />
-    </svg>
-  );
-}

@@ -187,7 +187,9 @@ export default function ArticleBlock({ block }: { block: Block }) {
                 {String(n + 1).padStart(2, '0')}
               </span>
               <h4 className="art-step__title">{step.label}</h4>
-              <ArticleBlocks blocks={step.blocks} />
+              {step.blocks.map((inner, i) => (
+                <ArticleBlock key={i} block={inner} />
+              ))}
             </li>
           ))}
         </ol>
@@ -207,7 +209,9 @@ export default function ArticleBlock({ block }: { block: Block }) {
                 </svg>
               </summary>
               <div className="art-acc__body">
-                <ArticleBlocks blocks={item.blocks} />
+                {item.blocks.map((inner, i) => (
+                  <ArticleBlock key={i} block={inner} />
+                ))}
               </div>
             </details>
           ))}
@@ -248,33 +252,6 @@ export default function ArticleBlock({ block }: { block: Block }) {
         </ul>
       );
   }
-}
-
-/**
- * A run of blocks, as the article shows them: each gotcha, or a run of gotchas in a
- * row, goes in one holder (`.art-gotchas`), which a wide screen hangs in the margin
- * left of the text, beside the block that follows it, and a narrower one keeps in the
- * flow. One holder per run, so cards in a row stack instead of landing on each other.
- * Data: a section's blocks, or a step's or an accordion item's.
- */
-export function ArticleBlocks({ blocks }: { blocks: Block[] }) {
-  const out: ReactNode[] = [];
-  for (let i = 0; i < blocks.length; i++) {
-    if (blocks[i].kind !== 'gotcha') {
-      out.push(<ArticleBlock key={i} block={blocks[i]} />);
-      continue;
-    }
-    const start = i;
-    while (blocks[i + 1]?.kind === 'gotcha') i++;
-    out.push(
-      <div key={start} className="art-gotchas">
-        {blocks.slice(start, i + 1).map((g, k) => (
-          <ArticleBlock key={k} block={g} />
-        ))}
-      </div>,
-    );
-  }
-  return <>{out}</>;
 }
 
 /** A grey box for a media slot whose file isn't in yet: what it is, where it comes from, what it shows. */

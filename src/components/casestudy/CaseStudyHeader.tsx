@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router';
 import Wordmark from '../../ui/Wordmark';
+import Eyebrow from '../../ui/Eyebrow';
 import EmailLink from '../../ui/EmailLink';
 import { border, colors } from '../../theme/tokens';
 import { buttonClass } from '../../ui/buttonClass';
@@ -14,14 +15,18 @@ export interface Chapter {
  * Case-study header: wordmark + "All work"/Contact, plus a second row with a
  * horizontally scrollable chapter nav: plain chapter names split by dots. The
  * active chapter (from scroll-spy) gets accent-tint text and a 2px accent
- * underline. Links jump to #c0…#c5.
+ * underline. Links jump to #c0…#c5. With `section` (an article passes "Writing"),
+ * the part of the site the page lives in shows beside the wordmark, or under it on
+ * a phone.
  */
 export default function CaseStudyHeader({
   chapters,
   active,
+  section,
 }: {
   chapters: Chapter[];
   active: number;
+  section?: string;
 }) {
   return (
     <header
@@ -47,9 +52,17 @@ export default function CaseStudyHeader({
           gap: '1rem',
         }}
       >
-        <Link to="/" className="cs-head__brand">
-          <Wordmark size={1.5} />
-        </Link>
+        <div className="cs-head__where">
+          <Link to="/" className="cs-head__brand">
+            <Wordmark size={1.5} />
+          </Link>
+          {section && (
+            <>
+              <span className="cs-head__sep" aria-hidden="true" />
+              <Eyebrow className="cs-head__section">{section}</Eyebrow>
+            </>
+          )}
+        </div>
         <nav className="cs-head__nav" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.9rem, 3vw, 2rem)' }}>
           <Link
             to="/#work"

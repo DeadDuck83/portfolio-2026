@@ -1313,8 +1313,47 @@ branch, from `figma-eyebrow`.
 - **Decision:** the two full-width Eyebrow side-by-sides the steps replaced
   (`figma-storybook.jpg`, `figma-storybook-before.jpg`) are deleted from `public/`;
   their sources stay in the case-study folder.
-- **Status:** committed and pushed on `article-some-assembly-required` (Dec 2), in a
-  pull request to `main`; it goes live only when that's merged.
+- **Status:** shipped Dec 2 (PR #22, merged to `main`).
+
+### No TL;DR at the top (tried 2026-12-02, dropped 2026-12-03)
+
+- **Decision:** the article has no TL;DR. One was tried on the `article-tighten`
+  branch (a dashed frame under the title, one line per section, each linking down to
+  its section) and taken out before it was committed. Don't add it back without
+  Derek asking. A short intro under the title takes its place (below). **Why:**
+  Derek: "Remove the TLDR. I don't like it."
+
+### Tightened (2026-12-02, evening, branch `article-tighten`)
+
+- **Decision:** the article's text is Derek's tighter version
+  (`some-assembly-required.tight`, given as a `.txt` in Downloads): same structure,
+  shorter wording, shorter gotchas, and the Figma components picture at a new size
+  (1000 × 1030) with new alt text. `article-source.md` in the case-study folder is the
+  older, longer text now, so the word check no longer matches it.
+- **Decision:** the article opens with a short intro under the title, in Derek's
+  wording ("I'd read a lot about building design systems with AI..." through
+  "Enjoy."), a size up from the body text (1.15rem on a phone to 1.3rem wide, against
+  1rem) in the body colour, as wide as the reading column. It's the article's `intro`
+  field; `.art-intro` is hand-built (GAPS.md). **Why:** Derek: "I want to instead
+  have a short intro paragraph. the font size should be larger than the typical
+  paragraph text."
+- **Decision (replaces the gotcha card, its margin placement and its slide-in):** a
+  gotcha is a quick note in the margin of the text: Callout's `caution` tone is a 2px
+  gold rule down the left, the bold title in the text colour, the short line after
+  it in the body colour at 0.92rem, no background, shadow, strip, sign or visible
+  label ("Gotcha" stays, for screen readers only). Gotchas sit in the text flow at
+  every width, with no animation. The `inkOnLight` role went with the card;
+  `surfaceLight` stays for the header pictures' band. **Why:** Derek asked for "a
+  quick margin-style note, not a card".
+- **Decision:** the article ends with the same "Next case study" row as a case study
+  (NextCaseFooter), pointing at Sage Healthspan, after the footnotes and before the
+  site footer.
+- **Decision:** an article's header shows "Writing" beside the wordmark (under it on
+  a phone, where the row is full down to 320px), so it's clear where the page lives.
+  CaseStudyHeader takes an optional `section`; case studies don't pass one.
+- **Status:** pushed Dec 3 on branch `article-tighten`, in a pull request. The cropped
+  `figma-components.jpg` wasn't found (not in the repo root, Downloads or Desktop),
+  so the old picture still shows under the new size and alt text.
 
 ---
 
