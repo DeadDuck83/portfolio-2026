@@ -3,19 +3,28 @@ import { Alignment, Fit, Layout, useRive } from '@rive-app/react-webgl2';
 import { useGuideShirt } from '../../lib/guide';
 import { AvatarController } from './controller';
 import { useEyeFollow } from './eyeFollow';
-import { AVATAR_BASE } from './lines';
+import { lookAsset, type AvatarLook } from './look';
 
 /**
  * The hero tile's live avatar: idle and watching the cursor, never speaking
- * (the call card does the talking). Lazy-loaded after the page has.
+ * (the call card does the talking). Lazy-loaded after the page has. Keyed
+ * by `look`, so switching avatars loads the other file.
  */
-export default function HeroAvatarLive({ active, onReady }: { active: boolean; onReady: () => void }) {
+export default function HeroAvatarLive({
+  look,
+  active,
+  onReady,
+}: {
+  look: AvatarLook;
+  active: boolean;
+  onReady: () => void;
+}) {
   const host = useRef<HTMLSpanElement>(null);
   const ctl = useRef<AvatarController | null>(null);
   const shirt = useGuideShirt();
   const { rive, RiveComponent } = useRive({
-    src: `${AVATAR_BASE}/avatar.riv`,
-    stateMachines: 'Avatar',
+    src: lookAsset(look, 'avatar.riv'),
+    stateMachine: 'Avatar',
     autoplay: true,
     autoBind: true,
     layout: new Layout({ fit: Fit.Cover, alignment: Alignment.TopCenter }),

@@ -39,8 +39,12 @@ export class AvatarController {
   }
 
   set(path: string, value: number) {
-    const p = this.vm.number(path);
-    if (p) p.value = value;
+    try {
+      const p = this.vm.number(path);
+      if (p) p.value = value;
+    } catch {
+      // the Rive instance is already gone (switched to the other avatar, or unmounted)
+    }
   }
 
   setState(s: number) {
@@ -84,6 +88,8 @@ export class AvatarController {
 
   stop() {
     this.line++;
+    // a line cut off mid-word: close the mouth now (the director would after 1.25 s)
+    if (this.pending) this.set('viseme', 0);
     this.pending?.('cut');
     this.pending = null;
     this.detach?.();

@@ -13,4 +13,11 @@ describe('SiteFooter', () => {
       screen.getByRole('button', { name: 'Pause motion' }),
     );
   });
+
+  it.each(['home', 'case'] as const)('holds the avatar switch (%s)', (variant) => {
+    renderWithRouter(<SiteFooter variant={variant} />);
+    expect(screen.getByRole('contentinfo')).toContainElement(
+      screen.getByRole('switch', { name: 'Real avatar' }),
+    );
+  });
 });

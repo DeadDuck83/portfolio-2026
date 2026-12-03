@@ -33,7 +33,7 @@ export async function createSquares(canvas: HTMLCanvasElement, opts: SquaresOpti
     const r = new Rive({
       src: opts.src,
       canvas,
-      stateMachines: 'State Machine 1',
+      stateMachine: 'State Machine 1',
       autoplay: true,
       autoBind: true,
       layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),

@@ -153,10 +153,11 @@ a {
   transition-property: opacity, color, background-color, border-color, outline-color, text-decoration-color, box-shadow, fill, stroke, filter !important;
 }
 
-/* Pause motion / Play motion (MotionToggle): takes its type from wherever
-   it sits. :where() keeps this reset at zero specificity, so a class passed in
-   (textLinkClass() in the footer) wins whichever stylesheet loads first. */
-:where(.motion-toggle) {
+/* Pause motion / Play motion (MotionToggle) and the cartoon / real avatar
+   switch (AvatarToggle): take their type from wherever they sit. :where()
+   keeps this reset at zero specificity, so a class passed in (textLinkClass()
+   in the footer) wins whichever stylesheet loads first. */
+:where(.motion-toggle, .avatar-toggle) {
   appearance: none;
   display: inline-flex;
   align-items: center;

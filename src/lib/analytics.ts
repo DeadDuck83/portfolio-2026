@@ -52,6 +52,8 @@ export type AnalyticsEvents = {
   SkillsViewed: { source: 'about-today' };
   // accessibility
   MotionToggled: { paused: boolean; source: 'footer' };
+  // which avatar
+  AvatarLookChanged: { look: 'cartoon' | 'real'; source: 'footer' };
   // easter egg
   TelemetryBayOpened: Record<string, never>;
   // engagement and traffic quality
