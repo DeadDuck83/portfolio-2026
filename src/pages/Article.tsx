@@ -20,8 +20,8 @@ import '../styles/article.css';
  * (`src/data/articles/`). Same frame as a case study (its header without the
  * chapter row, the reading-progress line, the "Next case study" row and the case
  * footer), but its own body:
- * a short intro under the title, numbered sections (the number in the heading, as written, or a lead like "In
- * conclusion" in its place; some on a band of
+ * a short intro under the title, sections (the number in the heading, as written, or a lead like "In
+ * conclusion" in its place, or neither for an opening section; some on a band of
  * their own color, some under a picture edge to edge), the article's
  * blocks, optional footnotes, and a guide down the side that marks the section
  * you're in. New articles are new data files.
@@ -66,24 +66,30 @@ export default function Article() {
 
         <div className="art-column">
           <div className="art-read">
-            {article.sections.map((section, n) => (
-              <section
-                key={section.number}
-                id={`s-${section.number}`}
-                data-chapter={n}
-                className={section.band ? 'art-section art-section--band' : 'art-section'}
-                aria-labelledby={`s-${section.number}-title`}
-              >
-                {section.header && <ArticleBanner header={section.header} />}
-                {section.ornament === 'bulb' && <ArticleBulb />}
-                <h2 id={`s-${section.number}-title`} className="art-h2">
-                  <span className="art-h2__num">{section.lead ? `${section.lead}:` : `${section.number}.`}</span> {section.title}
-                </h2>
-                {section.blocks.map((block, i) => (
-                  <ArticleBlock key={i} block={block} />
-                ))}
-              </section>
-            ))}
+            {article.sections.map((section, n) => {
+              // a numbered section's anchor is its number; an opening section has an id instead
+              const id = section.number ?? section.id;
+              const before = section.lead ? `${section.lead}:` : section.number && `${section.number}.`;
+              return (
+                <section
+                  key={id}
+                  id={`s-${id}`}
+                  data-chapter={n}
+                  className={section.band ? 'art-section art-section--band' : 'art-section'}
+                  aria-labelledby={`s-${id}-title`}
+                >
+                  {section.header && <ArticleBanner header={section.header} />}
+                  {section.ornament === 'bulb' && <ArticleBulb />}
+                  <h2 id={`s-${id}-title`} className="art-h2">
+                    {before && <span className="art-h2__num">{before} </span>}
+                    {section.title}
+                  </h2>
+                  {section.blocks.map((block, i) => (
+                    <ArticleBlock key={i} block={block} />
+                  ))}
+                </section>
+              );
+            })}
             {article.footnotes && (
               <div className="art-footnote">
                 {article.footnotes.map((note) => (

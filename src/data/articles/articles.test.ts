@@ -16,6 +16,15 @@ describe('articles', () => {
     }
   });
 
+  // each section's anchor (#s-…) is its number, or its id if it has no number
+  it('give every section one anchor of its own', () => {
+    for (const a of Object.values(articles)) {
+      for (const s of a.sections) expect(Boolean(s.number) !== Boolean(s.id)).toBe(true);
+      const ids = a.sections.map((s) => s.number ?? s.id);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
   it("don't carry draft notes", () => {
     const text = JSON.stringify(articles);
     expect(text).not.toMatch(/Draft notes/);
