@@ -17,7 +17,7 @@ export const someAssemblyRequired: Article = {
   intro: "I'd read a lot about building design systems with AI, and I wanted to test it for myself. My approach goes in a loop: start with the code, build a Figma design system from it, iterate there, then bring the changes back into code. It's a long read, so bear with me, but I figured out a lot along the way. Enjoy.",
   sections: [
     {
-      number: "1",
+      id: "hook",
       title: "I changed a component in Figma, and the code followed",
       blocks: [
         { kind: "media", slot: 1, type: "video", text: "Video, Part 2: you edit the Eyebrow in Figma, Claude Code reads the change, and the new Eyebrow shows up in Storybook.", file: "recording/web/hook.mp4", src: "/writing/some-assembly-required/hook.mp4", poster: "/writing/some-assembly-required/hook.jpg", alt: "Screen recording: a dashed line is added along the top of the Eyebrow component in Figma, then the same line shows up on the Eyebrow in Storybook.", caption: "You edit the Eyebrow in Figma, Claude Code reads the change, and the new Eyebrow shows up in Storybook.", width: 906, height: 804 },
@@ -26,7 +26,7 @@ export const someAssemblyRequired: Article = {
       ],
     },
     {
-      number: "2",
+      id: "setup",
       title: "The setup: Christine's flow on a vibe-coded site",
       ornament: "bulb",
       band: true,
@@ -45,14 +45,17 @@ export const someAssemblyRequired: Article = {
         { kind: "p", text: "Plain text files in the repo, right beside the code, that Claude Code reads before it changes anything. They're the design system's memory. Without them, every session starts from zero and fills the holes with guesses." },
         { kind: "list", ordered: false, marker: "file", items: ["**CLAUDE.md, the house rules:** build only from existing components and tokens, check Storybook first, and update the other files after every step.", "**GUIDE.md, the recipe:** every step, with the prompts as I ran them, so a person or an AI can repeat it.", "**DECISIONS.md, the why:** each choice and who made it, so a choice I made on purpose doesn't get quietly \"fixed\" back.", "**GAPS.md, the known differences:** what isn't right yet, or what we agreed to live with, like the Eyebrow coming out about 2 pixels narrower in Figma."] },
         { kind: "p", text: "I think this is the biggest gap in most tutorials. Keep these files current and the system stays readable for the next designer, developer or AI. Let them drift, and the AI starts reading your gaps as decisions. They're also why this article could be written at all." },
+        { kind: "h3", text: "The build, in three jobs" },
+        { kind: "p", text: "Here's the outline for the heavy lifting Claude Code does in the beginning, **before** any Figma gets done." },
+        { kind: "table", head: ["Job", "Claude Code does", "I decide"], rows: [["Audit", "Reads the code and lists every repeated piece and raw value", "Whether the plan still fits the site (mine didn't)"], ["Decide", "Groups the look-alikes and lays them out on one contact sheet", "What's a component, a variant or a one-off"], ["Replace", "Swaps in one place at a time and compares every page, pixel by pixel", "Whether each changed pixel stays"]] },
       ],
     },
     {
-      number: "3a",
-      title: "The build, chapter one: Audit",
+      number: "1",
+      title: "Audit the code",
       header: { src: "/writing/some-assembly-required/audit-workspace.jpg", alt: "Illustration: a hand-drawn find-the-components puzzle. Along the top, the components to find: a button, a toggle, a checkbox, a dropdown, a text input, a color palette, a modal, a tooltip, a hamburger menu, a toast, a star icon and a broken component. Below, a cluttered design studio where they hide on shelves, screens and a Design System Audit board, with a cat asleep on the desk.", width: 1800, height: 710 },
       blocks: [
-        { kind: "p", text: "Before the agent could build anything, it had to find out what my site really was. The audit took the first day and changed the plan more than once." },
+        { kind: "p", text: "Before building anything, Claude Code read the code and listed what it found: every repeated piece of UI, the raw values (colors, type sizes, spacing and corner radii) and repeated layouts, like the grid used across the case studies. The audit took the first day and changed the plan more than once." },
         { kind: "h3", text: "Work on a branch" },
         { kind: "p", text: "Everything happened on one branch, `feature/design-system-foundation`, with one commit per step. The live site never moved." },
         { kind: "note", label: "Still refining", title: "how branches are named.", text: "Design updates usually cover a whole component or flow, not one edit. Next time I'd name branches after the piece of work, like a Jira ticket." },
@@ -68,15 +71,23 @@ export const someAssemblyRequired: Article = {
         { kind: "p", text: "Storybook holds each component on its own, with its states and a note on when to use it. Its MCP add-on lets Claude Code see what exists before building. The test: in a fresh session I asked which component to use for a section label, and it answered Eyebrow." },
         { kind: "snippet", label: "Claude Code in a fresh session (asked again on Dec 1)", text: "> Which component should I use for a section label?\n\n(It looked it up in Storybook: docs-list, then docs-show for Eyebrow and for Label.)\n\nUse Eyebrow (src/ui/Eyebrow). It's the small uppercase label that introduces a section or headline.\n\n  import Eyebrow from '../ui/Eyebrow';\n  <Eyebrow>Selected work</Eyebrow>\n\n- rule adds a thin dashed olive line along the top. The docs limit it to a case study's chapter names. Leave it off anywhere else.\n- Case-study chapters: use ChapterHeading instead of a bare Eyebrow. It already renders the chapter name as <Eyebrow rule>.\n- Field or panel names like Role, Org, TL;DR or \"What I learned\" use Label, not Eyebrow. Its tone prop is accent (green, the default) or muted (grey).\n- Not for these: neither component is meant for nav links, stat labels, figure tags or step numbers.\n\nImport it with a relative path like the one above. The project has no src/ alias." },
         { kind: "media", slot: 3, type: "screenshot", text: "Screenshot: Claude Code answering with Eyebrow, and the Storybook page it read.", file: null, src: "/writing/some-assembly-required/storybook-eyebrow.jpg", width: 1600, height: 950, alt: "Storybook's Eyebrow page: the chapter label CONTEXT with its dashed line, the props table with children and rule, and the component list in the sidebar.", caption: "The Eyebrow page in Storybook, the one Claude Code read." },
-        { kind: "h3", text: "Take inventory, visually" },
-        { kind: "p", text: "Then Claude Code listed every repeated element that wasn't a component yet, as a contact sheet: 47 real screenshots from the running site, each with its size, spacing and color. Reviewing pictures instead of code let me quickly mark each one as a component, a one-off or unused." },
-        { kind: "media", slot: 5, type: "screenshot", text: "Screenshot: the 47-card contact sheet, step-20/contact-sheet.html in the case-study folder.", file: "step-20/contact-sheet.html", src: "/writing/some-assembly-required/contact-sheet.jpg", width: 1600, height: 1309, alt: "The top of the components contact sheet: the counts by kind (Primitives 13, Blocks 11 and more), then cards for Button, Chip, Eyebrow and Label, each with a screenshot, its files, kind, where it is used and its Storybook folder.", caption: "The top of the 47-card contact sheet." },
       ],
     },
     {
-      number: "3b",
-      title: "The build, chapter two: Components",
+      number: "2",
+      title: "Decide what's a component",
       header: { src: "/writing/some-assembly-required/component-match.jpg", alt: "Illustration: a Component Match memory game, a grid of cards with matching pairs of buttons, toggles and type samples turned face up, between a cartoon Derek at a laptop and a robot pointing at a match, beside books labelled Buttons, Inputs, Typography and Cards.", width: 1600, height: 800 },
+      blocks: [
+        { kind: "p", text: "Claude Code can measure everything, but it can't tell what matters. So it listed every repeated element that wasn't a component yet, as a contact sheet: 47 real screenshots from the running site, each with its size, spacing and color. Reviewing pictures instead of code let me quickly mark each one as a component, a one-off or unused." },
+        { kind: "media", slot: 5, type: "screenshot", text: "Screenshot: the 47-card contact sheet, step-20/contact-sheet.html in the case-study folder.", file: "step-20/contact-sheet.html", src: "/writing/some-assembly-required/contact-sheet.jpg", width: 1600, height: 1309, alt: "The top of the components contact sheet: the counts by kind (Primitives 13, Blocks 11 and more), then cards for Button, Chip, Eyebrow and Label, each with a screenshot, its files, kind, where it is used and its Storybook folder.", caption: "The top of the 47-card contact sheet." },
+        { kind: "p", text: "Here's how the cards sorted, leaving out a few unused files and one-offs:" },
+        { kind: "table", head: ["Kind", "Count", "Examples"], rows: [["Primitives", "13", "Button, Label, Eyebrow, TextLink"], ["Blocks", "10", "StatBand, DecisionLog, FlowStrip"], ["Experiences", "8", "Hero, the avatar pieces"], ["Pages", "4", "Home, CaseStudy"], ["Chrome", "3", "Header, footer"], ["Behaviors", "3", "ScrollManager, Reveal"]] },
+        { kind: "p", text: "Normally I'd do this sorting in FigJam, mapping the system from the code and ruling out duplicates. It's a much longer process." },
+      ],
+    },
+    {
+      number: "3",
+      title: "Replace, one place at a time",
       blocks: [
         { kind: "p", text: "By the end of day two the site had 10 shared components, each with a Storybook page, tests and notes the agent can read. Every one went through the same four steps. If you've built a Figma library, they'll feel familiar." },
         { kind: "h3", text: "The rhythm: make it, swap it in, spot the difference, sign off" },
@@ -86,12 +97,11 @@ export const someAssemblyRequired: Article = {
         { kind: "p", text: "The site drew the same button three ways. One Button replaced them, with two variants (solid and outline), two sizes, and hover and focus in CSS. I asked for a focus-ring contrast check before committing." },
         { kind: "h3", text: "Five more at once" },
         { kind: "p", text: "After the inventory review, five more were ready: a Label for small uppercase text, a dashed Callout, an Aside, a grid with hairline rules, and four hand-built buttons moved onto Button." },
-        { kind: "table", head: ["Kind", "Count", "Examples"], rows: [["Primitives", "13", "Button, Label, Eyebrow, TextLink"], ["Blocks", "10", "StatBand, DecisionLog, FlowStrip"], ["Experiences", "8", "Hero, the avatar pieces"], ["Pages", "4", "Home, CaseStudy"], ["Chrome", "3", "Header, footer"], ["Behaviors", "3", "ScrollManager, Reveal"]] },
         { kind: "gotcha", title: "Deleting a component isn't a keystroke.", text: "List its uses, deprecate it, move them over, then delete it on its own branch." },
-        { kind: "p", text: "Normally I'd do this sorting in FigJam, mapping the system from the code and ruling out duplicates. It's a much longer process." },
         { kind: "h3", text: "Stories for the case-study blocks" },
         { kind: "p", text: "The nine blocks my case studies are built from got 21 stories, filled with real copy from my PLMC and Sage case studies and checked against the live pages. Writing them surfaced real accessibility failures, like grey text too faint to read and rows that didn't tell screen readers whether they were open." },
         { kind: "media", type: "screenshot", text: "Keyboard focus on a decision-log row: the browser's blue ring before, the site's olive ring after.", src: "/writing/some-assembly-required/focus-ring.jpg", width: 1600, height: 344, alt: "A decision-log row with keyboard focus, twice: above, the browser's blue ring; below, the site's olive ring.", caption: "Keyboard focus on a decision-log row: the browser's blue ring before, the site's olive ring after." },
+        { kind: "p", text: "When the last place switched, the old hand-written styles were gone, and the live site was running on the design system." },
       ],
     },
     {
@@ -252,6 +262,7 @@ export const someAssemblyRequired: Article = {
   nextCase: { label: 'Sage Healthspan', note: '— the longevity one.', to: '/work/sage' },
   footnotes: [
     { label: "Would I do it again?", text: "Probably not at this scale. For a company with an established brand, or one streamlining its design process with AI, it makes sense." },
+    { label: "Same parts, different instructions", text: "This is one way to put it together. People are proposing about a hundred others right now, with the same parts in a different order. Mine worked for one portfolio. Borrow whatever fits yours." },
     { label: "What's next", text: "Next, I want to build a Figma plugin for this flow, so I'm not going in and out so often." },
   ],
 };

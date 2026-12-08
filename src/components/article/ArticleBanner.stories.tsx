@@ -29,16 +29,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** 3a, the audit: a find-the-components puzzle, line art on the light band. */
+/** 1, the audit: a find-the-components puzzle, line art on the light band. */
 export const Audit: Story = {
-  args: { header: header('3a') },
+  args: { header: header('1') },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('img')).toHaveAttribute('alt', expect.stringContaining('find-the-components'));
   },
 };
 
-/** 3b, components: the Component Match game. */
-export const ComponentMatch: Story = { args: { header: header('3b') } };
+/** 2, deciding what's a component: the Component Match game. */
+export const ComponentMatch: Story = { args: { header: header('2') } };
 
 /** 4, where the human was needed: the robot handing over the Figma gift. */
 export const Gift: Story = {

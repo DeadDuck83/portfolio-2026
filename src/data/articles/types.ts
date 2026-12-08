@@ -90,8 +90,14 @@ export type ArticleBlock =
 export type ArticleHeader = { src: string; alt: string; width: number; height: number };
 
 export interface ArticleSection {
-  /** As written in the article: "1", "3a". Shown before the title ("1."); also the section's id (`#s-3a`). */
-  number: string;
+  /**
+   * As written in the article: "1", "3a". Shown before the title ("1."); also the
+   * section's id (`#s-1`). Leave it out for a section before the numbered ones,
+   * like the opening, and give it an `id` instead.
+   */
+  number?: string;
+  /** The id of a section with no number (`#s-setup`). A section has one or the other. */
+  id?: string;
   title: string;
   /**
    * Shown in the heading in place of the number, like "In conclusion" ("In

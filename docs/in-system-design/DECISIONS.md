@@ -1355,6 +1355,46 @@ branch, from `figma-eyebrow`.
   `figma-components.jpg` wasn't found (not in the repo root, Downloads or Desktop),
   so the old picture still shows under the new size and alt text.
 
+### The build in three jobs (2026-12-07 to 08, branch `content-update`)
+
+- **Decision:** the build is three jobs, each its own section: 1. "Audit the code"
+  (was 3a), 2. "Decide what's a component" (was 3b, "Components"; the contact sheet
+  and the kinds table moved in) and 3. "Replace, one place at a time" (new; the
+  make/swap/diff/sign-off rhythm, Button, the five more and the case-study stories
+  moved in from 3b, with a closing line). Derek's text is moved whole; the new text
+  is the table, connectors and the closing line. Sections 4 to 7 keep their numbers. **Why:** Derek, with another AI,
+  found it too wordy: "I want to break it up better for more understanding about
+  what is going on", in three phases: setup, foundation, replacement.
+- **Decision:** the opening two sections (the hook clip and the setup) have no
+  number, so the numbers start with the build. A section can leave out `number` and
+  take an `id` instead (`#s-hook`, `#s-setup`); its heading and its guide entry then
+  show no number. A test checks every section has one or the other, and no two match.
+  The old anchors `#s-3a` and `#s-3b` are gone, and `#s-1` and `#s-2` now go to Audit
+  and Decide. **Why:** Derek: "are the first 2 even worth a number? The first one is
+  kinda the hook... Then the second one is the inspiration. I think 3a is the first
+  one."
+- **Decision:** the three-jobs table (Job / Claude Code does / I decide) closes the
+  setup, under "The build, in three jobs", just before section 1, not inside it.
+  **Why:** Derek: "the graph with Audit, decide, replace should go above the numbers.
+  Its weird to mention all 3 in the first one."
+- **Decision:** the kinds table's lead-in says it leaves things out ("leaving out a
+  few unused files and one-offs"): its rows add up to 41 of the 47 cards.
+- **Decision:** a third footnote, "Same parts, different instructions", sits between
+  "Would I do it again?" and "What's next": this is one of many ways to set the flow
+  up. **Why:** Derek: "remind people that this is just one of a 100 ways people are
+  proposing that this workflow can be established."
+- **Decision:** no summary line at the top of each job. A bold one-liner opened
+  each of the three at first; it said again what the heading and the table's row
+  already say, so it's gone, and each job opens on Derek's own paragraph. **Why:**
+  Derek: "yeah, no repeating please."
+- **Decision:** the line over the table is in Derek's words: "Here's the outline for
+  the heavy lifting Claude Code does in the beginning, **before** any Figma gets
+  done." The table has no caption. **Why:** Derek: the earlier line ("The build came
+  down to three jobs. Claude Code did the measuring. I made the calls.") "sounds very
+  AI generated"; the caption said the same thing again.
+- **Status:** shipped Dec 8: branch `content-update`, merged to `main` in a pull
+  request.
+
 ---
 
 ## Scope and governance (from the chat about the guide)

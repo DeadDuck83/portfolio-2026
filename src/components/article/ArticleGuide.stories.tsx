@@ -13,7 +13,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** "Some Assembly Required" with section 3a in view: it's marked with the olive line and brighter text. */
-export const ReadingSection3a: Story = {
-  args: { sections, active: sections.findIndex((s) => s.number === '3a') },
+/** "Some Assembly Required" with section 1 in view: it's marked with the olive line and brighter text. The two opening sections have no number. */
+export const ReadingSection1: Story = {
+  args: { sections, active: sections.findIndex((s) => s.number === '1') },
 };
