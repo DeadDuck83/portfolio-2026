@@ -1362,8 +1362,7 @@ branch, from `figma-eyebrow`.
   and the kinds table moved in) and 3. "Replace, one place at a time" (new; the
   make/swap/diff/sign-off rhythm, Button, the five more and the case-study stories
   moved in from 3b, with a closing line). Derek's text is moved whole; the new text
-  is the table, a bold one-line summary at the top of each job, connectors and the
-  closing line. Sections 4 to 7 keep their numbers. **Why:** Derek, with another AI,
+  is the table, connectors and the closing line. Sections 4 to 7 keep their numbers. **Why:** Derek, with another AI,
   found it too wordy: "I want to break it up better for more understanding about
   what is going on", in three phases: setup, foundation, replacement.
 - **Decision:** the opening two sections (the hook clip and the setup) have no
@@ -1384,10 +1383,17 @@ branch, from `figma-eyebrow`.
   "Would I do it again?" and "What's next": this is one of many ways to set the flow
   up. **Why:** Derek: "remind people that this is just one of a 100 ways people are
   proposing that this workflow can be established."
-- **Open:** the bold summary at the top of each job repeats its heading and the
-  table's row. Flagged to Derek (cut them?); kept until he decides.
-- **Status:** pushed Dec 8 on branch `content-update`, not merged. Derek may add
-  another update to it first.
+- **Decision:** no summary line at the top of each job. A bold one-liner opened
+  each of the three at first; it said again what the heading and the table's row
+  already say, so it's gone, and each job opens on Derek's own paragraph. **Why:**
+  Derek: "yeah, no repeating please."
+- **Decision:** the line over the table is in Derek's words: "Here's the outline for
+  the heavy lifting Claude Code does in the beginning, **before** any Figma gets
+  done." The table has no caption. **Why:** Derek: the earlier line ("The build came
+  down to three jobs. Claude Code did the measuring. I made the calls.") "sounds very
+  AI generated"; the caption said the same thing again.
+- **Status:** shipped Dec 8: branch `content-update`, merged to `main` in a pull
+  request.
 
 ---
 

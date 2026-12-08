@@ -46,8 +46,8 @@ export const someAssemblyRequired: Article = {
         { kind: "list", ordered: false, marker: "file", items: ["**CLAUDE.md, the house rules:** build only from existing components and tokens, check Storybook first, and update the other files after every step.", "**GUIDE.md, the recipe:** every step, with the prompts as I ran them, so a person or an AI can repeat it.", "**DECISIONS.md, the why:** each choice and who made it, so a choice I made on purpose doesn't get quietly \"fixed\" back.", "**GAPS.md, the known differences:** what isn't right yet, or what we agreed to live with, like the Eyebrow coming out about 2 pixels narrower in Figma."] },
         { kind: "p", text: "I think this is the biggest gap in most tutorials. Keep these files current and the system stays readable for the next designer, developer or AI. Let them drift, and the AI starts reading your gaps as decisions. They're also why this article could be written at all." },
         { kind: "h3", text: "The build, in three jobs" },
-        { kind: "p", text: "The build came down to three jobs. Claude Code did the measuring. I made the calls." },
-        { kind: "table", head: ["Job", "Claude Code does", "I decide"], rows: [["Audit", "Reads the code and lists every repeated piece and raw value", "Whether the plan still fits the site (mine didn't)"], ["Decide", "Groups the look-alikes and lays them out on one contact sheet", "What's a component, a variant or a one-off"], ["Replace", "Swaps in one place at a time and compares every page, pixel by pixel", "Whether each changed pixel stays"]], caption: "Three jobs: the agent measures, I decide." },
+        { kind: "p", text: "Here's the outline for the heavy lifting Claude Code does in the beginning, **before** any Figma gets done." },
+        { kind: "table", head: ["Job", "Claude Code does", "I decide"], rows: [["Audit", "Reads the code and lists every repeated piece and raw value", "Whether the plan still fits the site (mine didn't)"], ["Decide", "Groups the look-alikes and lays them out on one contact sheet", "What's a component, a variant or a one-off"], ["Replace", "Swaps in one place at a time and compares every page, pixel by pixel", "Whether each changed pixel stays"]] },
       ],
     },
     {
@@ -55,7 +55,6 @@ export const someAssemblyRequired: Article = {
       title: "Audit the code",
       header: { src: "/writing/some-assembly-required/audit-workspace.jpg", alt: "Illustration: a hand-drawn find-the-components puzzle. Along the top, the components to find: a button, a toggle, a checkbox, a dropdown, a text input, a color palette, a modal, a tooltip, a hamburger menu, a toast, a star icon and a broken component. Below, a cluttered design studio where they hide on shelves, screens and a Design System Audit board, with a cat asleep on the desk.", width: 1800, height: 710 },
       blocks: [
-        { kind: "p", text: "**Audit: Claude Code reads the code and lists what it finds, so nothing gets built on guesses.**" },
         { kind: "p", text: "Before building anything, Claude Code read the code and listed what it found: every repeated piece of UI, the raw values (colors, type sizes, spacing and corner radii) and repeated layouts, like the grid used across the case studies. The audit took the first day and changed the plan more than once." },
         { kind: "h3", text: "Work on a branch" },
         { kind: "p", text: "Everything happened on one branch, `feature/design-system-foundation`, with one commit per step. The live site never moved." },
@@ -79,7 +78,6 @@ export const someAssemblyRequired: Article = {
       title: "Decide what's a component",
       header: { src: "/writing/some-assembly-required/component-match.jpg", alt: "Illustration: a Component Match memory game, a grid of cards with matching pairs of buttons, toggles and type samples turned face up, between a cartoon Derek at a laptop and a robot pointing at a match, beside books labelled Buttons, Inputs, Typography and Cards.", width: 1600, height: 800 },
       blocks: [
-        { kind: "p", text: "**Decide: Claude Code groups what it found, and I make the calls it can't.**" },
         { kind: "p", text: "Claude Code can measure everything, but it can't tell what matters. So it listed every repeated element that wasn't a component yet, as a contact sheet: 47 real screenshots from the running site, each with its size, spacing and color. Reviewing pictures instead of code let me quickly mark each one as a component, a one-off or unused." },
         { kind: "media", slot: 5, type: "screenshot", text: "Screenshot: the 47-card contact sheet, step-20/contact-sheet.html in the case-study folder.", file: "step-20/contact-sheet.html", src: "/writing/some-assembly-required/contact-sheet.jpg", width: 1600, height: 1309, alt: "The top of the components contact sheet: the counts by kind (Primitives 13, Blocks 11 and more), then cards for Button, Chip, Eyebrow and Label, each with a screenshot, its files, kind, where it is used and its Storybook folder.", caption: "The top of the 47-card contact sheet." },
         { kind: "p", text: "Here's how the cards sorted, leaving out a few unused files and one-offs:" },
@@ -91,7 +89,6 @@ export const someAssemblyRequired: Article = {
       number: "3",
       title: "Replace, one place at a time",
       blocks: [
-        { kind: "p", text: "**Replace: Claude Code swaps in each component and shows exactly what changed, and I approve every difference.**" },
         { kind: "p", text: "By the end of day two the site had 10 shared components, each with a Storybook page, tests and notes the agent can read. Every one went through the same four steps. If you've built a Figma library, they'll feel familiar." },
         { kind: "h3", text: "The rhythm: make it, swap it in, spot the difference, sign off" },
         { kind: "list", ordered: true, items: ["**Make it:** like selecting a frame and choosing Create component. Claude Code turns something the site already shows into one component built only from tokens.", "**Swap it in:** one hand-built copy gets replaced with the component. Just one spot, so if something looks off you know where it came from.", "**Spot the difference:** Claude Code screenshots every page before and after and highlights every pixel that changed, even ones too small to see.", "**Sign off:** like a design review. I check each change and keep it or send it back."] },
