@@ -1,6 +1,8 @@
 import type { Article } from './types';
 import flowAtAGlance from './some-assembly-required/flow-at-a-glance.svg?raw';
 import howTheWorkFlows from './some-assembly-required/how-the-work-flows.svg?raw';
+import { auditFindGame } from './some-assembly-required/find-game';
+import { componentMatchGame } from './some-assembly-required/match-game';
 
 /**
  * "Some Assembly Required": Derek's article on setting up an AI design system on
@@ -53,7 +55,7 @@ export const someAssemblyRequired: Article = {
     {
       number: "1",
       title: "Audit the code",
-      header: { src: "/writing/some-assembly-required/audit-workspace.jpg", alt: "Illustration: a hand-drawn find-the-components puzzle. Along the top, the components to find: a button, a toggle, a checkbox, a dropdown, a text input, a color palette, a modal, a tooltip, a hamburger menu, a toast, a star icon and a broken component. Below, a cluttered design studio where they hide on shelves, screens and a Design System Audit board, with a cat asleep on the desk.", width: 1800, height: 710 },
+      header: { src: "/writing/some-assembly-required/audit-find-2400.jpg", srcSet: "/writing/some-assembly-required/audit-find-2400.jpg 2400w, /writing/some-assembly-required/audit-find-4296.jpg 4296w", game: auditFindGame, alt: "Illustration: a hand-drawn find-the-components game, titled \"Find these elements in the image\". Along the top, the components to find: a button, a toggle, a checkbox, a dropdown, a text input, a color palette, a modal, a tooltip, a hamburger menu, a toast, a star icon and a broken component. Below, a cluttered design studio where they hide on shelves, screens and a Design System Audit board, with a cat asleep on the desk.", width: 2400, height: 1091 },
       blocks: [
         { kind: "p", text: "Before building anything, Claude Code read the code and listed what it found: every repeated piece of UI, the raw values (colors, type sizes, spacing and corner radii) and repeated layouts, like the grid used across the case studies. The audit took the first day and changed the plan more than once." },
         { kind: "h3", text: "Work on a branch" },
@@ -76,7 +78,7 @@ export const someAssemblyRequired: Article = {
     {
       number: "2",
       title: "Decide what's a component",
-      header: { src: "/writing/some-assembly-required/component-match.jpg", alt: "Illustration: a Component Match memory game, a grid of cards with matching pairs of buttons, toggles and type samples turned face up, between a cartoon Derek at a laptop and a robot pointing at a match, beside books labelled Buttons, Inputs, Typography and Cards.", width: 1600, height: 800 },
+      header: { src: "/writing/some-assembly-required/component-match-board-2400.jpg", srcSet: "/writing/some-assembly-required/component-match-board-2400.jpg 2400w, /writing/some-assembly-required/component-match-board-3600.jpg 3600w", game: componentMatchGame, alt: "Illustration: the Component Match game, titled \"Find the matching design components\", between a cartoon Derek at a laptop and a smiling robot sitting on books labelled Buttons, Inputs, Typography and Cards.", width: 2400, height: 989 },
       blocks: [
         { kind: "p", text: "Claude Code can measure everything, but it can't tell what matters. So it listed every repeated element that wasn't a component yet, as a contact sheet: 47 real screenshots from the running site, each with its size, spacing and color. Reviewing pictures instead of code let me quickly mark each one as a component, a one-off or unused." },
         { kind: "media", slot: 5, type: "screenshot", text: "Screenshot: the 47-card contact sheet, step-20/contact-sheet.html in the case-study folder.", file: "step-20/contact-sheet.html", src: "/writing/some-assembly-required/contact-sheet.jpg", width: 1600, height: 1309, alt: "The top of the components contact sheet: the counts by kind (Primitives 13, Blocks 11 and more), then cards for Button, Chip, Eyebrow and Label, each with a screenshot, its files, kind, where it is used and its Storybook folder.", caption: "The top of the 47-card contact sheet." },

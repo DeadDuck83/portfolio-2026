@@ -1435,6 +1435,61 @@ branch, from `figma-eyebrow`.
 - **Status:** shipped Dec 9: branch `article-narration`, merged to `main` in a pull
   request.
 
+### The find-it game (2026-12-09, branch `find-game`)
+
+- **Decision:** section 1's header picture is a game: Derek's new version of the
+  picture, titled "Find these elements in the image", with the twelve to find along
+  the top (`audit-find-2400.jpg`, and `-4296` for a phone's full-screen view;
+  `audit-workspace.jpg` retired). **Why:** Derek: "I wanted to create two in-article
+  games that people can play while they're going through the article ... I'm
+  basically turning the images into the game." Search-and-find first; the matching
+  game (section 2's picture) comes next.
+- **Decision:** played in the picture itself: click an element where it hides and it
+  gets a ring, and a count under that element along the top fills in. On a phone the
+  picture is too small to tap, so a Play button opens it full screen, at the screen's
+  height, scrolling sideways. **Why:** Derek picked "In the picture" over a separate
+  game area.
+- **Decision:** find 3 copies of each element, or all of them where it has fewer
+  (29 finds in all: the tooltip hides once, five elements twice, six three times or
+  more). **Why:** Derek: "maybe just a few of every copy. Like 3."
+- **Decision:** a miss is a small circle that fades, never a penalty; "Show me" puts
+  dashed rings round every copy not found yet and ends the round; "Start over" clears
+  it. A tap needn't land on the lines: each copy's area grows to at least 120 pixels
+  of the picture across. Hiding spots are boxes read off the drawing by hand
+  (`find-game.ts`), and a test checks each one is found by a click on its middle.
+- **Decision:** the rings and the miss circle animate like everything else, so Pause
+  motion stops them.
+- **Status:** built Dec 9 on branch `find-game`; Derek played it on localhost: "That
+  looks great", the phone's full-screen view included. He may edit the words later.
+
+### The match game (2026-12-09, branch `find-game`)
+
+- **Decision:** section 2's header picture is a memory game: twelve tiles face down
+  on the picture's board, a pair of each face. Flip two; a match stays up, a miss
+  turns back down after a second (or at once, when you flip the next tile). **Why:**
+  Derek's note on the picture: "a tile-flipping game ... Something very simple where
+  you flip the card and if they match they stay up and if they don't match they try
+  again. Maybe it can keep score somewhere as well."
+- **Decision:** the score is the same line under the band as the find-it game's:
+  the last try (a match, or no match), pairs found and tries. A finished game says
+  how many tries it took and remembers the best in this browser (`localStorage`,
+  `game_best:sar-component-match`), so a second game can beat it.
+- **Decision:** the tiles are drawn, not cut from the picture: each face and the back
+  is an SVG file made to match Derek's tiles (navy outline, cream face with an orange
+  lip, purple back with a sparkle), and the picture has its own drawn tiles painted
+  out (a smooth fit to the yellow around them), so a tile flips over yellow, not over
+  a copy of itself. Both are made by scripts in the case-study folder
+  (`handoff/match-game/`). The six faces: Button, Toggle and Typography from the
+  picture; Text input and Card from the books beside the robot; Checkbox from the
+  find-it game. **Why:** Derek offered vectors ("Let me know if you need more screens
+  or things to be vectorized"); these stand in until he makes his own, and swapping
+  a file swaps a tile.
+- **Decision:** on a phone the picture shows only its title and board, so the tiles
+  are about 80px across; no full-screen view needed. With Pause motion, a flip is a
+  swap.
+- **Status:** built Dec 9 on branch `find-game`; Derek played it on localhost: "I
+  think you got it on the 1st try." Not pushed yet.
+
 ---
 
 ## Scope and governance (from the chat about the guide)

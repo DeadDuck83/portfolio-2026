@@ -483,6 +483,242 @@
   }
 }
 
+/* ---- A header picture that's a search-and-find game (ArticleFindGame): the
+   picture in its band, played in place; a line under the band keeps score
+   (.art-game__status, shared with the memory game). On a phone, Play opens it
+   full screen, scrolling sideways. ---- */
+.art-banner--game {
+  margin-bottom: 0;
+}
+.art-find__board {
+  position: relative;
+  width: min(100%, calc(clamp(220px, 34vw, 540px) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
+}
+.art-find__board[data-playing] {
+  cursor: crosshair;
+}
+.art-find__board > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+@media (min-width: 648px) {
+  .art-banner > .art-find__board > img {
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+}
+@media (max-width: 647px) {
+  .art-banner > .art-find__board {
+    width: 100%;
+  }
+}
+/* the marks: in the picture's own pixels, so they scale with it */
+.art-find__marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.art-find__count rect {
+  fill: var(--color-drawing-line);
+}
+.art-find__count text {
+  fill: var(--color-surface-light);
+  font: 600 34px var(--font-text);
+  text-anchor: middle;
+}
+.art-find__count--done rect {
+  fill: var(--color-accent);
+}
+.art-find__ring {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 12;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: findPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+/* Show me: where the rest were */
+.art-find__ring--shown {
+  stroke: var(--color-drawing-line);
+  stroke-opacity: 0.55;
+  stroke-width: 9;
+  stroke-dasharray: 26 18;
+}
+.art-find__miss {
+  fill: none;
+  stroke: var(--color-drawing-line);
+  stroke-opacity: 0.45;
+  stroke-width: 8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: findMiss 0.8s ease-out forwards;
+}
+@keyframes findPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes findMiss {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+.art-find__play {
+  position: absolute;
+  right: 0;
+  bottom: 0.8rem;
+  left: 0;
+  display: flex;
+  justify-content: center;
+}
+.art-game__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin: 1.1rem 0 clamp(2.5rem, 6vh, 4rem);
+}
+.art-game__text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-body);
+}
+.art-game__actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ---- A header picture that's a memory game (ArticleMatchGame): the picture,
+   drawn with its board empty, and twelve tiles over the board that flip in 3D.
+   On a phone the window shows only the board, so the tiles are big enough to
+   tap. Pause motion turns the flips into swaps (global.css). ---- */
+.art-match {
+  position: relative;
+  width: min(100%, calc(clamp(220px, 34vw, 540px) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.art-match__picture {
+  position: absolute;
+}
+.art-match__picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+@media (min-width: 648px) {
+  .art-match__picture > img {
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+}
+@media (max-width: 647px) {
+  .art-match {
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  }
+}
+.art-match__tile {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 14%;
+  background: none;
+  cursor: pointer;
+  perspective: 500px;
+}
+.art-match__tile:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.art-match__tile[aria-disabled='true'] {
+  cursor: default;
+}
+.art-match__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.art-match__tile[data-up] .art-match__card {
+  transform: rotateY(180deg);
+}
+.art-match__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: filter 0.2s;
+}
+.art-match__face--front {
+  transform: rotateY(180deg);
+}
+.art-match__tile:not([data-up]):hover .art-match__face {
+  filter: brightness(1.1);
+}
+/* a pair found: both tiles bounce once, after the flip */
+.art-match__tile[aria-disabled='true'] {
+  animation: matchPop 0.45s 0.35s ease-out both;
+}
+@keyframes matchPop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+/* a phone: the picture full screen, as tall as it fits, scrolling sideways */
+.art-find__dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.art-find__dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.art-find__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem var(--layout-side-pad);
+}
+.art-find__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  background: var(--color-surface-light);
+}
+.art-find__scroll > .art-find__board {
+  width: auto;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+}
+
 /* ---- Numbered steps down a dashed line (the Eyebrow's own dashes): one change
    followed from where it started to where it landed. Each step holds blocks. ---- */
 .art-steps {
