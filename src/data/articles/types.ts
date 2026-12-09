@@ -86,8 +86,57 @@ export type ArticleBlock =
   /** Pictures side by side, each with a small tag ("Before", "After"), under one caption. */
   | { kind: 'pair'; items: { src: string; alt: string; width: number; height: number; tag: string }[]; caption?: Rich };
 
-/** A section's header picture: a file in `public/`, with what it shows for screen readers. */
-export type ArticleHeader = { src: string; alt: string; width: number; height: number };
+/** A box in a picture's own pixels: left, top, right, bottom. */
+export type Box = readonly [x0: number, y0: number, x1: number, y1: number];
+
+/**
+ * A search-and-find game in a header picture: the picture shows what to find
+ * along its top (each item's `key`), and hides copies of each in the scene below.
+ * Find `goal` copies of each item, or all of them where there are fewer. Boxes are
+ * in the pixels of a picture `width` x `height` (its largest file).
+ */
+export type FindGame = {
+  kind: 'find';
+  width: number;
+  height: number;
+  goal: number;
+  items: { id: string; label: string; key: Box; copies: Box[] }[];
+};
+
+/**
+ * A memory game in a header picture: twelve tiles face down where the picture
+ * has its board (the picture is drawn with the board empty), a pair of each
+ * face. Flip two: a match stays up. `cols` and `rows` are the tiles' edges, in
+ * the pixels of a picture `width` x `height`. Each face, and the tiles' back, is
+ * a picture file. `phone`: the part of the picture a phone shows, so the tiles
+ * are big enough to tap.
+ */
+export type MatchGame = {
+  kind: 'match';
+  /** Remembers the visitor's best score, in this browser. */
+  id: string;
+  width: number;
+  height: number;
+  cols: (readonly [number, number])[];
+  rows: (readonly [number, number])[];
+  back: string;
+  faces: { id: string; label: string; src: string }[];
+  phone: Box;
+};
+
+/**
+ * A section's header picture: a file in `public/`, with what it shows for screen
+ * readers. `srcSet` offers bigger files (a phone's full-screen game needs one).
+ * `game`: the picture is a game (ArticleFindGame, ArticleMatchGame).
+ */
+export type ArticleHeader = {
+  src: string;
+  srcSet?: string;
+  alt: string;
+  width: number;
+  height: number;
+  game?: FindGame | MatchGame;
+};
 
 export interface ArticleSection {
   /**
