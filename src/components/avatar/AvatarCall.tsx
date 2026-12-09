@@ -6,12 +6,14 @@ import { noteCaseStudySource, track, trackOnce, type AvatarPromptKind } from '..
 import { guideFocus, setGuideShirt, useGuideNudge } from '../../lib/guide';
 import { AvatarController, State } from './controller';
 import {
+  ARTICLE_WALKS,
   CASE_WALKS,
   CHIPS,
   KEEP_GOING_FROM,
   SHIRTS,
   makeBag,
   wordEnds,
+  type ArticleWalkId,
   type CaseId,
   type Chip,
   type Destination,
@@ -55,6 +57,8 @@ type Props = {
   open: boolean;
   /** Opened by itself, not by a click: greet muted, with captions. */
   auto: boolean;
+  /** An article's Listen button: play its walk (once per `seq`) instead of the hello. */
+  walk?: { id: ArticleWalkId; seq: number } | null;
   corner: Corner;
   onCorner: (c: Corner) => void;
   onReady: () => void;
@@ -66,7 +70,7 @@ type Props = {
  * There's no Connect step: the first time it opens he's already on the call
  * and says hello.
  */
-export default function AvatarCall({ open, auto, corner, onCorner, onReady, onClose }: Props) {
+export default function AvatarCall({ open, auto, walk, corner, onCorner, onReady, onClose }: Props) {
   const navigate = useNavigate();
   // the avatar on show (footer: cartoon or real); AvatarStage hands up its Rive instance
   const look = useAvatarLook();
@@ -81,6 +85,8 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
   const [soundHint, setSoundHint] = useState(false);
   const [camera, setCamera] = useState(true);
   const [muted, setMuted] = useState(false);
+  /** A line is paused (the tile's Pause button), mid-sentence. */
+  const [paused, setPaused] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -117,6 +123,7 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
     if (!rive) return;
     try {
       ctl.current = new AvatarController(rive);
+      ctl.current.onPausedChange = setPaused;
       void ctl.current.track('join');
       // after a switch to the other avatar: the same sound setting and shirt
       ctl.current.setMuted(muted);
@@ -131,6 +138,7 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
       ctl.current?.dispose();
       // while the other avatar loads there's no one to speak
       ctl.current = null;
+      setPaused(false);
     };
     // onReady is stable enough; re-running would rebuild the controller;
     // muted and shirt are read once, for the new avatar
@@ -460,10 +468,15 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
     patch(id, { text: said, live: false, ...(finished ? extra : {}) });
   };
 
+  // the last Listen press whose walk has started
+  const walked = useRef(0);
+
   // He joins the first time the card opens. Opened by itself (no click yet),
   // the browser won't play sound, so the hello runs muted with captions.
+  // Opened by an article's Listen button, the walk is the hello.
   useEffect(() => {
     if (!open || !ctlReady || live) return;
+    if (walk && walk.seq !== walked.current) return;
     if (auto) {
       autoMuted.current = true;
       setSoundHint(true);
@@ -596,6 +609,43 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
   );
   useGuideNudge(onNudge);
 
+  // An article he narrates (its Listen button): the whole walk, beat by beat,
+  // bringing each anchored section up as he starts it.
+  const walkArticle = async (id: ArticleWalkId) => {
+    wake();
+    const token = ++askToken.current;
+    const completed = prompted(`listen-${id}`, 'article-walk');
+    ctl.current?.stop();
+    const w = ARTICLE_WALKS[id];
+    post({ text: w.label, me: true });
+    setBusy('article');
+    for (const beat of w.beats) {
+      if (token !== askToken.current) break;
+      if (beat.anchor) {
+        guideFocus({ section: 'article', step: beat.anchor });
+        await new Promise((r) => window.setTimeout(r, 450)); // let the scroll land first
+      }
+      if (token !== askToken.current) break;
+      await say(beat.line);
+      // typed: give the visitor time to read before moving on
+      if (!camera && token === askToken.current) await new Promise((r) => window.setTimeout(r, 1800));
+    }
+    if (token === askToken.current) {
+      setBusy(null);
+      completed();
+    }
+  };
+
+  // each Listen press plays the walk once, as soon as he's on the call
+  useEffect(() => {
+    if (!open || !ctlReady || !walk || walk.seq === walked.current) return;
+    walked.current = walk.seq;
+    setLive(true);
+    void walkArticle(walk.id);
+    // walkArticle is rebuilt each render; `seq` gates it to once per press
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, ctlReady, walk]);
+
   // A case study he narrates: take them there, give the short version from the
   // top of the page, and offer the rest.
   const walkCase = async (d: Destination & { walk: CaseId }) => {
@@ -662,6 +712,14 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
     if (!on) ctl.current?.stop();
   };
 
+  // Pause / Resume: holds his line (and any walk) mid-sentence, then picks it up again
+  const togglePause = () => {
+    const c = ctl.current;
+    if (!c) return;
+    if (c.paused) c.resume();
+    else c.pause();
+  };
+
   const toggleSound = () => {
     ctl.current?.unlock();
     autoMuted.current = false;
@@ -694,8 +752,10 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
           dragged.current = false;
           return;
         }
-        if (compact || Date.now() - tapped.current < 500) {
+        const onPause = (e.target as HTMLElement).closest('[data-pause]');
+        if (!onPause && (compact || Date.now() - tapped.current < 500)) {
           // a tap on the compact face (mobile) only brings the card back
+          // (the Pause button works as it is, compact or not)
           tapped.current = 0;
           e.preventDefault();
           e.stopPropagation();
@@ -734,6 +794,15 @@ export default function AvatarCall({ open, auto, corner, onCorner, onReady, onCl
               ))}
             <button onClick={toggleCamera}>{camera ? 'Camera off' : 'Camera on'}</button>
           </div>
+        )}
+        {/* while he's talking out loud: a small icon in the corner holds him mid-sentence
+            (it stays on the compact card, so it needs no hover or tap to reach) */}
+        {live && camera && (busy !== null || paused) && (
+          <button className={styles.pause} onClick={togglePause} data-pause="" aria-label={paused ? 'Resume' : 'Pause'} title={paused ? 'Resume' : 'Pause'}>
+            <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+              {paused ? <path d="M3 1.2v9.6l7.6-4.8z" fill="currentColor" /> : <path d="M2.4 1.5h2.6v9H2.4zM7 1.5h2.6v9H7z" fill="currentColor" />}
+            </svg>
+          </button>
         )}
       </div>
 

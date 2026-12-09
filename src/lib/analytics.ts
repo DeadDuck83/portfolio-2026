@@ -27,7 +27,7 @@ export type CaseSectionId = 'brief' | 'context' | 'users' | 'process' | 'solutio
 export type HomeSectionId = 'work' | 'about' | 'contact';
 /** How the visitor got to a case study. */
 export type CaseStudySource = 'work-grid' | 'next-case' | 'avatar' | 'direct' | 'other';
-export type AvatarPromptKind = 'question' | 'tour' | 'case-walk' | 'keep-going' | 'shirt';
+export type AvatarPromptKind = 'question' | 'tour' | 'case-walk' | 'keep-going' | 'shirt' | 'article-walk';
 
 /** Every custom event the site sends, with its properties. */
 export type AnalyticsEvents = {
@@ -43,7 +43,7 @@ export type AnalyticsEvents = {
   ExternalProfileClick: { profile: 'linkedin'; source: 'hero' | 'contact' };
   ResumeClick: { source: 'hero' | 'contact' };
   // avatar
-  AvatarOpened: { source: 'hero-tile' | 'button' | 'auto' };
+  AvatarOpened: { source: 'hero-tile' | 'button' | 'auto' | 'article' };
   AvatarPromptSelected: { promptId: string; kind: AvatarPromptKind };
   AvatarInteractionCompleted: { promptId: string; kind: AvatarPromptKind; durationSeconds: number };
   AvatarClosed: { durationSeconds: number; interactionCount: number };

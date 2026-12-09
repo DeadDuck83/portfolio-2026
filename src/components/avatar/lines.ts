@@ -30,6 +30,7 @@ export type LineId =
   | 'footer'
   | 'typing'
   | `cs-${CaseId}-${'short' | 1 | 2 | 3 | 4}`
+  | `art-sar-${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}`
   | (typeof WISDOM)[number];
 
 export type Track = {
@@ -67,6 +68,37 @@ export const CASE_WALKS: Record<CaseId, CaseWalk> = {
 };
 /** "Keep going" starts here (0-based): the short version stands in for the context beat. */
 export const KEEP_GOING_FROM = 1;
+
+export type ArticleWalkId = 'some-assembly-required';
+
+/**
+ * Narrated articles (Derek's script, word for word:
+ * portfolio-2026-case-study/handoff/narration-script.md). The Listen button under
+ * the article's intro opens the card and plays the whole walk, no short version
+ * first. A beat with an `anchor` brings that part of the page up as he starts it
+ * ('top', a section's number or id, or a subheading's id); one without stays
+ * where the page is.
+ * `label` is what the visitor "says" in the chat.
+ */
+export type ArticleWalk = { label: string; beats: { line: LineId; anchor?: string }[] };
+export const ARTICLE_WALKS: Record<ArticleWalkId, ArticleWalk> = {
+  'some-assembly-required': {
+    label: 'Walk me through the article',
+    beats: [
+      { line: 'art-sar-1', anchor: 'top' }, // why he tried it
+      { line: 'art-sar-2', anchor: 'setup' }, // Christine's flow
+      { line: 'art-sar-3' }, // how things were
+      { line: 'art-sar-4', anchor: 'files' }, // the four files, where the article lists them; then the audit
+      { line: 'art-sar-5', anchor: '1' }, // the heavy lifting: the audit and the sorting
+      { line: 'art-sar-6', anchor: '3' }, // swapping it in
+      { line: 'art-sar-7', anchor: '5' }, // the Figma round trip
+      { line: 'art-sar-8' },
+      { line: 'art-sar-9', anchor: '7' }, // wrap up
+      { line: 'art-sar-10' },
+    ],
+  },
+};
+export const isArticleWalk = (slug: string | undefined): slug is ArticleWalkId => !!slug && slug in ARTICLE_WALKS;
 
 /** One stop on a guided tour: optionally bring part of the page into focus, then say a line. */
 export type TourStep = { line: LineId; focus?: GuideFocus };

@@ -58,7 +58,7 @@ export default function HeroAvatar() {
       ref={ref}
       type="button"
       className={`hx-avatar${live ? ' is-live' : ''}${away ? ' is-away' : ''}`}
-      onClick={() => openAvatar('hero')}
+      onClick={() => openAvatar('hero-tile')}
       aria-hidden={away || undefined}
       tabIndex={away ? -1 : undefined}
     >

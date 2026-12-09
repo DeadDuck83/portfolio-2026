@@ -42,7 +42,7 @@ export default function ArticleBlock({ block }: { block: Block }) {
       );
     case 'h3':
       return (
-        <h3 className="art-h3">
+        <h3 className="art-h3" id={block.id && `s-${block.id}`}>
           <RichText text={block.text} />
         </h3>
       );

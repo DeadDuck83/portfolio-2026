@@ -1,7 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { getArticle } from '../data/articles';
 import { useScrollProgress } from '../hooks/useScrollProgress';
+import { useGuideFocus } from '../lib/guide';
+import { motionOff } from '../lib/motion';
+import { openAvatar } from '../components/avatar/dock';
+import { isArticleWalk } from '../components/avatar/lines';
 import Grain from '../components/Grain';
 import SiteFooter from '../components/SiteFooter';
 import CaseStudyHeader from '../components/casestudy/CaseStudyHeader';
@@ -11,6 +15,7 @@ import ArticleBanner from '../components/article/ArticleBanner';
 import ArticleBulb from '../components/article/ArticleBulb';
 import ArticleGuide from '../components/article/ArticleGuide';
 import RichText from '../components/article/RichText';
+import Button from '../ui/Button';
 import Eyebrow from '../ui/Eyebrow';
 import Label from '../ui/Label';
 import '../styles/article.css';
@@ -24,7 +29,9 @@ import '../styles/article.css';
  * conclusion" in its place, or neither for an opening section; some on a band of
  * their own color, some under a picture edge to edge), the article's
  * blocks, optional footnotes, and a guide down the side that marks the section
- * you're in. New articles are new data files.
+ * you're in. An article with a narrated walk (the avatar's `ARTICLE_WALKS`) gets
+ * a Listen button under its intro; as he talks, each section he names comes up.
+ * New articles are new data files.
  */
 export default function Article() {
   const { slug } = useParams();
@@ -36,7 +43,16 @@ export default function Article() {
     if (article) document.title = `${article.title.lead.replace(/:$/, '')} — Derek Moore`;
   }, [article]);
 
+  // The avatar narrates the article: bring each section up as he starts it.
+  const focusSection = useCallback((id: string) => {
+    const behavior: ScrollBehavior = motionOff() ? 'auto' : 'smooth';
+    if (id === 'top') window.scrollTo({ top: 0, behavior });
+    else document.getElementById(`s-${id}`)?.scrollIntoView({ behavior, block: 'start' });
+  }, []);
+  useGuideFocus('article', focusSection);
+
   if (!article) return <Navigate to="/" replace />;
+  const walk = isArticleWalk(article.slug) ? article.slug : null;
 
   return (
     <div ref={rootRef} className="art">
@@ -61,6 +77,13 @@ export default function Article() {
             <p className="art-intro">
               <RichText text={article.intro} />
             </p>
+          )}
+          {walk && (
+            <div className="art-listen">
+              <Button variant="outline" onClick={() => openAvatar('article', walk)}>
+                Listen to a 3-minute walk-through
+              </Button>
+            </div>
           )}
         </header>
 
