@@ -1395,6 +1395,46 @@ branch, from `figma-eyebrow`.
 - **Status:** shipped Dec 8: branch `content-update`, merged to `main` in a pull
   request.
 
+### The narrated walk (2026-12-09, branch `article-narration`)
+
+- **Decision:** the avatar can narrate the article. A Listen button under the intro
+  ("Listen to a 3-minute walk-through", Button `outline`) opens the call card and plays
+  the whole walk in place of his hello, with no short version first. **Why:** Derek:
+  "because of how dense the sum assembly required article is, it might be really
+  great to have that as something that my AI can narrate."
+- **Decision:** the walk is Derek's own script, word for word
+  (`portfolio-2026-case-study/handoff/narration-script.md`), in ten clips
+  (`art-sar-1` to `10`) split at his paragraph breaks. A clip can bring its part of
+  the page up as it starts: the top, a section, or a subheading with an `id` (the
+  setup's "The files that keep it running" is `files`). The data is `ARTICLE_WALKS`
+  in `src/components/avatar/lines.ts`. **Why:** Derek: "keep it in my voice for now."
+  The lines flagged against the article ("mostly hands-off", the sand shades,
+  "pushed the change back to code", "Before letting Claude touch anything") stay as
+  he wrote them.
+- **Decision:** the four files moved into "How things were", so he names them while
+  the page shows them; the clip scrolls to the file list. **Why:** Derek: "I wonder
+  if it would sound better if the 4 files ... should go in the beat 2 where they are
+  in the article?", then his rewrite of that part.
+- **Decision:** the walk's voice is sped up 1.11x, not the other lines' 1.25x, with
+  the same +1 semitone. ElevenLabs read this text faster than the earlier lines, so
+  1.25x would have run at about 5.4 syllables a second against the other lines'
+  median of 4.83; 1.11x lands each clip between 4.6 and 5.2. **Why:** Derek: "match
+  the speed of the other voice elements after the voice render." The recordings as
+  made are in the hey-avatar repo (`speech/art-sar-*`), so the speed can change
+  without paying for new ones.
+- **Decision:** while he talks, a small round Pause / Resume icon sits in the bottom-
+  right corner of his picture, on the compact card too, so it needs no hover or tap
+  to reach. It holds any line mid-sentence (the voice, the mouth and the captions),
+  and a walk waits with it. Built by hand like the tile's other controls (GAPS.md).
+  **Why:** Derek: "I need to be able to pause it since its so dang long", then "it
+  should only be there when they hover, or maybe smaller and just the icon on the
+  bottom right corner." The icon, because phones have no hover.
+- **Decision:** analytics: `AvatarOpened` gets the source `article`, and the walk is
+  `AvatarPromptSelected` with the kind `article-walk` and the id
+  `listen-some-assembly-required` (`docs/analytics-events.md`).
+- **Status:** shipped Dec 9: branch `article-narration`, merged to `main` in a pull
+  request.
+
 ---
 
 ## Scope and governance (from the chat about the guide)

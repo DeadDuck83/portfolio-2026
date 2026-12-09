@@ -18,8 +18,8 @@ export type MediaType = 'video' | 'diagram' | 'screenshot' | 'picture' | 'text' 
 export type ArticleBlock =
   /** A paragraph. */
   | { kind: 'p'; text: Rich }
-  /** A subheading inside a section. */
-  | { kind: 'h3'; text: Rich }
+  /** A subheading inside a section. `id`: a place to link or scroll to (`#s-{id}`), like the avatar's walk. */
+  | { kind: 'h3'; text: Rich; id?: string }
   /** A bulleted or numbered list. `marker: 'file'`: a list of files, each item led by a small Markdown file icon instead of a dash. */
   | { kind: 'list'; ordered: boolean; items: Rich[]; marker?: 'file' }
   /** "Gotcha: {title}" and what it means: a step the assembly instructions left out. */

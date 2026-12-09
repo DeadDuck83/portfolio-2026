@@ -69,6 +69,10 @@
 }
 /* the intro under the title: a short paragraph a size up from the body text, as
    wide as the reading column below it */
+/* the Listen button under the intro: the avatar walks through the article */
+.art-listen {
+  margin-top: clamp(1.4rem, 3.5vh, 2rem);
+}
 .art-intro {
   max-width: 46rem;
   margin: clamp(1.6rem, 4vh, 2.4rem) 0 0;
@@ -104,6 +108,7 @@
   color: var(--color-accent-bright);
 }
 .art-h3 {
+  scroll-margin-top: 90px; /* below the header, when the avatar's walk brings one up */
   margin: 2.4rem 0 0;
   font-size: 1.2rem;
   font-weight: 600;

@@ -5,8 +5,12 @@ import { useEffect, useState } from 'react';
  * ("anchor on chapter 2 of the journey"). Sections opt in by listening; the
  * guide never reaches into their DOM, so either side can change freely.
  */
-/** What each section can be asked to focus: journey chapter 1..n (n+1 = Today), or a case study section id ('c0' = the top). */
-type FocusSteps = { about: number; case: string };
+/**
+ * What each section can be asked to focus: journey chapter 1..n (n+1 = Today), a
+ * case study section id ('c0' = the top), or an article section's number or id
+ * ('top' = the top).
+ */
+type FocusSteps = { about: number; case: string; article: string };
 export type GuideFocus = { [S in keyof FocusSteps]: { section: S; step: FocusSteps[S] } }[keyof FocusSteps];
 
 const EVENT = 'guide:focus';

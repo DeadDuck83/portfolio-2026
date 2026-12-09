@@ -30,3 +30,27 @@ describe('nearestCorner', () => {
     expect(nearestCorner(1100, 50, 1200, 800)).toEqual({ h: 'right', v: 'top' });
   });
 });
+
+import { existsSync, readFileSync } from 'node:fs';
+import { articles } from '../../data/articles';
+import { ARTICLE_WALKS } from './lines';
+
+describe('ARTICLE_WALKS', () => {
+  it('plays recorded lines and anchors on sections the article has', () => {
+    for (const [slug, walk] of Object.entries(ARTICLE_WALKS)) {
+      // sections, and subheadings with an id
+      const sections = articles[slug].sections;
+      const ids = new Set([
+        ...sections.map((s) => s.number ?? s.id),
+        ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === 'h3' && b.id ? [b.id] : []))),
+      ]);
+      for (const { line, anchor } of walk.beats) {
+        if (anchor && anchor !== 'top') expect(ids.has(anchor), `${line} anchors on ${anchor}`).toBe(true);
+        for (const ext of ['mp3', 'json']) expect(existsSync(`public/avatar/speech/${line}.${ext}`), `${line}.${ext}`).toBe(true);
+        // sped up like every other line (hey-avatar cartoon/tools/voice.py), never twice
+        const track = JSON.parse(readFileSync(`public/avatar/speech/${line}.json`, 'utf8')) as Track & { voice?: object };
+        expect(track.voice, line).toBeDefined();
+      }
+    }
+  });
+});

@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useState, useSyncExternalSt
 import { track } from '../../lib/analytics';
 import { lookAsset, useAvatarLook } from './look';
 import { cornerStyle, loadCorner, saveCorner, type Corner } from './corner';
-import { AVATAR_OPEN_EVENT, dockMounted, dockVisible, setCallOpen, subscribeDock, unlockAvatarAudio } from './dock';
+import { AVATAR_OPEN_EVENT, dockMounted, dockVisible, setCallOpen, subscribeDock, unlockAvatarAudio, type AvatarOpenDetail } from './dock';
+import type { ArticleWalkId } from './lines';
 import styles from './avatarGuide.module.css';
 
 // The call (Rive runtime + avatar, ~2.5 MB) loads only after the page has.
@@ -37,6 +38,8 @@ export default function AvatarGuide() {
   /** The card opened by itself (no click yet), so it greets silently. */
   const [auto, setAuto] = useState(false);
   const [dismissed] = useState(wasDismissed);
+  /** An article's Listen button asked for its walk (`seq` counts presses, so a second one replays it). */
+  const [walk, setWalk] = useState<{ id: ArticleWalkId; seq: number } | null>(null);
   const [corner, setCorner] = useState<Corner>(loadCorner);
   const moveTo = (c: Corner) => {
     setCorner(c);
@@ -54,13 +57,15 @@ export default function AvatarGuide() {
     };
   }, []);
 
-  // The hero's docked invite (dock.ts) can open the card directly.
+  // The hero's docked invite and an article's Listen button (dock.ts) open the card directly.
   useEffect(() => {
-    const onOpen = () => {
+    const onOpen = (e: Event) => {
+      const { source, walk: id } = (e as CustomEvent<AvatarOpenDetail>).detail;
       setLoad(true);
       setAuto(false);
       setOpen(true);
-      track('AvatarOpened', { source: 'hero-tile' }); // the only caller of openAvatar() today
+      if (id) setWalk((w) => ({ id, seq: (w?.seq ?? 0) + 1 }));
+      track('AvatarOpened', { source });
     };
     window.addEventListener(AVATAR_OPEN_EVENT, onOpen);
     return () => window.removeEventListener(AVATAR_OPEN_EVENT, onOpen);
@@ -96,7 +101,7 @@ export default function AvatarGuide() {
     <>
       {load && (
         <Suspense fallback={null}>
-          <AvatarCall open={open} auto={auto} corner={corner} onCorner={moveTo} onReady={() => setReady(true)} onClose={close} />
+          <AvatarCall open={open} auto={auto} walk={walk} corner={corner} onCorner={moveTo} onReady={() => setReady(true)} onClose={close} />
         </Suspense>
       )}
       {showFab && (

@@ -28,7 +28,13 @@ export class AvatarController {
   private pending: ((r: Spoken) => void) | null = null;
   private tracks = new Map<LineId, Track>();
   private cueSeq = 0;
+  /** Picks a paused line up where it stopped (see pause()). */
+  private resumeLine: (() => void) | null = null;
   muted = false;
+  /** A line is held by pause(), waiting for resume(). */
+  paused = false;
+  /** Told when a line pauses or picks up again, and when a paused line is cut off. */
+  onPausedChange: ((paused: boolean) => void) | null = null;
 
   constructor(rive: Rive) {
     const vm = rive.viewModelInstance;
@@ -86,8 +92,38 @@ export class AvatarController {
     el.play().catch(() => {});
   }
 
+  private setPaused(p: boolean) {
+    if (p === this.paused) return;
+    this.paused = p;
+    this.onPausedChange?.(p);
+  }
+
+  /**
+   * Hold the line where it is: the voice stops, the mouth closes and he listens.
+   * The line's promise waits, so a walk waits with it. False if nothing is playing.
+   */
+  pause(): boolean {
+    if (!this.pending || this.paused) return false;
+    cancelAnimationFrame(this.raf);
+    this.el?.pause();
+    this.set('viseme', 0);
+    this.setState(State.Listening);
+    this.setPaused(true);
+    return true;
+  }
+
+  /** Pick a paused line up where it stopped. Call from a tap: phones need one to play. */
+  resume() {
+    if (!this.paused) return;
+    this.setPaused(false);
+    this.setState(State.Speaking);
+    this.resumeLine?.();
+  }
+
   stop() {
     this.line++;
+    this.resumeLine = null;
+    this.setPaused(false);
     // a line cut off mid-word: close the mouth now (the director would after 1.25 s)
     if (this.pending) this.set('viseme', 0);
     this.pending?.('cut');
@@ -136,26 +172,32 @@ export class AvatarController {
         this.detach?.();
         this.detach = null;
         this.pending = null;
+        this.resumeLine = null;
         this.setState(State.WarmAck); // nod, settle the mouth, back to idle
         resolve('done');
       };
       audio.addEventListener('ended', onEnded);
       this.detach = () => audio.removeEventListener('ended', onEnded);
-      this.startTimer = window.setTimeout(() => {
+      const start = () => {
         audio
           .play()
           .then(() => {
-            if (this.line === line) this.raf = requestAnimationFrame(tick);
+            if (this.line === line && !this.paused) this.raf = requestAnimationFrame(tick);
           })
           .catch(() => {
             if (this.line !== line) return; // cut off before it started: stop() already resolved it
+            if (this.paused) return; // paused before it got going: resume() starts it again
             this.detach?.();
             this.detach = null;
             this.pending = null;
+            this.resumeLine = null;
             this.setState(State.Idle);
             resolve('blocked');
           });
-      }, ANTICIPATION_MS);
+      };
+      this.resumeLine = start;
+      // paused during the run-up: resume() starts it instead
+      this.startTimer = window.setTimeout(() => !this.paused && start(), ANTICIPATION_MS);
     });
   }
 

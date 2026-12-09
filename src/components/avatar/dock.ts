@@ -1,4 +1,5 @@
 import { primeVoice } from './audioUnlock';
+import type { ArticleWalkId } from './lines';
 /**
  * Tiny shared state between the hero's live avatar tile and the global
  * AvatarGuide:
@@ -69,8 +70,11 @@ export function unlockAvatarAudio() {
   else primeVoice();
 }
 
+/** Where the card was opened from, and (an article's Listen button) the walk to play. */
+export type AvatarOpenDetail = { source: 'hero-tile' | 'article'; walk?: ArticleWalkId };
+
 /** Ask the guide to open its call card. Call from the tap itself. */
-export function openAvatar(source: string) {
+export function openAvatar(source: AvatarOpenDetail['source'], walk?: ArticleWalkId) {
   unlockAvatarAudio();
-  window.dispatchEvent(new CustomEvent(AVATAR_OPEN_EVENT, { detail: { source } }));
+  window.dispatchEvent(new CustomEvent<AvatarOpenDetail>(AVATAR_OPEN_EVENT, { detail: { source, walk } }));
 }
