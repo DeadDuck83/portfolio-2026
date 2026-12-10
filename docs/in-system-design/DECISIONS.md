@@ -1492,6 +1492,36 @@ branch, from `figma-eyebrow`.
 
 ---
 
+## PADI splash page (2026-12-10, branch `claude/project-thread-ofm98c`)
+
+- **Decision:** the splash page Derek built for his PADI applications lives at
+  padi.derekjmoore.com/treasure, as its own small site in `sites/padi/` (a Worker named
+  `padi-splash`, static files only), not inside the portfolio. **Why:** Derek: "I'd like
+  the link to be padi.derekjmoore.com/treasure". It's a full-screen WebGL fish tank with no
+  site header, footer, chassis or avatar, so it doesn't need the portfolio's React app,
+  and three.js stays out of the portfolio's bundle. padi.derekjmoore.com/ sends visitors
+  to /treasure (Claude's default, `public/_redirects`).
+- **Decision:** `sites/` is left out of oxlint (`.oxlintrc.json`), since it holds the
+  minified three.js. TypeScript, Vite and the tests don't look there.
+- **Decision:** it's built by hand, not from `src/ui/` or the tokens: its own colours,
+  Fredoka for its few words, glass pill buttons. Logged in GAPS.md. **Why:** it was
+  built and approved as a separate test page (water colour, chest, bubble burst and menu
+  all signed off by Derek on Dec 10), and is moved here as he approved it. Derek: "I
+  think that looks good. Lets get it to code."
+- **Decision:** the hidden chest stays hidden: a hard flick up over it opens the lid, a
+  burst of mixed-size bubbles fills the screen, then a deep blue to purple screen shows
+  Portfolio, Prototype, LinkedIn and Back. It stays up until Back (or Escape). **Why:**
+  Derek: "I'm fine if the user needs to figure out the mechanics. I think it adds to the
+  fun." The no-timer default was Claude's pick, told to Derek.
+- **Decision:** Prototype links to the Reef Runners prototype, the same address as its
+  entry in `src/data/gallery.ts`. The test page's title became "Derek Moore · Dive in",
+  with the site favicon and a plain description.
+- **Status:** on the branch, not deployed. `wrangler deploy --dry-run` reads the config
+  and the three files; `wrangler dev` serves /treasure, sends / there, and 404s anything
+  else. The page itself was checked in a node harness (shaders compile, no script errors
+  at four screen sizes, a simulated flick opens the chest, shows the menu, and Back
+  shuts it). Going live is one `npx wrangler deploy` from `sites/padi/` (its README).
+
 ## Scope and governance (from the chat about the guide)
 
 - **Decision:** everything on the site goes into the design system, with the caveat
