@@ -1,0 +1,15 @@
+{
+  // prototype.derekjmoore.com: a small router in front of Derek's prototypes. Each prototype
+  // is its own Worker, reached at /<name>/ through a service binding (see src/index.js).
+  // From this folder, `npx wrangler deploy` attaches prototype.derekjmoore.com to it.
+  "name": "prototypes",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "prototype.derekjmoore.com", "custom_domain": true }],
+  "services": [
+    // prototype.derekjmoore.com/padi/ → the PADI Partner Portal
+    { "binding": "PADI", "service": "padi-prototype" }
+  ]
+}

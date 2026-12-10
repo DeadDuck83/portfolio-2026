@@ -1513,14 +1513,103 @@ branch, from `figma-eyebrow`.
   Portfolio, Prototype, LinkedIn and Back. It stays up until Back (or Escape). **Why:**
   Derek: "I'm fine if the user needs to figure out the mechanics. I think it adds to the
   fun." The no-timer default was Claude's pick, told to Derek.
-- **Decision:** Prototype links to the Reef Runners prototype, the same address as its
-  entry in `src/data/gallery.ts`. The test page's title became "Derek Moore · Dive in",
-  with the site favicon and a plain description.
-- **Status:** on the branch, not deployed. `wrangler deploy --dry-run` reads the config
-  and the three files; `wrangler dev` serves /treasure, sends / there, and 404s anything
-  else. The page itself was checked in a node harness (shaders compile, no script errors
-  at four screen sizes, a simulated flick opens the chest, shows the menu, and Back
-  shuts it). Going live is one `npx wrangler deploy` from `sites/padi/` (its README).
+- **Decision:** Prototype links to the PADI Partner Portal prototype. The test page's title
+  became "Derek Moore · Dive in", with a plain description.
+- **Decision (Dec 10, after the first deploy):** the Prototype links go to
+  prototype.derekjmoore.com/padi/, not the Worker's workers.dev address. **Why:** Derek:
+  "let's do prototype.derekjmoore.com slash PADI. I imagine I'm going to do more
+  prototypes." So prototype.derekjmoore.com is one small router Worker (`prototypes`, in
+  `sites/prototype/`) that passes /padi/… to the `padi-prototype` Worker through a service
+  binding; each new prototype is one more line there (its README). /padi redirects to
+  /padi/ because the prototype links its files relatively; anything else redirects to
+  derekjmoore.com (Claude's default). `src/data/gallery.ts` still links the workers.dev
+  address; it isn't changed here.
+- **Decision:** the page has its own favicon, a blue globe with latitude and longitude
+  lines and a white D in the middle. **Why:** Derek: "a blue circle with a D in the
+  middle, but the blue circle will be similar to the PADI one with the latitude and
+  longitude lines." The blue (#174293) is sampled from the PADI globe on the chest; the D
+  is the portfolio favicon's Big Shoulders D (Claude's pick). The first deploy pointed at
+  a /favicon.svg the site didn't have.
+- **Decision:** the animals may come to rest on the chest and hide it. **Why:** Derek:
+  "It's fine if the animals block the chest. That's just a physics thing."
+- **Decision:** accessibility isn't a goal for this page. The review's points (the chest
+  menu doesn't keep or return focus, zoom is locked, the canvas label has no role) are left
+  as they are. **Why:** Derek: "I'm not worried about accessibility on this."
+- **Decision:** unused code is gone, and a resize lays the tank out once the size settles.
+  Removed: the first height-field water (replaced by the particle water), the particle
+  water's unused push, tilt and bounce, the splash curtains (switched off), the simple toy
+  animals the 3D figurines replaced (plus the unused dolphin and ray), an unused back-glass
+  material, and leftover objects and shader values nothing read. A resize now waits 150 ms
+  for the size to settle, since each one rebuilds the tank, refits the water and resizes
+  the render targets, and a window drag fires dozens. **Why:** Derek, after the review:
+  "Remove the unused code lines" and, on resizing, "If I can limit it, let's limit it."
+- **Decision:** the boat is Derek's clay dive boat, rebuilt in three.js from his picture
+  (`~/Downloads/new boat.png`): a blue hull with a cream band and an orange rub rail, a
+  cream cabin with a porthole, a side window and a windscreen under a blue roof with a
+  stack, two yellow tanks, a dive flag that waves, cream deck rails and a boarding ladder.
+  The hull's lines (deck line, keel line, band heights) and every part's place were
+  measured off the picture, and a side-on render was laid over it to check the match. At
+  night the windows glow amber and a lamp inside the cabin warms the deck, rails and roof.
+  The surface has a faint pressed-clay dent (a `CLAY` bump in the shared stone shader, no
+  change of colour). The pieces are merged into one mesh per material, about seven draw
+  calls. **Why:** Derek: "I have never liked the boat that is on this landing page. So, I
+  created a new image of a boat that I like ... the cabin lights turn on at night, so that
+  will need to be modeled as well." The waterline sitting across the lower blue was
+  Claude's pick.
+- **Decision:** the boat floats. Before, it was pinned to the water's height at its middle
+  and turned to the local slope each frame, so it jumped with every ripple and could never
+  go under. Now the water lifts it at seven points along the keel, as much as each one is
+  under the surface, and drags on it where it's wet. So it lags the water a little, rides
+  a long swell bow up then bow down, lets a steep crest wash over the deck and bobs back
+  up, and falls if the water drops away. Guards: lift is capped (a hull full of air only
+  rises so fast), past about 25° it pushes harder to come level, so it never turns over,
+  how fast the water can drag it up is capped, and it can't fly more than about two boat
+  heights above the water. A shake of the whole tank still nudges it, less than before. A
+  drag on the screen reaches it only through the water. The physics was tuned on test
+  waves (`floatBoat` in the page) before it went in. **Why:** Derek: "the boat seems to
+  react too strongly and is not able to go below the water. Is there a way to get it to
+  react more natural when the waves are larger?"
+- **Decision:** the tanks can fall off. They ride on deck until the boat's speed changes
+  by 3 to 3.8 in about a tenth of a second (a hard flick or a big jolt; a gentle shake keeps
+  them on), or it tips past 43°. Then they keep the speed they had, hop the rail toward
+  you, splash in, sink faster than the animals (steel) and lie on their side on the sand.
+  After 30 s the sand takes them back and they pop up on deck again. Their grip is one
+  number in `tankStep`. **Why:** Derek: "Is there a way that if the boat moves too fast
+  the tanks fall into the water?" The thresholds and the return to the deck were Claude's
+  picks.
+- **Decision:** opening the chest is cinematic. The flick still pops the lid and sends out
+  the bubble gush. Then a wall of whitewash (churning foam torn into upward streaks, packed
+  with tiny bubbles and a spray of bigger ones ahead of it) rises up the screen and
+  swallows it while the tank pushes in toward the chest. At full white the tank stops and
+  the circling-shark ocean takes its place. The foam then breaks into holes from the
+  bottom and lifts away, and the three links pop in over the sharks. Back runs it the
+  other way, faster. The foam is one shader on its own small canvas over everything (it
+  has to cover the links' screen too), drawn at about 400k pixels and only while it runs.
+  The tank does no physics and no drawing while the links are up. **Why:** Derek: "make
+  the bubbles that come out of the chest, more of a cinamatic experience? I want it to
+  feel like you are being consumed by whitewash and bubbles, then it clears with the 3
+  options."
+- **Decision:** the links sit over Derek's circling-shark ocean: the `rive-ocean` scene,
+  the signed build from the PADI onboarding (`public/ocean.riv`, no watermark), on the Rive
+  web runtime `@rive-app/webgl2@2.59.0` (the current version, pinned, from unpkg). The
+  runtime and the file load only when someone presses or flicks the chest, never for
+  everyone. The foam holds white until the ocean is ready, and if it fails the old
+  blue-to-purple screen shows. The scene's `dive` number swims the view up into the light
+  while the screen is white, and is let go as the foam clears, so the view pulls back to
+  the sharks. Clicks still scatter the sharks. The buttons are navy glass so they read
+  over the bright water. **Why:** Derek: "It might actually be cool to have the circling
+  shark Rive animation used in the background when they are making the decision to click
+  on my portfolio, prototype, or linkedin post." The swim-up pull-back and the navy
+  buttons were Claude's picks.
+- **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
+  from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
+  (version 8d9079fe), and prototype.derekjmoore.com went live the same day (`npx wrangler
+  deploy` from `sites/prototype/`, version 01a83e32): /padi/ serves the PADI prototype
+  through the router, and the bare address goes to derekjmoore.com. Derek: "let's fix the
+  prototype dot Derek J.Mork.com/paddylink as well as push this up so I can see what it
+  looks like. I'm not worried about people visiting or clicking around as it's,
+  obviously, just for testing right now." Both still ship by hand with wrangler, from
+  this branch, not through main's pipeline.
 
 ## Scope and governance (from the chat about the guide)
 
