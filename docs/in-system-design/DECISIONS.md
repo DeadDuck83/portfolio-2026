@@ -1680,6 +1680,45 @@ branch, from `figma-eyebrow`.
   or crisp", then "do them all as long as they don't compromise proformance much." If the
   phone feels less smooth, the 2× cap is the one line to take back (`DPR` near the top of
   the script).
+- **Decision:** a loader, animals that arrive late drop in, the sharks download early, and a
+  fish cursor (Dec 11):
+  - **The loader is the dive boat, drawn and then coloured in,** in the middle of a sky-and-sea
+    card. It's drawn in navy ink while three.js downloads. It's coloured in from the
+    waterline up while the tank is built. Then the card fades into the tank.
+    - Building the tank holds the page for a moment, and a drawing animation would freeze
+      half drawn. So the colouring is a transform the browser keeps moving by itself.
+    - The build waits for the ink to finish, about a second. On a fast connection the tank
+      therefore shows about a second later than before. On a slow one the loader costs
+      nothing.
+    - It's SVG and CSS, not Rive: Rive's runtime is 1.1 MB compressed, bigger than
+      everything the loader is waiting for.
+  - **The animals are their own file now,** `toys.json`, asked for once three.js is in. The
+    page drops from 138 KB to 71 KB compressed, so the tank shows sooner.
+    - If the animals land while the loader still covers the tank, they start where they
+      would be.
+    - If they land after, they drop in from the sky one by one, splash in and sink.
+    - `?drop` on the address always drops them in, to see it on a fast connection.
+  - **The shark ocean's files download ahead, but its engine waits for the chest.** They're
+    prefetched into the browser's cache about 3 seconds after the animals have landed, so
+    the sharks are ready about half a second after the chest is touched. With Data Saver on,
+    they still wait for the chest.
+    - The first build started the engine early as well, and kept it paused. That added 27 MB
+      to the tab (218 MB against 191 MB live), measured after Derek's Chrome lost its tabs
+      while trying it. No cause for that was found.
+    - Starting the engine only at the chest brought the tab to 185 MB, below the live
+      version. All builds held 60 fps at his screen's full 2× size.
+  - **The first hint waits for the tank,** so it can't drift across the loader.
+  - **Under the water the mouse cursor is a small orange fish.** Its nose is the point. It
+    turns to face the way it swims, tilts as it climbs or dives, beats its tail faster the
+    faster it goes, and lets out a bubble now and then. In the sky, over the buttons and
+    on touch screens it is the normal cursor.
+
+  **Why:** Derek asked to "put the boat in the center and load it up like filling in a
+  drawing for the initial loader," and to "download the shark." For whatever finishes after
+  the tank: "since this is a play off toys. How about if they finish loading after the tank
+  they fall in form the sky and sink. If they load before, they start as they are in the
+  scene." On the cursor: "can you make the cursor turn into a fish when its underwater? I
+  want to see if that looks fun."
 - **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
   from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
   (version 8d9079fe, then 3e91249c with the shake button and the prototype note), and on Dec 11
