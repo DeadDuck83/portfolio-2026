@@ -1601,9 +1601,20 @@ branch, from `figma-eyebrow`.
   shark Rive animation used in the background when they are making the decision to click
   on my portfolio, prototype, or linkedin post." The swim-up pull-back and the navy
   buttons were Claude's picks.
+- **Decision:** phones that ask before sharing motion (iPhones) get a "Turn on shake"
+  button at the top left. Safari only allows the motion prompt from a tap it counts as a
+  real gesture. The page had asked on the first finger-lift anywhere, which on the canvas
+  may not count, and it never asked again after a try that failed. Now the button asks
+  first thing in its tap, any later tap retries until one counts, and the button goes
+  once motion is on (or says "Shake is off" if it's refused). Add `?motion` to the address
+  for a readout of the permission, the motion events and the shakes. **Why:** Derek: "I
+  don't think the site is using the phone excelleramitor for the motion."
+- **Decision:** both Prototype links (the Dive in menu and the chest's) say "Not designed
+  for mobile view" under the label, on every device. **Why:** Derek: "on the link to the
+  Prototype, please mentions its not designed for mobile view."
 - **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
   from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
-  (version 8d9079fe), and prototype.derekjmoore.com went live the same day (`npx wrangler
+  (version 8d9079fe, then 3e91249c with the shake button and the prototype note), and prototype.derekjmoore.com went live the same day (`npx wrangler
   deploy` from `sites/prototype/`, version 01a83e32): /padi/ serves the PADI prototype
   through the router, and the bare address goes to derekjmoore.com. Derek: "let's fix the
   prototype dot Derek J.Mork.com/paddylink as well as push this up so I can see what it
