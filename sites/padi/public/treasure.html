@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Derek Moore · Dive in</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://padi.derekjmoore.com/treasure">
+<!-- the card a shared link shows (LinkedIn, Slack, iMessage, email): the title is the portfolio's, so the role reads first -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Derek Moore">
+<meta property="og:title" content="Derek Moore — Product &amp; Systems Designer">
+<meta property="og:description" content="Derek Moore, product and systems designer. A fish tank to play with, and the way to his portfolio, his PADI prototype and LinkedIn.">
+<meta property="og:url" content="https://padi.derekjmoore.com/treasure">
+<meta property="og:image" content="https://padi.derekjmoore.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stone letters spelling DEREK MOORE in a sunlit fish tank, with a dive boat on the surface, a diver chained to a treasure chest, a shark, an octopus and kelp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Derek Moore — Product &amp; Systems Designer">
+<meta name="twitter:description" content="Derek Moore, product and systems designer. A fish tank to play with, and the way to his portfolio, his PADI prototype and LinkedIn.">
+<meta name="twitter:image" content="https://padi.derekjmoore.com/og-image.jpg">
+<meta name="twitter:image:alt" content="Stone letters spelling DEREK MOORE in a sunlit fish tank, with a dive boat on the surface, a diver chained to a treasure chest, a shark, an octopus and kelp">
+<meta name="description" content="Derek Moore, product and systems designer. A fish tank to play with, and the way to his portfolio, his PADI prototype and LinkedIn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful and calm, a toy you want to pick up
+   IDEA: a glass fish tank on a shelf, sea on one side, sky on the other
+   PICTURE: the whole screen is the tank: glass DEREK letters, toy boat, fish, kelp, sand
+   COLOUR and TYPE: sea teal into deep navy, warm sand, coral boat; Fredoka for the few words
+   LAYOUT: tank fills the screen, one small Dive in button top right, two hints that drift by: how to open the chest, then how to play */
+:root{color-scheme:dark;--ink:#fff;--glass:rgba(255,255,255,.16);--edge:rgba(255,255,255,.42)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0a3550;overflow:hidden;overscroll-behavior:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.4 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--ink)}
+#c{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{position:fixed;top:0;right:0;z-index:3;
+  padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) 0 0}
+#dive,#shakeOn{font:600 16px/1 Fredoka,ui-rounded,system-ui,sans-serif;letter-spacing:.01em;color:#fff;
+  min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--edge);cursor:pointer;
+  background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(0,25,50,.28);transition:transform .15s}
+#dive:active,#shakeOn:active{transform:scale(.96)}
+#shakeOn{position:fixed;z-index:3;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 14px);font-size:15px;padding:0 16px}
+#shakeOn[hidden]{display:none}
+#motionDbg{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:7;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.6);
+  font:12px/1.35 ui-monospace,Menlo,monospace;color:#fff;pointer-events:none;white-space:pre}
+#dive:focus-visible,#menu a:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}
+#menu{position:absolute;right:calc(env(safe-area-inset-right) + 14px);top:calc(100% + 10px);min-width:236px;
+  margin:0;padding:6px;list-style:none;border-radius:22px;border:1px solid var(--edge);
+  background:rgba(8,40,62,.42);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 40px rgba(0,20,40,.35);transform-origin:top right;animation:pop .22s ease-out}
+#menu[hidden]{display:none}
+#menu a{display:flex;align-items:center;min-height:50px;padding:0 16px;border-radius:16px;color:#fff;text-decoration:none;font-weight:500;font-size:17px}
+#menu a:hover{background:rgba(255,255,255,.14)}
+#menu li+li a{border-top:1px solid rgba(255,255,255,.12);border-radius:0 0 16px 16px}
+#menu li:nth-child(2) a{border-radius:0}
+#menu a small,#loot a small{display:block;font-weight:400;font-size:12.5px;line-height:1.2;opacity:.78;letter-spacing:0}
+#menu a.two{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding-top:8px;padding-bottom:8px}
+#menu .credit{max-width:236px;padding:10px 16px 8px;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+#menu .credit a{display:inline;min-height:0;padding:0;border:0;border-radius:0;font-size:inherit;font-weight:500;color:inherit;text-decoration:underline}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(-6px)}to{opacity:1;transform:none}}
+.hint{position:fixed;left:0;top:36%;z-index:2;white-space:nowrap;pointer-events:none;font-weight:500;font-size:19px;
+  color:rgba(255,255,255,.95);text-shadow:0 2px 12px rgba(0,30,60,.55);opacity:0;transform:translateX(100vw);
+  animation:none}
+.hint.go{animation:drift 7.5s linear 1.6s forwards}
+@keyframes drift{0%{opacity:0;transform:translateX(100vw)}12%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translateX(-110%)}}
+@media (prefers-reduced-motion:reduce){.hint{left:50%;transform:translateX(-50%)}.hint.go{animation:fade 6s ease 1.2s forwards}
+  @keyframes fade{0%,100%{opacity:0}15%,80%{opacity:1}}}
+#loot{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:hidden;
+  background:linear-gradient(180deg,#0b2a6e 0%,#1b2275 45%,#3a1c78 100%);opacity:0;pointer-events:none}
+#loot[hidden]{display:none}
+#loot.show{opacity:1;pointer-events:auto}
+#ocean{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#loot a,#loot button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:min(280px,100%);min-height:54px;padding:0 22px;
+  border-radius:999px;color:#fff;text-decoration:none;font:600 19px/1 Fredoka,ui-rounded,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;
+  border:1px solid rgba(255,255,255,.55);background:rgba(10,43,71,.58);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px rgba(4,20,40,.38);
+  opacity:0;transform:translateY(24px) scale(.8);transition:opacity .35s ease calc(var(--i)*.1s),transform .6s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*.1s)}
+#loot.on a,#loot.on button{opacity:1;transform:none}
+#loot a.two{flex-direction:column;gap:5px;min-height:62px}
+#loot button{margin-top:10px;background:rgba(10,43,71,.38);box-shadow:none;border-color:rgba(255,255,255,.42);font-weight:500;font-size:17px;min-height:48px;width:min(180px,100%)}
+#loot a:active,#loot button:active{transform:scale(.96)}
+#loot a:focus-visible,#loot button:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}
+#wash{position:fixed;inset:0;z-index:6;width:100vw;height:100vh;height:100dvh;display:block;pointer-events:none}
+#wash[hidden]{display:none}
+/* the loader: the dive boat drawn in ink while the 3D library downloads, coloured in from the waterline up while the tank is
+   built, then the whole card fades into the tank. The colouring moves by transform only, so it keeps going while the build holds the page. */
+#load{position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#2f7fd1 0%,#8fc0ea 49.6%,#63c7d6 49.6%,#2a86bd 76%,#164f8c 100%);transition:opacity .6s ease}
+#load.out{opacity:0}
+#load .lb{position:absolute;left:50%;top:50%;width:min(58vw,300px);aspect-ratio:3/2;transform:translate(-50%,-75.6%)}
+#load .lb>*{position:absolute;inset:0;width:100%;height:100%}
+#load svg{display:block;width:100%;height:100%;overflow:visible}
+#load .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 76%;will-change:transform}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3%) rotate(1.2deg)}}
+#load .fw{position:absolute;inset:0;overflow:hidden;transform:translateY(100%);will-change:transform}
+#load .fi{position:absolute;inset:0;transform:translateY(-100%);will-change:transform}
+#load .ink path,#load .sw{fill:none;stroke:#0c2f52;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1.002 1.002;stroke-dashoffset:1.002;animation:ink .42s ease-in-out var(--d) forwards}
+#load .sw{stroke:#fff;stroke-opacity:.85}
+#load .sea{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+@keyframes ink{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#load .bob{animation:none}#load .ink path,#load .sw{animation:none;stroke-dashoffset:0}
+  #load .fw,#load .fi{transform:none}#load .fw{opacity:0;transition:opacity .35s}#load.lit .fw{opacity:1}}
+#fishC{position:fixed;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
+#fishC[hidden]{display:none}
+#fishC .fo{position:absolute;left:-42px;top:-14px;width:44px;height:28px;transform-origin:42px 14px;filter:drop-shadow(0 2px 3px rgba(0,25,50,.35))}
+#fishC svg{display:block;width:100%;height:100%;overflow:visible}
+#err{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:5;padding:12px 14px;
+  border-radius:14px;background:rgba(120,20,20,.85);font-size:14px}
+#err[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1 class="sr">Derek</h1>
+<div id="load" role="img" aria-label="Loading the fish tank">
+  <div class="lb">
+    <div class="bob">
+      <div class="fw"><div class="fi"><svg viewBox="0 0 240 160" aria-hidden="true"><path d="M20 97 L224 88 C216 105 201 121 183 128 L40 128 C30 125 24 113 20 97 Z" fill="#f6f2ea"/><path d="M24 110 L214 101 C207 114 196 124 183 128 L40 128 C31 125 26 118 24 110 Z" fill="#2c64c8"/><path d="M22 103 L219 94.5 L217.5 98.5 L23 107.5 Z" fill="#f28a2e"/><path d="M130 92 L130 60 Q130 55 135 55 L186 55 Q192 55 194 60 L204 89 Z" fill="#f7f5ef"/><path d="M122 56 L122 51 Q122 46 128 46 L194 46 Q200 46 200 51 L200 56 Z" fill="#2f6fd6"/><path d="M158 46 L158 41 Q158 38 161 38 L167 38 Q170 38 170 41 L170 46 Z" fill="#eef3f7"/><path d="M138 63 Q138 61 140 61 L158 61 Q160 61 160 63 L160 75 Q160 77 158 77 L140 77 Q138 77 138 75 Z" fill="#9cc6e8"/><path d="M166 61 L183 61 Q185 61 186 63 L191 75 Q192 77 190 77 L168 77 Q166 77 166 75 Z" fill="#9cc6e8"/><path d="M26 96.5 L26 79 L126 74.5 M51 95.4 L51 77.9 M76 94.3 L76 76.8 M101 93.2 L101 75.6" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 92 L92 70 Q92 66 96 66 Q100 66 100 70 L100 92 Z" fill="#f5c330"/><path d="M104 91.5 L104 70 Q104 66 108 66 Q112 66 112 70 L112 91.5 Z" fill="#f5c330"/><path d="M94.5 66 L94.5 62 L97.5 62 L97.5 66 Z M106.5 66 L106.5 62 L109.5 62 L109.5 66 Z" fill="#39424d"/><path d="M13 96 L9 128 M21 96 L17 128 M12 104 L20 104 M11 112 L19 112 M10 120 L18 120 M13 96 Q17 92 21 96" fill="none" stroke="#cfd6de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 97 L44 29" fill="none" stroke="#8c9299" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 30 L74 30 L74 50 L44 50 Z" fill="#e23b30"/><path d="M44 30 L50 30 L74 45 L74 50 L68 50 L44 35 Z" fill="#ffffff"/></svg></div></div>
+      <svg class="ink" viewBox="0 0 240 160" aria-hidden="true"><path d="M20 97 L224 88 C216 105 201 121 183 128 L40 128 C30 125 24 113 20 97 Z" pathLength="1" style="--d:0.00s"/><path d="M24 110 L214 101 C207 114 196 124 183 128 L40 128 C31 125 26 118 24 110 Z" pathLength="1" style="--d:0.17s"/><path d="M22 103 L219 94.5 L217.5 98.5 L23 107.5 Z" pathLength="1" style="--d:0.26s"/><path d="M130 92 L130 60 Q130 55 135 55 L186 55 Q192 55 194 60 L204 89 Z" pathLength="1" style="--d:0.09s"/><path d="M122 56 L122 51 Q122 46 128 46 L194 46 Q200 46 200 51 L200 56 Z" pathLength="1" style="--d:0.34s"/><path d="M158 46 L158 41 Q158 38 161 38 L167 38 Q170 38 170 41 L170 46 Z" pathLength="1" style="--d:0.77s"/><path d="M138 63 Q138 61 140 61 L158 61 Q160 61 160 63 L160 75 Q160 77 158 77 L140 77 Q138 77 138 75 Z" pathLength="1" style="--d:0.43s"/><path d="M166 61 L183 61 Q185 61 186 63 L191 75 Q192 77 190 77 L168 77 Q166 77 166 75 Z" pathLength="1" style="--d:0.43s"/><path d="M26 96.5 L26 79 L126 74.5 M51 95.4 L51 77.9 M76 94.3 L76 76.8 M101 93.2 L101 75.6" pathLength="1" style="--d:0.51s"/><path d="M92 92 L92 70 Q92 66 96 66 Q100 66 100 70 L100 92 Z" pathLength="1" style="--d:0.60s"/><path d="M104 91.5 L104 70 Q104 66 108 66 Q112 66 112 70 L112 91.5 Z" pathLength="1" style="--d:0.60s"/><path d="M94.5 66 L94.5 62 L97.5 62 L97.5 66 Z M106.5 66 L106.5 62 L109.5 62 L109.5 66 Z" pathLength="1" style="--d:0.77s"/><path d="M13 96 L9 128 M21 96 L17 128 M12 104 L20 104 M11 112 L19 112 M10 120 L18 120 M13 96 Q17 92 21 96" pathLength="1" style="--d:0.68s"/><path d="M44 97 L44 29" pathLength="1" style="--d:0.68s"/><path d="M44 30 L74 30 L74 50 L44 50 Z" pathLength="1" style="--d:0.85s"/><path d="M44 30 L50 30 L74 45 L74 50 L68 50 L44 35 Z" pathLength="1" style="--d:0.94s"/></svg>
+    </div>
+    <svg class="sea" viewBox="0 0 240 160" aria-hidden="true"><defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c7d6" stop-opacity=".8"/><stop offset="1" stop-color="#63c7d6" stop-opacity="0"/></linearGradient></defs><path d="M-4 121 Q11 117 26 121 Q41 117 56 121 Q71 117 86 121 Q101 117 116 121 Q131 117 146 121 Q161 117 176 121 Q191 117 206 121 Q221 117 236 121 Q251 117 266 121 L244 160 L-4 160 Z" fill="url(#seaG)" transform="translate(0 -1)"/><path class="sw" d="M-4 121 Q11 117 26 121 Q41 117 56 121 Q71 117 86 121 Q101 117 116 121 Q131 117 146 121 Q161 117 176 121 Q191 117 206 121 Q221 117 236 121 Q251 117 266 121" pathLength="1" style="--d:0s"/></svg>
+  </div>
+</div>
+<script>
+/* the loader: the dive boat is drawn in ink while the 3D library downloads, coloured in from the waterline up while the tank is
+   built, then it fades into the tank. Building holds the page for a moment, so the colouring is a transform the browser keeps
+   moving by itself, and the build waits for the ink to finish (about a second) so it doesn't freeze half drawn. */
+window.LOADER = (() => {
+  const el = document.getElementById('load'), t0 = performance.now(), fw = el.querySelector('.fw'), fi = el.querySelector('.fi');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, INK = still ? 0 : 1100;
+  let anims = [], over = false;
+  return {
+    ready(go) {
+      setTimeout(() => {
+        if (!still && fw.animate) anims = [[fw, 'translateY(100%)', 'translateY(16%)'], [fi, 'translateY(-100%)', 'translateY(-16%)']]
+          .map(([e, a, b]) => [e, e.animate([{ transform: a }, { transform: b }], { duration: 2600, easing: 'cubic-bezier(.2,.75,.3,1)', fill: 'forwards' })]);
+        requestAnimationFrame(() => setTimeout(go, 30));   // let the colouring reach the screen before the build starts
+      }, Math.max(0, INK - (performance.now() - t0)));
+    },
+    done(then) {   // the tank has drawn: finish the colour, then fade
+      if (over) return; over = true;
+      for (const [e, a] of anims) { const cur = getComputedStyle(e).transform; a.cancel(); e.animate([{ transform: cur }, { transform: 'none' }], { duration: 300, easing: 'ease-out', fill: 'forwards' }); }
+      if (still) el.classList.add('lit');
+      setTimeout(() => { el.classList.add('out'); if (then) then(); setTimeout(() => el.remove(), 700); }, still ? 350 : 380);
+    },
+    fail() { over = true; el.remove(); }
+  };
+})();
+</script>
+<canvas id="c" aria-label="A fish tank with glass letters spelling DEREK. Shake or drag to slosh the water."></canvas>
+<nav class="top" aria-label="Links">
+  <button id="dive" type="button" aria-expanded="false" aria-controls="menu">Dive in</button>
+  <ul id="menu" hidden>
+    <li><a href="https://derekjmoore.com" target="_blank" rel="noopener">View my portfolio</a></li>
+    <li><a class="two" href="https://prototype.derekjmoore.com/padi/" target="_blank" rel="noopener">View my PADI prototype<small>Not designed for mobile view</small></a></li>
+    <li><a href="https://www.linkedin.com/in/derekjmoore1" target="_blank" rel="noopener">View my LinkedIn</a></li>
+    <li class="credit">3D animals, simplified and repainted:
+      <a href="https://sketchfab.com/3d-models/animated-swimming-great-white-shark-loop-297ed35c6a5f43749b0ae189d991a3f1" target="_blank" rel="noopener">shark</a> by LasquetiSpice,
+      <a href="https://sketchfab.com/3d-models/killer-whale-63b680d7e58f463a9868ed7bf163094a" target="_blank" rel="noopener">orca</a> by Abner Wu,
+      <a href="https://sketchfab.com/3d-models/octopus-330402cc0ade4fc5bb147f3d618e58c3" target="_blank" rel="noopener">octopus</a> by kenchoo,
+      <a href="https://sketchfab.com/3d-models/starfish-10d31cb05a1844bb89e83ec0827196d9" target="_blank" rel="noopener">starfish</a> by kodai100,
+      all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Barramundi by Microsoft, CC0.</li>
+  </ul>
+</nav>
+<div id="loot" hidden role="dialog" aria-modal="true" aria-label="Where to next">
+  <canvas id="ocean" aria-hidden="true"></canvas>
+  <a id="lootFirst" href="https://derekjmoore.com" target="_blank" rel="noopener" style="--i:0">Portfolio</a>
+  <a class="two" href="https://prototype.derekjmoore.com/padi/" target="_blank" rel="noopener" style="--i:1">Prototype<small>Not designed for mobile view</small></a>
+  <a href="https://www.linkedin.com/in/derekjmoore1" target="_blank" rel="noopener" style="--i:2">LinkedIn</a>
+  <button id="lootBack" type="button" style="--i:3">Back</button>
+</div>
+<canvas id="wash" aria-hidden="true" hidden></canvas>
+<button id="shakeOn" type="button" hidden>Turn on shake</button>
+<div class="hint" id="hint" aria-hidden="true"></div>
+<div id="fishC" aria-hidden="true" hidden><div class="fo"><svg viewBox="0 0 48 30">
+  <g id="fTail"><path d="M11 15 L1.5 5.5 Q4.5 15 1.5 24.5 Z" fill="#f2761f" stroke="#0c2f52" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path d="M21 6 Q27 -.5 34 5.2 Z" fill="#f2761f" stroke="#0c2f52" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M46 15 C46 7 36.5 3.6 27.5 3.6 C18 3.6 11 9 9.5 15 C11 21 18 26.4 27.5 26.4 C36.5 26.4 46 23 46 15 Z" fill="#ffa23a" stroke="#0c2f52" stroke-width="1.6"/>
+  <path d="M24 4.4 C21 9 21 21 24 25.6 L28.5 26.2 C25.6 21 25.6 9 28.5 3.8 Z" fill="#fff" opacity=".92"/>
+  <path d="M15 19 C20 24.5 34 25.5 41 21.5" fill="none" stroke="#ffd27a" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+  <path d="M27 17.5 Q31 22.5 25 23.5 Z" fill="#f2761f" stroke="#0c2f52" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="37.5" cy="12.2" r="3.4" fill="#fff" stroke="#0c2f52" stroke-width="1.2"/><circle cx="38.4" cy="12.2" r="1.8" fill="#0c2f52"/>
+  <path d="M43.4 17.6 Q45 18.4 46 17.4" fill="none" stroke="#0c2f52" stroke-width="1.2" stroke-linecap="round"/>
+</svg></div></div>
+<div id="err" role="alert" hidden></div>
+<script src="/three.min.js"></script>
+<script>
+{
+/* the animals come in their own file, asked for once the 3D library is in, so the tank itself shows sooner. If they land
+   while the loader still covers the tank they start where they would be; if they land after, they drop in from the sky. */
+const toysIn = fetch('/toys.json').then(r => r.ok ? r.json() : null).catch(() => null);
+const errBox = document.getElementById('err');
+const showErr = m => { errBox.textContent = 'Something broke: ' + m; errBox.hidden = false; LOADER.fail(); };
+addEventListener('error', e => showErr(e.message || 'unknown error'));
+
+/* ---------- analytics: LogRocket session replay in the portfolio's project (see docs/analytics-events.md) ----------
+   Only on derekjmoore.com hosts, so local runs never record. ?analytics=off (or =on) turns it off for this browser, the same
+   as on the portfolio; the flag is kept per site, so set it here too. The tank is a canvas, so events say what happened in it. */
+const LR_OFF = 'portfolio_analytics_off', lr = { ready: false, q: [] };
+const track = (name, props) => {
+  if (lr.ready) { try { if (props) LogRocket.track(name, props); else LogRocket.track(name); } catch (_) {} }
+  else if (lr.q) lr.q.push([name, props]);   // sent once the script has loaded
+};
+{
+  let off = false;
+  try {
+    const u = new URL(location.href), v = u.searchParams.get('analytics');
+    if (v === 'off') localStorage.setItem(LR_OFF, '1'); else if (v === 'on') localStorage.removeItem(LR_OFF);
+    if (v !== null) {
+      u.searchParams.delete('analytics'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      if (v === 'off' || v === 'on') alert(v === 'off' ? 'Analytics off for this browser.' : 'Analytics back on for this browser.');
+    }
+    off = localStorage.getItem(LR_OFF) === '1';
+  } catch (_) {}
+  if (!off && /(^|\.)derekjmoore\.com$/.test(location.hostname)) {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.logr-in.com/LogRocket.min.js'; s.crossOrigin = 'anonymous'; s.async = true;
+    s.onload = () => {
+      try {
+        LogRocket.init('hsztbz/portfolio-site-traffic');
+        let id; try {
+          id = localStorage.getItem('portfolio_visitor_id');
+          if (!id) { id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('portfolio_visitor_id', id); }
+        } catch (_) { id = 'ephemeral_' + Date.now().toString(36); }   // storage blocked: an id for this visit only
+        LogRocket.identify(id);   // an anonymous id per browser, as on the portfolio: no name or email
+        lr.ready = true;
+        if (navigator.webdriver) track('AutomatedBrowser');
+        for (const [n, p] of lr.q) track(n, p);
+      } catch (_) {}
+      lr.q = null;
+    };
+    s.onerror = () => { lr.q = null; };
+    document.head.appendChild(s);
+  } else lr.q = null;
+}
+
+/* ---------- small UI: menu and hint ---------- */
+const dive = document.getElementById('dive'), menu = document.getElementById('menu'), hint = document.getElementById('hint');
+const setMenu = open => { menu.hidden = !open; dive.setAttribute('aria-expanded', String(open)); };
+dive.addEventListener('click', e => { e.stopPropagation(); setMenu(menu.hidden); });
+document.addEventListener('pointerdown', e => { if (!menu.hidden && !e.target.closest('.top')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+const coarse = matchMedia('(pointer: coarse)').matches;
+/* the hints drift across one after the other: first how to open the chest (people missed it and went straight to Dive in),
+   then how to play. If the chest is still shut a little later, the first one comes round once more. */
+const hints = coarse ? ['Quickly swipe the water up from the chest to open it', 'Shake it, or press and hold']
+                     : ['Quickly drag the water up from the chest to open it', 'Drag the water, or press and hold'];
+let hintN = 0, chestFound = false;
+const sayHint = (text, delay) => {
+  hint.textContent = text; hint.classList.remove('go'); void hint.offsetWidth; hint.classList.add('go');   // restart the drift
+  hint.style.animationDelay = delay + 's'; hint.style.animationDuration = (5 + text.length * .09).toFixed(1) + 's';   // longer lines go slower
+};
+hint.addEventListener('animationend', () => {
+  hintN++;
+  if (hintN === 1) sayHint(hints[1], .5);
+  else if (hintN === 2) setTimeout(() => { if (!chestFound) sayHint(hints[0], 0); }, 20000);
+});
+LOADER.ready(() => {   // the first hint waits for the tank (reveal, in run)
+  try { if (typeof THREE === 'undefined') throw new Error('the 3D library did not load'); run(); }
+  catch (e) { showErr(e.message); }
+});
+
+function run() {
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.4 : 1;
+THREE.ColorManagement.legacyMode = false;
+const canvas = document.getElementById('c');
+const gl2ok = typeof WebGL2RenderingContext !== 'undefined';   // with WebGL2 the scene is smoothed in the post pass, so the canvas needs none
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !gl2ok, powerPreference: 'high-performance' });
+const small = Math.min(screen.width, screen.height) < 600;
+let DPR = Math.min(window.devicePixelRatio || 1, 2);   // up to 2x, phones too, for crisp edges; it steps down by itself if frames run slow
+const uPR = { value: DPR };
+renderer.setPixelRatio(DPR);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+const TAN = Math.tan(THREE.MathUtils.degToRad(20));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* tank size: height fixed, width and depth follow the screen */
+const B = -18, TT = 7.5;              // tank bottom (always off screen) and top
+const SAND = -6.8;                    // sand surface
+let FW = 4, VIS = 4, DEP = 6, ZF = 3, ZB = -3, ZM = 0;
+
+/* ---------- environment map: soft studio light for glass ---------- */
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false,
+  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: 'varying vec3 vP; void main(){ gl_FragColor = vec4(mix(vec3(.01,.10,.16), vec3(.45,.78,.95), smoothstep(-.4,.9,vP.y)), 1.); }'
+})));
+const panel = (w, h, x, y, z, i) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: THREE.DoubleSide }));
+  m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
+};
+panel(34, 10, 0, 40, 4, 7); panel(5, 34, -36, 6, 12, 3.5); panel(5, 34, 36, 4, -6, 2.5); panel(26, 3, 0, 12, 40, 2.2);
+const envTex = pmrem.fromScene(envScene, 0.02).texture;
+
+/* ---------- the waterline as 128 columns across the tank: height, foam and caustic light ----------
+   The particle water below sets the heights every frame (hf.step, further down). The shaders read them from a
+   128x1 texture (read only, never drawn into, so it is safe on iPhone). */
+const GN = 128;
+const hf = {
+  h: new Float32Array(GN), v: new Float32Array(GN), foam: new Float32Array(GN),
+  cp: new Float32Array(GN), tmp: new Float32Array(GN), data: new Float32Array(GN * 4),
+  L: -5, S: 10,
+  ends: [{ s: -1, up: false, peak: 0 }, { s: 1, up: false, peak: 0 }]
+};
+hf.fi = x => clamp((x - hf.L) / hf.S, 0, 1) * (GN - 1);
+hf.sample = (a, x) => { const u = hf.fi(x), i = Math.min(GN - 2, Math.floor(u)), f = u - i; return a[i] * (1 - f) + a[i + 1] * f; };
+hf.at = x => hf.sample(hf.h, x);
+hf.setSpan = (L, R) => { hf.L = L; hf.S = R - L; };
+/* moving caustics: trace light straight down through 384 points on the surface, bent by the slope there, and count
+   how much lands under each column (Evan Wallace's trick, done in one dimension on the CPU, so no float targets) */
+hf.caust = (wlf, D) => {
+  const M = 384, cp = hf.cp, e = .05, k = .08 * D, wgt = GN / M;
+  cp.fill(0);
+  for (let j = 0; j < M; j++) {
+    const x = hf.L + (j + .5) / M * hf.S, s = (wlf(x + e) - wlf(x - e)) / (2 * e);
+    const u = clamp((x + k * s - hf.L) / hf.S, 0, 1) * (GN - 1), i = Math.min(GN - 2, Math.floor(u)), f = u - i;
+    cp[i] += wgt * (1 - f); cp[i + 1] += wgt * f;
+  }
+  cp[0] *= 2; cp[GN - 1] *= 2;   // the end bins only collect from one side
+  const t = hf.tmp;
+  for (let i = 0; i < GN; i++) t[i] = (cp[Math.max(0, i - 1)] + 2 * cp[i] + cp[Math.min(GN - 1, i + 1)]) / 4;
+  for (let i = 0; i < GN; i++) cp[i] = Math.min(3, t[i]);
+};
+hf.tex = new THREE.DataTexture(hf.data, GN, 1, THREE.RGBAFormat, THREE.FloatType);
+hf.tex.minFilter = hf.tex.magFilter = THREE.NearestFilter; hf.tex.needsUpdate = true;
+hf.upload = () => {
+  const d = hf.data;
+  for (let i = 0; i < GN; i++) { d[i * 4] = hf.h[i]; d[i * 4 + 1] = hf.foam[i]; d[i * 4 + 2] = hf.cp[i]; d[i * 4 + 3] = 1; }
+  hf.tex.needsUpdate = true;
+};
+hf.cp.fill(1);
+
+/* ---------- the water as particles: about a thousand little blobs of water that push each other apart ----------
+   Clavet, Beaudoin and Poulin's "double density relaxation" (2005): each step, every particle is moved away from
+   neighbours that crowd it, and pulled toward ones that drift off, so the blobs act like one liquid that can still
+   break into drops. It runs on the CPU (no float render targets, so it stays safe on iPhone). The top of the
+   particle body becomes the waterline the rest of the scene already reads (wl), through the 128-column texture. */
+const fl = {
+  n: 0, max: 1400, s: .2, h: .44, bot: 0, L: -5, R: 5,
+  x: new Float32Array(1400), y: new Float32Array(1400), vx: new Float32Array(1400), vy: new Float32Array(1400),
+  px: new Float32Array(1400), py: new Float32Array(1400), rho: new Float32Array(1400),
+  cell: new Int32Array(1), next: new Int32Array(1400), gw: 1, gh: 1, gx0: 0, gy0: 0,
+  colH: new Float32Array(GN), colU: new Float32Array(GN), colA: new Float32Array(GN), colN: new Float32Array(GN),
+  bodies: [], g: 14, slab: 3.2, ck: .3, cn: .6, rho0: 1.65, neg: .2, visc: .07, ax: new Float32Array(1400), ay: new Float32Array(1400)
+};
+/* fill the top of the tank with particles in a staggered grid, about 1000 whatever the screen size */
+fl.seed = (L, R, top) => {
+  const area = (R - L) * fl.slab;
+  fl.s = Math.sqrt(area / 950); fl.h = fl.s * 2.1; fl.L = L; fl.R = R; fl.bot = top - fl.slab; fl.top0 = top;
+  let n = 0;
+  for (let row = 0; fl.bot + (row + .5) * fl.s * .9 < top && n < fl.max; row++) {
+    const y = fl.bot + (row + .5) * fl.s * .9, off = row % 2 ? fl.s * .5 : 0;
+    for (let x = L + fl.s * .5 + off; x < R - fl.s * .3 && n < fl.max; x += fl.s) {
+      fl.x[n] = x + (Math.random() - .5) * fl.s * .05; fl.y[n] = y; fl.vx[n] = fl.vy[n] = 0; n++;
+    }
+  }
+  fl.n = n;
+  fl.gx0 = L - fl.h; fl.gy0 = fl.bot - fl.h;
+  fl.gw = Math.ceil((R - L + 2 * fl.h) / fl.h) + 1; fl.gh = Math.ceil((fl.slab + 14) / fl.h) + 1;
+  fl.cell = new Int32Array(fl.gw * fl.gh);
+  fl.grid(); fl.measure();
+  const rs = Array.from(fl.rho.subarray(0, n)).sort((a, b) => a - b);
+  fl.rho0 = rs[Math.floor(n * .75)];   // the density of the seeded lattice is the density it rests at
+  fl.rho00 = fl.rho0;
+  for (let k = 0; k < 60; k++) fl.step(1 / 60, true);   // let it settle before anyone sees it
+  fl.columns(1); let m = 0; for (let c = 0; c < GN; c++) m += fl.colH[c]; m /= GN;
+  for (let i = 0; i < n; i++) fl.y[i] += top - m;      // and sit its surface at the waterline
+  fl.bot += top - m; fl.columns(1);
+};
+/* the screen changed size a little (a phone's address bar): stretch the water to fit rather than start over */
+fl.refit = (L, R, top) => {
+  const k = (R - L) / (fl.R - fl.L), dy = top - fl.top0;
+  for (let i = 0; i < fl.n; i++) { fl.x[i] = L + (fl.x[i] - fl.L) * k; fl.y[i] += dy; }
+  fl.L = L; fl.R = R; fl.bot += dy; fl.top0 = top; fl.gx0 = L - fl.h; fl.gy0 = fl.bot - fl.h;
+  fl.gw = Math.ceil((R - L + 2 * fl.h) / fl.h) + 1; fl.cell = new Int32Array(fl.gw * fl.gh);
+  fl.columns(1);
+};
+fl.measure = () => {
+  const { cell, next, gw, gh, h: H, x, y } = fl;
+  for (let i = 0; i < fl.n; i++) {
+    const cx = ((x[i] - fl.gx0) / H) | 0, cy = ((y[i] - fl.gy0) / H) | 0; let d = 0;
+    for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+      const gx = cx + ox, gy = cy + oy; if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+      for (let j = cell[gy * gw + gx]; j >= 0; j = next[j]) { if (j === i) continue; const dx = x[j] - x[i], dy = y[j] - y[i], r2 = dx * dx + dy * dy; if (r2 < H * H) { const q = 1 - Math.sqrt(r2) / H; d += q * q; } }
+    }
+    fl.rho[i] = d;
+  }
+};
+fl.grid = () => {
+  const { cell, next, gw, gh, h } = fl; cell.fill(-1);
+  for (let i = 0; i < fl.n; i++) {
+    const cx = Math.min(gw - 1, Math.max(0, ((fl.x[i] - fl.gx0) / h) | 0)), cy = Math.min(gh - 1, Math.max(0, ((fl.y[i] - fl.gy0) / h) | 0));
+    const c = cy * gw + cx; next[i] = cell[c]; cell[c] = i;
+  }
+};
+/* how much water is around a point, 0 (air) to 1 (inside the body): lets the letters, animals and boat fall fast in air */
+fl.wet = (x, y, r) => {
+  if (y < fl.bot + .3) return 1;   // below the particle layer it is all water
+  const { cell, next, gw, gh, h: H } = fl, r2 = r * r; let n = 0;
+  const cx = ((x - fl.gx0) / H) | 0, cy = ((y - fl.gy0) / H) | 0, k = Math.ceil(r / H);
+  for (let oy = -k; oy <= k; oy++) for (let ox = -k; ox <= k; ox++) {
+    const gx = cx + ox, gy = cy + oy; if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+    for (let j = cell[gy * gw + gx]; j >= 0; j = next[j]) { const dx = fl.x[j] - x, dy = fl.y[j] - y; if (dx * dx + dy * dy < r2) n++; }
+  }
+  return Math.min(1, n / (6 * r2 / (fl.s * fl.s)));   // a full circle holds about 25 r²/s² particles: a quarter of that counts as water
+};
+/* forces from outside: a jolt of the whole tank, or a hand dragging through one spot */
+fl.jolt = (ax, ay) => { for (let i = 0; i < fl.n; i++) { fl.vx[i] += ax; fl.vy[i] += ay; } };
+fl.stir = (x, y, ax, ay, r) => {
+  for (let i = 0; i < fl.n; i++) {
+    const dx = fl.x[i] - x, dy = fl.y[i] - y, d2 = dx * dx + dy * dy;
+    if (d2 < r * r) { const w = 1 - Math.sqrt(d2) / r; fl.vx[i] += ax * w; fl.vy[i] += ay * w; }
+  }
+};
+/* a quick flick at the surface throws the top of the water forward and up, as drops */
+fl.flick = (x, ax, ay, r) => {
+  const w = (fl.R - fl.L) / (GN - 1);
+  for (let i = 0; i < fl.n; i++) {
+    const dx = fl.x[i] - x; if (dx > r || dx < -r) continue;
+    const c = Math.max(0, Math.min(GN - 1, Math.round((fl.x[i] - fl.L) / w)));
+    if (fl.y[i] < fl.colH[c] - .5) continue;
+    const k = (1 - Math.abs(dx) / r) * (.5 + Math.random());
+    fl.vx[i] += ax * k; fl.vy[i] += (ay + Math.abs(ax) * .6) * k;
+  }
+};
+fl.step = (dt, settling) => {
+  /* fixed small steps whatever the frame rate: the water's rest level and stiffness depend on the step size, so a slow or uneven phone would otherwise pack it down or puff it up */
+  fl.acc = (fl.acc || 0) + dt; const sub = Math.min(6, Math.floor(fl.acc * 120 + 1e-6)); fl.acc = Math.min(fl.acc - sub / 120, 1 / 120);
+  if (!sub) return;
+  const h = 1 / 120, H = fl.h, k = fl.ck * fl.s / (h * h), kN = fl.cn * fl.s / (h * h), rho0 = fl.rho0, { x, y, vx, vy, px, py } = fl;
+  for (let s = 0; s < sub; s++) {
+    for (let i = 0; i < fl.n; i++) {
+      vy[i] -= fl.g * h;
+      px[i] = x[i]; py[i] = y[i];
+      x[i] += vx[i] * h; y[i] += vy[i] * h;
+    }
+    fl.grid();
+    const { cell, next, gw, gh } = fl;
+    for (let i = 0; i < fl.n; i++) {
+      const cx = ((x[i] - fl.gx0) / H) | 0, cy = ((y[i] - fl.gy0) / H) | 0;
+      let d = 0, dn = 0, sw = 0, su = 0, sv = 0;
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const gx = cx + ox, gy = cy + oy; if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+        for (let j = cell[gy * gw + gx]; j >= 0; j = next[j]) {
+          if (j === i) continue;
+          const dx = x[j] - x[i], dy = y[j] - y[i], r2 = dx * dx + dy * dy;
+          if (r2 >= H * H) continue;
+          const q = 1 - Math.sqrt(r2) / H; d += q * q; dn += q * q * q; sw += q; su += q * vx[j]; sv += q * vy[j];
+        }
+      }
+      fl.rho[i] = d; fl.ax[i] = sw ? su / sw : vx[i]; fl.ay[i] = sw ? sv / sw : vy[i];   // the neighbours' average motion, for viscosity
+      const sp = Math.sqrt(vx[i] * vx[i] + vy[i] * vy[i]), ng = fl.neg * Math.max(0, Math.min(1, 1 - (sp - 2.5) / 3));   // fast water lets go: that is how drops tear off
+      const P = k * (d > rho0 ? d - rho0 : (d - rho0) * ng), PN = kN * dn;   // weak pull, strong push: it holds together but can still break into drops
+      let mx = 0, my = 0;
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const gx = cx + ox, gy = cy + oy; if (gx < 0 || gy < 0 || gx >= gw || gy >= gh) continue;
+        for (let j = cell[gy * gw + gx]; j >= 0; j = next[j]) {
+          if (j === i) continue;
+          const dx = x[j] - x[i], dy = y[j] - y[i], r2 = dx * dx + dy * dy;
+          if (r2 >= H * H || r2 < 1e-12) continue;
+          const r = Math.sqrt(r2), q = 1 - r / H, D = h * h * (P * q + PN * q * q) * .5 / r;
+          x[j] += dx * D; y[j] += dy * D; mx -= dx * D; my -= dy * D;
+        }
+      }
+      x[i] += mx; y[i] += my;
+    }
+    /* walls: the glass at each side and a soft floor where the particle layer ends */
+    const L = fl.L + fl.s * .3, R = fl.R - fl.s * .3, B = fl.bot, C = fl.top0 + 4.5;   // the lid sits well above the screen
+    for (let i = 0; i < fl.n; i++) {
+      if (x[i] < L) x[i] = L + Math.random() * 1e-3; else if (x[i] > R) x[i] = R - Math.random() * 1e-3;
+      if (y[i] < B) y[i] = B + Math.random() * 1e-3; else if (y[i] > C) y[i] = C - Math.random() * 1e-3;
+    }
+    const inv = 1 / h, damp = settling ? .9 : .9995;
+    for (let i = 0; i < fl.n; i++) {
+      vx[i] = (x[i] - px[i]) * inv * damp; vy[i] = (y[i] - py[i]) * inv * damp;
+      vx[i] += (fl.ax[i] - vx[i]) * fl.visc; vy[i] += (fl.ay[i] - vy[i]) * fl.visc;
+      if (x[i] < L + fl.s || x[i] > R - fl.s) vy[i] *= .96;   // the glass holds the water back a little, so it climbs in a sheet, not a jet
+      const sp = vx[i] * vx[i] + vy[i] * vy[i]; if (sp > 81) { const f = 9 / Math.sqrt(sp); vx[i] *= f; vy[i] *= f; }
+    }
+    for (const b of fl.bodies) {   // letters, animals and the boat push the water in front of them; they don't pull water along behind them
+      const r2 = b.r * b.r, a = .12;
+      for (let i = 0; i < fl.n; i++) {
+        const dx = x[i] - b.x, dy = y[i] - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < r2 && d2 > 1e-6) {
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, w = a * (1 - d2 / r2);
+          const rx = b.vx - vx[i], ry = b.vy - vy[i], rn = rx * nx + ry * ny;
+          if (rn > 0) { vx[i] += nx * rn * w; vy[i] += ny * rn * w; }                       // pushed ahead of it
+          vx[i] += (rx - nx * rn) * w * .25; vy[i] += (ry - ny * rn) * w * .25;             // a little drag along its sides
+        }
+      }
+    }
+  }
+};
+/* read the particles into the 128 columns: the top of the connected water, its current, and how much is in the air */
+fl.columns = (dt) => {
+  const { colH, colU, colA, colN } = fl, w = (fl.R - fl.L) / (GN - 1);
+  const nh = new Float32Array(GN).fill(-1e9); colU.fill(0); colN.fill(0); colA.fill(0);
+  for (let i = 0; i < fl.n; i++) {
+    const c = Math.round((fl.x[i] - fl.L) / w); if (c < 0 || c >= GN) continue;
+    if (fl.rho[i] > .5) {   // part of the body of water, not a loose drop
+      const top = fl.y[i] + fl.s * .5;
+      for (let o = -1; o <= 1; o++) { const cc = c + o; if (cc >= 0 && cc < GN && top > nh[cc]) nh[cc] = top - Math.abs(o) * fl.s * .25; }
+      colU[c] += fl.vx[i]; colN[c]++;
+    } else colA[c] += 1;
+  }
+  for (let c = 0; c < GN; c++) { if (nh[c] < -1e8) nh[c] = c ? nh[c - 1] : fl.bot; if (colN[c]) colU[c] /= colN[c]; }
+  const t = new Float32Array(GN);
+  const passes = Math.min(30, Math.max(2, Math.round(2 * (.7 * fl.s / w) ** 2)));   // smooth over about one particle, so a calm surface reads flat
+  for (let pass = 0; pass < passes; pass++) {
+    for (let c = 0; c < GN; c++) t[c] = (nh[Math.max(0, c - 1)] + 2 * nh[c] + nh[Math.min(GN - 1, c + 1)]) / 4;
+    nh.set(t);
+  }
+  const a = Math.min(1, dt * 20);
+  for (let c = 0; c < GN; c++) colH[c] += (nh[c] - colH[c]) * a;
+};
+
+/* the particles now drive the 128 columns: their top is the waterline, their sideways motion is the current */
+hf.step = (dt, onEnd) => {
+  fl.bodies.length = 0;
+  for (const b of letters) fl.bodies.push({ x: b.x, y: b.y, vx: b.vx, vy: b.vy, r: b.rc * 1.15 });
+  for (const t of toys) fl.bodies.push({ x: t.x, y: t.y, vx: t.vx, vy: t.vy, r: t.r });
+  fl.bodies.push({ x: boat.x, y: boat.y - .05 * boat.s, vx: boat.vx, vy: boat.vy * .3, r: 1.2 * boat.s });
+  for (const t of boat.tanks) if (!t.on) fl.bodies.push({ x: t.x, y: t.y, vx: t.vx, vy: t.vy, r: .25 * t.k });
+  fl.bodies.push({ x: diver.x, y: diver.y, vx: diver.vx, vy: diver.vy, r: .55 * (diver.s || 1) });
+  fl.step(dt); fl.columns(dt);
+  const base = U.uBase.value, H = hf.h, v = hf.v, fd = Math.exp(-2.2 * dt);
+  { let m = 0; for (let i = 0; i < GN; i++) m += fl.colH[i]; m /= GN;   // a slow level keeper: if the water ever sits low or high, ease its rest density so it settles back at the line
+    fl.rho0 = clamp(fl.rho0 * (1 + clamp(m - base, -1, 1) * .08 * dt), fl.rho00 * .75, fl.rho00 * 1.25); }
+  for (let i = 0; i < GN; i++) { const nh = fl.colH[i] - base; v[i] = dt > 0 ? (nh - H[i]) / dt : 0; H[i] = nh; }
+  for (let i = 0; i < GN; i++) {   // white water where drops fly off, where the water climbs fast and on tall crests
+    const f = fl.colA[i] * .1 + Math.max(0, Math.abs(v[i]) - 2.5) * .12 + Math.max(0, H[i] - .9) * .3;
+    hf.foam[i] = Math.max(hf.foam[i] * fd, Math.min(.6, f));   // capped: foam is a trace, never a white sheet
+  }
+  for (const e of hf.ends) {   // the water climbing the glass at each end: when it stops climbing, it throws spray back in
+    const i = e.s < 0 ? 0 : GN - 1;
+    if (v[i] > .3) { e.up = true; e.peak = Math.max(e.peak, H[i]); }
+    else if (e.up && v[i] < 0) { e.up = false; if (e.peak > .5 && onEnd) onEnd(e.s, Math.min(1, (e.peak - .3) / 2)); e.peak = 0; }
+  }
+};
+hf.flow = x => hf.sample(fl.colU, x) * .35;
+const STIR = 1.6, FLICK = 2.5;
+hf.shove = (x, a, w) => fl.stir(x, wl(x) - .35, a * STIR * 3, 0, (w || 1) * 1.2);
+hf.disp = (x, a, w) => fl.stir(x, wl(x) - .2, 0, -a * 40, (w || 1));                 // the boat bobbing down presses the water
+
+/* ---------- shared uniforms, the waterline and the dive-light ray ---------- */
+const U = {
+  uT: { value: 0 }, uBase: { value: 6 }, uRip: { value: .12 },
+  uNight: { value: 0 }, uLightOn: { value: 0 }, uAspect: { value: 1 },
+  uRO: { value: new THREE.Vector3() }, uRD: { value: new THREE.Vector3(0, 0, -1) },
+  uEH: { value: 5 }, uZF: { value: 3 }, uWD: { value: 12 }, uPost: { value: 0 }, uHor: { value: .75 },
+  uHF: { value: hf.tex }, uHL: { value: -5 }, uHS: { value: 10 }
+};
+/* the waterline, shared by every shader: slosh, ripples, the climb up each screen edge, and the wave it throws back */
+const WLGLSL = `
+uniform float uT,uBase,uRip,uHL,uHS; uniform sampler2D uHF;
+float sq(float x){ return x*x; }
+vec3 hfAt(float x){   // the wave grid: height, foam, caustic light
+  float u = clamp((x - uHL)/uHS, 0., 1.)*127., i = floor(u);
+  vec3 a = texture2D(uHF, vec2((i + .5)/128., .5)).rgb, b = texture2D(uHF, vec2((min(i + 1., 127.) + .5)/128., .5)).rgb;
+  return mix(a, b, u - i);
+}
+float wl(float x){ return uBase + hfAt(x).x + uRip*(0.6*sin(1.3*x+1.7*uT)+0.4*sin(2.9*x-2.3*uT)) + 0.07*sin(0.9*x+1.1*uT); }
+float foamAt(float x){ return clamp(hfAt(x).y, 0., 1.); }
+float caustAt(float x){ return hfAt(x).z; }
+`;
+/* the waterline at any depth (small waves run front to back), and the colour of the water at a depth below the surface */
+const WATERGLSL = `
+uniform float uZF, uWD;
+float wlz(float x, float z){ return wl(x) + .05*sin(1.4*z + 1.6*uT) + .03*sin(2.3*z - 1.1*uT + x); }
+float murk(float dep){ return 1. - smoothstep(.2, .36, dep/uWD); }   // 1 in the top third of the water, 0 below it
+vec3 waterCol(float dep){
+  float f = clamp(dep/uWD, 0., 1.);
+  vec3 day = mix(vec3(.080,.480,.560), vec3(.012,.150,.450), smoothstep(.08, .95, f));   // sunlit aqua near the top, a clear ocean blue at the bottom
+  vec3 nit = mix(vec3(.004,.030,.060), vec3(.002,.012,.030), f);
+  return mix(day, nit, uNight);
+}
+`;
+const COMMON = WLGLSL + `
+uniform float uNight,uLightOn,uAspect,uHor,uPost; uniform vec3 uRO,uRD;
+vec3 L(vec3 c){ return pow(c, vec3(2.2)); }
+float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*vn(p); p = p*2.03 + 17.1; a *= .5; } return s; }
+float glowAt(vec3 w, float k){ float t = (w.z - uRO.z)/uRD.z; vec2 h = uRO.xy + uRD.xy*t; vec2 d = w.xy - h; return uLightOn*uNight*exp(-dot(d,d)*k); }
+` + WATERGLSL;
+const wl = x => U.uBase.value + hf.at(x)
+  + U.uRip.value * (0.6 * Math.sin(1.3 * x + 1.7 * U.uT.value) + 0.4 * Math.sin(2.9 * x - 2.3 * U.uT.value))
+  + 0.07 * Math.sin(0.9 * x + 1.1 * U.uT.value);
+const wlz = (x, z) => wl(x) + .05 * Math.sin(1.4 * z + 1.6 * U.uT.value) + .03 * Math.sin(2.3 * z - 1.1 * U.uT.value + x);
+const VW = 'varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }';
+const shader = (frag, opts) => new THREE.ShaderMaterial(Object.assign({ uniforms: U, vertexShader: VW, fragmentShader: COMMON + 'varying vec3 vW;\n' + frag }, opts));
+const END = '\n#include <encodings_fragment>\n}';
+
+/* room behind the tank: open sky by day, stars and moon by night (screen space) */
+const room = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: U, depthWrite: false,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, .9999, 1.); }',
+  fragmentShader: COMMON + `varying vec2 vUv;
+void main(){
+  float y = vUv.y, hy = smoothstep(uHor - .02, 1., y);
+  vec3 day = mix(L(vec3(.80,.89,.94)), L(vec3(.30,.58,.84)), pow(hy, .7));
+  vec3 nit = mix(L(vec3(.10,.11,.24)), L(vec3(.01,.02,.06)), hy);
+  vec3 col = mix(day, nit, uNight);
+  if (y > uHor - .05) {   // soft cumulus near the horizon, drifting
+    vec2 q = vec2((vUv.x - .5)*uAspect*3.2 + uT*.018, (y - uHor)*7.);
+    float n = fbm(q), n2 = fbm(q + vec2(.0, .35));
+    float cl = smoothstep(.52, .78, n + .32 - (y - uHor)*1.6)*smoothstep(uHor - .01, uHor + .05, y);
+    vec3 cc = mix(L(vec3(.62,.67,.75)), L(vec3(1.,1.,1.)), smoothstep(-.06, .12, n - n2 + .05));
+    col = mix(col, mix(cc, L(vec3(.16,.17,.28)), uNight), cl*mix(.95, .35, uNight));
+  }
+  float R = uAspect < 1. ? .085 : .11;
+  float sd = length((vUv - vec2(.5, 1.))*vec2(uAspect,1.))/R;
+  float disc = smoothstep(1.02,.97,sd), halo = exp(-sd*sd*.5);
+  col += L(vec3(1.,.93,.75))*(1.-uNight)*(disc*1.4 + .35*halo);
+  col += L(vec3(.9,.93,1.))*uNight*(disc*.9 + .12*halo);
+  vec2 gc = vUv*vec2(70.*uAspect, 70.); vec2 id = floor(gc);
+  col += vec3(step(.975, h21(id))*smoothstep(.22,.05,length(fract(gc)-.5))*(.55+.45*sin(uT*2.3 + h21(id+7.)*40.)))*uNight;
+  gl_FragColor = vec4(col, 1.);
+  ${END}`
+}));
+room.frustumCulled = false; room.renderOrder = -10; scene.add(room);
+
+/* back wall of the tank: painted deep-sea backdrop, only below the waterline */
+const backdropMat = shader(`
+void main(){
+  float w = wlz(vW.x, vW.z), d = vW.y - w;
+  if (d > 0.) discard;
+  vec3 col = waterCol(-d);
+  col += vec3(.30,.55,.62)*(glowAt(vW,.16)*.6 + glowAt(vW,.02)*.25);
+  gl_FragColor = vec4(col, 1.);
+  ${END}`);
+
+/* glass panes: front, back, sides. Water tint below the line, a meniscus at the line, soft reflections */
+const paneMat = (k) => shader(`
+void main(){
+  float d = vW.y - wlz(vW.x, vW.z);
+  float below = 1. - smoothstep(-.02, .02, d);
+  vec3 tint = mix(mix(L(vec3(.15,.62,.75)), L(vec3(.08,.40,.74)), smoothstep(.08, .95, clamp(-d/uWD, 0., 1.))), L(vec3(.01,.05,.12)), uNight);
+  float mk = murk(max(-d, 0.)), a = below*mix(${k[0]}*(.25 + .75*mk), ${k[1]}*(.3 + .7*mk), uNight);
+  float fo = foamAt(vW.x);
+  float men = exp(-sq((d + .03)/(.03 + .02*fo)))*(.7 - .35*uNight)*(1. + .3*fo)*(1. - uPost);
+  float glow = glowAt(vW, .55)*${k[3]};
+  float wa = men + .01*below;
+  vec3 col = (tint*a + L(vec3(.92,1.,1.))*wa + L(vec3(.72,.97,1.))*glow)/max(a + wa + glow, 1e-4);
+  gl_FragColor = vec4(col, clamp(a + wa + glow, 0., .9));
+  ${END}`, { transparent: true, depthWrite: false, side: THREE.DoubleSide });
+const frontMat = paneMat(['.10', '.30', '.09', '.35']);
+
+/* water surface: a moving sheet you see from just above */
+const surfMat = new THREE.ShaderMaterial({
+  uniforms: U, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: COMMON + `varying vec3 vW;
+void main(){ vec4 w = modelMatrix*vec4(position,1.); w.y = wlz(w.x, w.z); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: COMMON + `varying vec3 vW;
+void main(){
+  vec3 V = normalize(cameraPosition - vW);
+  float r = pow(max(0., sin(vW.x*2.3 + vW.z*1.7 + uT*1.5)*sin(vW.x*1.1 - vW.z*2.6 - uT)), 4.);
+  float fr = pow(1. - abs(V.y), 4.);
+  vec3 sky = mix(L(vec3(.74,.86,.93)), L(vec3(.08,.09,.2)), uNight);
+  vec3 base = mix(mix(L(vec3(.16,.62,.72)), L(vec3(.02,.06,.12)), uNight), sky, .25 + .6*fr);
+  float fo = foamAt(vW.x)*(1.-.5*uNight);
+  vec3 col = mix(base, L(vec3(1.)), max(r*.6*(1.-.6*uNight), fo*.35*smoothstep(.2, .8, r + .3)));
+  gl_FragColor = vec4(col, clamp(.78 + .15*fr + fo*.08, 0., .95));
+  ${END}`
+});
+
+/* ---------- lights and fog ---------- */
+const hemi = new THREE.HemisphereLight(0xd6f7ff, 0x24505e, 1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d6, 1.5); sun.position.set(4, 12, 8); scene.add(sun);
+const moonL = new THREE.DirectionalLight(0x9db5ff, 0); moonL.position.set(-5, 10, 6); scene.add(moonL);
+const torch = new THREE.PointLight(0xc4f6ff, 0, 16, 1.4); scene.add(torch);
+
+const mats = [];
+const std = (color, extra) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .5, metalness: 0, envMap: envTex }, extra || {})); mats.push(m); return m; };
+
+const UWNAMES = ['uT', 'uBase', 'uRip', 'uHL', 'uHS', 'uHF', 'uNight', 'uZF', 'uWD'];
+const UWGLSL = WLGLSL + 'uniform float uNight;\n' + WATERGLSL + `varying vec3 vWp;
+float caust(vec2 p, float t){
+  vec2 i = p; float c = 0.;
+  for (int n = 0; n < 3; n++) { float tt = t*(1. - 3.5/float(n + 1)); i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
+    c += 1./length(vec2(p.x/(sin(i.x + tt)/.005), p.y/(cos(i.y + tt)/.005))); }
+  c = 1.17 - pow(c/3., 1.4); return clamp(pow(abs(c), 8.), 0., 1.2);
+}
+`;
+const UWAPPLY = `
+  { float dep = wlz(vWp.x, vWp.z) - vWp.y, under = smoothstep(-.03, .03, dep), dp = max(dep, 0.);
+    float mk = murk(dp), dz = 1. - exp(-max(0., uZF - vWp.z)*.12);   // slightly cloudy in the top third, clear below it, day and night
+    float kN = .30*mk + .10 + .10*dz;
+    float kD = .26*mk + .03 + .06*dz;
+    float k = mix(kD, kN, uNight);
+#ifdef CAUST
+    { float cw = 1.;
+#ifdef CAUSTUP
+      cw = (max(inverseTransformDirection(normal, viewMatrix).y, 0.)*1.7 + .12)*under;   // on things: tops catch it brightly, sides a touch, undersides almost none
+#endif
+      float cp = caustAt(vWp.x + .08*(wl(vWp.x) - vWp.y));   // the bright bands the waves focus, slid a little with depth
+      gl_FragColor.rgb += vec3(.55,.75,.70)*caust(vWp.xz*.9 + 7., uT*.45)*(.3 + .7*cp)*(1. - uNight)*(1. - k)*.16*cw;
+      gl_FragColor.rgb += vec3(.50,.70,.64)*max(cp - 1., 0.)*(1. - uNight)*(1. - k)*.10*cw; }
+#endif
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, waterCol(dp), k*under);
+    gl_FragColor.rgb += vec3(.7,.85,.88)*exp(-sq(dep/.04))*.4*(1. - .6*uNight);
+  }
+`;
+/* stone: mottling, grains and flecks from 3D noise in the letter's own space, with a matching bump. Solid and cheap. */
+const CORALGLSL = `varying vec3 vOp;
+#ifndef BUMPK
+#define BUMPK .14
+#endif
+float h31(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
+float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f);
+  return mix(mix(mix(h31(i), h31(i+vec3(1,0,0)), f.x), mix(h31(i+vec3(0,1,0)), h31(i+vec3(1,1,0)), f.x), f.y),
+             mix(mix(h31(i+vec3(0,0,1)), h31(i+vec3(1,0,1)), f.x), mix(h31(i+vec3(0,1,1)), h31(i+vec3(1,1,1)), f.x), f.y), f.z); }
+`;
+const CORALCOL = `
+  float cH = 0.;
+#ifdef CORAL
+  float sA = n3(vOp*1.2 + 2.), sB = n3(vOp*3.4 + 7.), sC = n3(vOp*7.5);
+  cH = sA*.6 + sB*.32 + sC*.08;
+  vec3 tint = mix(vec3(.8,.78,.76), vec3(1.08,1.05,1.), smoothstep(.3, .7, sA)) * (.86 + .24*sB);
+  tint *= 1. - .18*smoothstep(.7, .8, sC);                          // dark grains
+  tint = mix(tint, vec3(1.18,1.15,1.1), .45*smoothstep(.78, .88, n3(vOp*6.3 + 3.)));   // pale flecks
+  diffuseColor.rgb *= tint;
+#endif
+#ifdef SANDTEX
+  { vec2 q = vec2(vWp.x, vWp.z + vWp.y*.7);
+    float warp = n3(vec3(q*.35, 3.)), big = n3(vec3(q*.6, 1.)), mid = n3(vec3(q*3.2, 2.)), mic = n3(vec3(q*11., 5.));
+    float rp = sin(q.x*2.6 + q.y*.8 + warp*6.5);                       // ripple marks
+    float gr = h31(vec3(floor(q*42.), 0.)), sh = h31(vec3(floor(q*27. + .5), 4.));
+    vec3 tint = vec3(.92 + .16*big)*(.94 + .1*mid)*(.95 + .07*mic);
+    tint *= .9 + .1*smoothstep(-.6, .8, rp);
+    tint *= mix(vec3(1.), vec3(.62,.6,.6), step(.92, gr));             // dark mineral grains
+    tint = mix(tint, vec3(1.22,1.18,1.1), .7*step(.965, sh));            // shell bits
+    tint *= 1. - .14*smoothstep(.55, .85, n3(vec3(q*.22, 9.)));         // damp, darker patches
+    diffuseColor.rgb *= tint;
+    cH = rp*.45 + mid*.35 + mic*.15 + step(.92, gr)*.05; }
+#endif
+#ifdef CLAY
+  cH = n3(vOp*4.5)*.55 + n3(vOp*11. + 4.)*.3 + n3(vOp*23.)*.08;   // hand-pressed clay: soft dents, no change of colour
+#endif
+#ifdef CONTACT
+  diffuseColor.rgb *= .5 + .5*smoothstep(${(SAND - .2).toFixed(2)}, ${(SAND + .45).toFixed(2)}, vWp.y);   // shade where it meets the sand
+#endif
+`;
+const CORALBUMP = `
+#if defined(CORAL) || defined(SANDTEX) || defined(CLAY)
+  { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float dhx = dFdx(cH), dhy = dFdy(cH);
+    vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
+    vec3 grad = sign(det)*(dhx*r1 + dhy*r2); normal = normalize(abs(det)*normal - grad*BUMPK); }
+#endif
+`;
+function underwater(m) {
+  m.onBeforeCompile = sh => {
+    for (const k of UWNAMES) sh.uniforms[k] = U[k];
+    sh.vertexShader = 'varying vec3 vWp, vOp;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vec4 tw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  tw = instanceMatrix * tw;\n#endif\n  vWp = (modelMatrix * tw).xyz; vOp = transformed;');
+    sh.fragmentShader = UWGLSL + CORALGLSL + sh.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>' + CORALCOL)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + CORALBUMP)
+      .replace('#include <encodings_fragment>', UWAPPLY + '#include <encodings_fragment>');
+  };
+}
+
+/* ---------- the tank itself (rebuilt when the screen changes shape) ---------- */
+const tank = new THREE.Group(); scene.add(tank);
+const sandMat = std(0x9e8968, { roughness: 1, envMapIntensity: .2 }); sandMat.defines = { STANDARD: '', CAUST: '', SANDTEX: '', BUMPK: '.06' };
+const sandSideMat = std(0x8a7656, { roughness: 1 }); sandSideMat.defines = { STANDARD: '', SANDTEX: '', BUMPK: '.04' };
+const dune = (x, z) => .28 * Math.sin(x * .7 + z * .5) + .14 * Math.sin(x * 1.6 - z * 1.1) + .1 * Math.sin(z * 2.1);
+function buildTank() {
+  for (const c of [...tank.children]) { tank.remove(c); c.geometry.dispose(); }
+  const add = (geo, mat, order) => { const m = new THREE.Mesh(geo, mat); if (order) m.renderOrder = order; tank.add(m); return m; };
+  const H = TT - B, W = 2 * FW;
+  // back wall painting and back glass
+  add(new THREE.PlaneGeometry(W, H), backdropMat).position.set(0, (B + TT) / 2, ZB + .02);
+  // sand: top with dunes, and the cut face you see through the front glass
+  const st = new THREE.PlaneGeometry(W - .04, DEP - .04, Math.ceil(W * 3), Math.ceil(DEP * 3)); st.rotateX(-Math.PI / 2);
+  { const p = st.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i) + ZM; p.setY(i, SAND + dune(x, z)); } st.computeVertexNormals(); }
+  add(st, sandMat).position.z = ZM;
+  const sf = new THREE.PlaneGeometry(W - .04, 1, Math.ceil(W * 3), 1);
+  { const p = sf.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setY(i, p.getY(i) > 0 ? SAND + dune(x, ZF - .03) : B); } sf.computeVertexNormals(); }
+  add(sf, sandSideMat).position.z = ZF - .03;
+  // water surface sheet
+  const ws = new THREE.PlaneGeometry(W - .02, DEP - .02, Math.ceil(W * 4), 8); ws.rotateX(-Math.PI / 2);
+  add(ws, surfMat, 10).position.set(0, 0, ZM);
+  // front glass: no edges, just the tint, waterline and light on it
+  add(new THREE.PlaneGeometry(W, H), frontMat, 30).position.set(0, (B + TT) / 2, ZF);
+}
+
+/* ---------- stone letters: DEREK on phones, DEREK MOORE on wider screens ---------- */
+const t = 0.42;
+const poly = pts => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath(); return s; };
+function shapeD() {
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(.6, 0); s.absarc(.6, 1, 1, -Math.PI / 2, Math.PI / 2, false); s.lineTo(0, 2); s.closePath();
+  const h = new THREE.Path(); h.moveTo(t, t); h.lineTo(.6, t); h.absarc(.6, 1, 1 - t, -Math.PI / 2, Math.PI / 2, false); h.lineTo(t, 2 - t); h.closePath();
+  s.holes.push(h); return s;
+}
+function shapeE() { const w = 1.45; return poly([[0, 0], [w, 0], [w, t], [t, t], [t, 1 - t / 2], [w * .86, 1 - t / 2], [w * .86, 1 + t / 2], [t, 1 + t / 2], [t, 2 - t], [w, 2 - t], [w, 2], [0, 2]]); }
+function shapeR() {
+  const a0 = -1.07;
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(t, 0); s.lineTo(t, .8); s.lineTo(.62, .8); s.lineTo(1.12, 0); s.lineTo(1.66, 0);
+  s.lineTo(.8 + .6 * Math.cos(a0), 1.4 + .6 * Math.sin(a0)); s.absarc(.8, 1.4, .6, a0, Math.PI / 2, false); s.lineTo(0, 2); s.closePath();
+  const h = new THREE.Path(); h.moveTo(t, 1.14); h.lineTo(.8, 1.14); h.absarc(.8, 1.4, .26, -Math.PI / 2, Math.PI / 2, false); h.lineTo(t, 1.66); h.closePath();
+  s.holes.push(h); return s;
+}
+function shapeM() { const w = 1.9; return poly([[0, 0], [t, 0], [t, 1.4], [.83, .5], [1.07, .5], [w - t, 1.4], [w - t, 0], [w, 0], [w, 2], [1.46, 2], [.95, .95], [.44, 2], [0, 2]]); }
+function shapeO() {
+  const s = new THREE.Shape(); s.absellipse(.95, 1, .95, 1, 0, Math.PI * 2, false, 0);
+  const h = new THREE.Path(); h.absellipse(.95, 1, .95 - t, 1 - t, 0, Math.PI * 2, true, 0); s.holes.push(h); return s;
+}
+function shapeK() { return poly([[0, 0], [t, 0], [t, .72], [1.0, 0], [1.6, 0], [.82, 1.02], [1.55, 2], [.98, 2], [t, 1.28], [t, 2], [0, 2]]); }
+
+/* carved stone: solid, lit like everything else, no extra render passes (the old glass rendered black on iPhones) */
+const coralMats = [0x726c63, 0x606467, 0x7e7160, 0x6a6c63].map(c => { const m = std(c, { roughness: .95 }); m.defines = { STANDARD: '', CORAL: '' }; return m; });
+const exOpts = { depth: .7, bevelEnabled: true, bevelThickness: .18, bevelSize: .1, bevelSegments: 3, curveSegments: 14 };
+const chip = (x, y, z) => .5 * Math.sin(x * 3.1 + y * 1.7) + .5 * Math.sin(y * 2.7 - z * 3.3 + 1.3) + .3 * Math.sin(z * 4.1 + x * 2.2 + .7);
+function roughen(g) {   // nudge every point by the same smooth noise, so the block looks hewn but its seams stay closed
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    p.setXYZ(i, x + .04 * chip(y, z, x), y + .04 * chip(z + 3, x, y), z + .05 * chip(x + 5, y, z)); }
+}
+const allLetters = [shapeD, shapeE, shapeR, shapeE, shapeK, shapeM, shapeO, shapeO, shapeR, shapeE].map((fn, i) => {
+  const g = new THREE.ExtrudeGeometry(fn(), exOpts); g.center(); roughen(g); g.computeBoundingBox();
+  const mesh = new THREE.Mesh(g, coralMats[[0, 1, 2, 3, 0, 2, 1, 3, 0, 1][i]]); scene.add(mesh);
+  return { mesh, w: g.boundingBox.max.x - g.boundingBox.min.x, hx: 0, hy: 0, z: 0, x: 0, y: 0, vx: 0, vy: 0, rz: 0, vrz: 0, ry: 0, vry: 0,
+    restRz: 0, restRy: 0, r: 1, rc: .8, ph: i * 1.7, zo: [.4, -.5, .3, -.4, .5, -.3, .45, -.45, .35, -.5][i], on: false };
+});
+let letters = [];
+
+const BOATG = 16;   // the boat's gravity: the same as everything else's in the air
+/* ---------- the dive boat: Derek's clay toy boat (blue hull, cream band, orange rub rail, a cream cabin under a
+   blue roof, two yellow tanks, a dive flag and a boarding ladder), its lines measured off his picture.
+   Bow toward +x, the waterline at y = 0. The cabin windows light up at night, and a lamp inside warms the deck. ---------- */
+const boat = { g: new THREE.Group(), x: 0, hx: 0, home: 0, vx: 0, y: 0, vy: 0, a: 0, va: 0, s: 1, wet: 1, dPrev: 0 };
+{
+  const clay = (c, extra) => { const m = std(c, Object.assign({ roughness: .62 }, extra || {})); m.defines = { STANDARD: '', CLAY: '', BUMPK: '.025' }; return m; };
+  const blue = clay(0x3673b4), cream = clay(0xefe2d6), deckC = clay(0xe2d4c6), orange = clay(0xf06c24, { roughness: .5 });
+  const yellow = clay(0xf4b52a, { roughness: .45 }), black = clay(0x2e2a28, { roughness: .5 });
+  const glass = std(0x90c3cd, { roughness: .12, side: THREE.DoubleSide, emissive: new THREE.Color(0x000000) });
+  const G = boat.g, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const parts = [];   // every piece but the flag; merged into one mesh per material at the end
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); parts.push(m); return m; };
+  const roundPoly = (pts, r) => {   // a polygon with its corners rounded
+    const s = new THREE.Shape(), n = pts.length;
+    const toward = (i, j) => { const [ax, ay] = pts[i], [bx, by] = pts[j], L = Math.hypot(bx - ax, by - ay), k = Math.min(r, L / 2) / L; return [ax + (bx - ax) * k, ay + (by - ay) * k]; };
+    for (let i = 0; i < n; i++) {
+      const a = toward(i, (i + n - 1) % n), b = toward(i, (i + 1) % n);
+      if (i) s.lineTo(a[0], a[1]); else s.moveTo(a[0], a[1]);
+      s.quadraticCurveTo(pts[i][0], pts[i][1], b[0], b[1]);
+    }
+    s.closePath(); return s;
+  };
+  const line = pts => x => {   // a smooth curve through [x, y] points (cubic Hermite), for the hull's lines
+    const n = pts.length; if (x <= pts[0][0]) return pts[0][1]; if (x >= pts[n - 1][0]) return pts[n - 1][1];
+    let i = 0; while (x > pts[i + 1][0]) i++;
+    const sl = j => { const a = pts[Math.max(0, j - 1)], b = pts[Math.min(n - 1, j + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); };
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], h = x1 - x0, t = (x - x0) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * sl(i) * h + (3 * t2 - 2 * t3) * y1 + (t3 - t2) * sl(i + 1) * h;
+  };
+
+  /* the hull: its deck line, keel line and half-beam along its length, and a rounded-square section that sharpens toward the bow */
+  const X0 = -1.3, X1 = 1.3;
+  const sheer = line([[-1.3, .362], [-.97, .367], [-.4, .376], [0, .386], [.59, .43], [.9, .456], [1.07, .482], [1.2, .5], [1.3, .515]]);
+  const keel = line([[-1.3, -.03], [-1.26, -.105], [-1.2, -.128], [-1.05, -.135], [.45, -.135], [.6, -.125], [.74, -.105], [.9, -.04], [1.07, .12], [1.2, .31], [1.27, .44], [1.3, .5]]);
+  const beam = line([[-1.3, .4], [-1.1, .46], [-.6, .5], [0, .5], [.4, .47], [.75, .39], [1, .27], [1.18, .15], [1.3, .04]]);
+  const BAND = .155;   // the orange rail and the cream band, above the blue
+  const ex = X => 3 - .8 * clamp((X - .3) / 1, 0, 1);
+  const P = (X, th, o) => {
+    const s = sheer(X), k = keel(X), n = ex(X), c = Math.pow(Math.abs(Math.cos(th)), 2 / n), z = Math.sign(Math.sin(th)) * Math.pow(Math.abs(Math.sin(th)), 2 / n);
+    return (o || new THREE.Vector3()).set(X, s - (s - k) * c, beam(X) * z * (.88 + .12 * (1 - c)));
+  };
+  const split = X => { const d = sheer(X) - keel(X); return d > BAND ? Math.acos(Math.pow(BAND / d, ex(X) / 2)) : 0; };   // the angle where the blue stops
+  const H = Math.PI / 2, NX = 72;
+  const a = V(), b = V(), c = V(), d = V(), p = V();
+  function strip(t0, t1, M, mat) {   // a band of the hull between two section angles, with normals from the smooth surface
+    const pos = [], nor = [], idx = [];
+    for (let i = 0; i <= NX; i++) {
+      const X = X0 + (X1 - X0) * i / NX, ta = t0(X), tb = t1(X);
+      for (let j = 0; j <= M; j++) {
+        const th = ta + (tb - ta) * j / M;
+        P(X, th, p); pos.push(p.x, p.y, p.z);
+        P(Math.min(X1, X + 1e-3), th, a).sub(P(Math.max(X0, X - 1e-3), th, b));
+        P(X, Math.min(H, th + 1e-3), c).sub(P(X, Math.max(-H, th - 1e-3), d));
+        a.cross(c).normalize(); nor.push(a.x, a.y, a.z);
+      }
+    }
+    for (let i = 0; i < NX; i++) for (let j = 0; j < M; j++) { const q = i * (M + 1) + j, r = q + M + 1; idx.push(q, r, q + 1, r, r + 1, q + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+    add(g, mat);
+  }
+  strip(X => -H, X => -split(X), 6, cream); strip(X => -split(X), split, 26, blue); strip(split, X => H, 6, cream);
+  function cap(X, ths, mat, nx) {   // a flat end of the hull: a fan over the section's outline
+    const pts = ths.map(th => P(X, th)), m = pts.reduce((s, q) => s.add(q), V()).divideScalar(pts.length), pos = [m.x, m.y, m.z], nor = [nx, 0, 0], idx = [];
+    for (const q of pts) { pos.push(q.x, q.y, q.z); nor.push(nx, 0, 0); }
+    for (let j = 1; j < pts.length; j++) idx.push(...(nx < 0 ? [0, j, j + 1] : [0, j + 1, j]));
+    idx.push(...(nx < 0 ? [0, pts.length, 1] : [0, 1, pts.length]));
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+    add(g, mat);
+  }
+  const range = (t0, t1, n) => Array.from({ length: n + 1 }, (_, j) => t0 + (t1 - t0) * j / n);
+  { const sb = split(X0); cap(X0, range(-sb, sb, 20), blue, -1); cap(X0, [...range(-H, -sb, 6), ...range(sb, H, 6)], cream, -1); cap(X1, range(-H, H, 16), cream, 1); }
+  { const pos = [], idx = [];   // the deck, just under the rail
+    for (let i = 0; i <= NX; i++) { const X = X0 + (X1 - X0) * i / NX, y = sheer(X) - .012, w = beam(X); pos.push(X, y, -w, X, y, w); }
+    for (let i = 0; i < NX; i++) { const q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); add(g, deckC); }
+  { const pts = [];   // the orange rub rail, all the way round
+    for (let X = -1.26; X <= 1.26; X += .06) pts.push(V(X, sheer(X) - .01, beam(X) + .012));
+    pts.push(V(1.295, sheer(1.3) - .01, 0));
+    for (let X = 1.26; X >= -1.26; X -= .06) pts.push(V(X, sheer(X) - .01, -beam(X) - .012));
+    for (const z of [-.6, 0, .6]) pts.push(V(X0 - .012, sheer(X0) - .01, z * beam(X0)));
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, 'centripetal'), 300, .052, 10, true), orange); }
+
+  /* deck rails: cream tubes that follow the deck line, with a post in the middle */
+  const RH = .2, railZ = X => beam(X) - .04, top = X => sheer(X) + RH;
+  function rail(xa, xb, mids) {
+    for (const sd of [1, -1]) {
+      const Q = (X, y) => V(X, y, sd * railZ(X)), pts = [Q(xa, sheer(xa) - .02), Q(xa, top(xa) - .07), Q(xa + .012, top(xa) - .018), Q(xa + .05, top(xa + .05))];
+      const n = Math.max(1, Math.round((xb - xa - .1) / .1));
+      for (let i = 1; i < n; i++) { const X = xa + .05 + (xb - xa - .1) * i / n; pts.push(Q(X, top(X))); }
+      pts.push(Q(xb - .05, top(xb - .05)), Q(xb - .012, top(xb) - .018), Q(xb, top(xb) - .07), Q(xb, sheer(xb) - .02));
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 12 * pts.length, .019, 8), cream);
+      for (const X of mids) add(new THREE.CylinderGeometry(.017, .017, RH, 8), cream, X, sheer(X) + RH / 2 - .01, sd * railZ(X));
+    }
+  }
+  rail(-1.22, -.67, [-.94]); rail(-.33, .1, [-.12]); rail(.45, 1.2, [.86]);
+
+  /* the cabin: a raked cream block, a round porthole and a window each side, a windscreen, a blue roof and a stack */
+  { const g = new THREE.ExtrudeGeometry(roundPoly([[-.064, .3], [.75, .3], [.64, .82], [-.03, .82]], .07), { depth: .56, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 4, curveSegments: 6 });
+    g.translate(0, 0, -.28); add(g, cream); }
+  for (const sd of [1, -1]) {
+    add(new THREE.TorusGeometry(.088, .021, 10, 32), cream, .198, .694, sd * .337);
+    add(new THREE.CircleGeometry(.074, 32), glass, .198, .694, sd * .333);
+    add(new THREE.ShapeGeometry(roundPoly([[.49, .58], [.655, .58], [.612, .79], [.49, .79]], .03)), glass, 0, 0, sd * .333);
+  }
+  { const g = new THREE.PlaneGeometry(.44, .24); g.rotateY(Math.PI / 2); g.rotateZ(.208); add(g, glass, .734, .652, 0); }
+  { const g = new THREE.ExtrudeGeometry(roundPoly([[-.13, -.41], [.75, -.41], [.75, .41], [-.13, .41]], .16), { depth: .05, bevelEnabled: true, bevelThickness: .045, bevelSize: .04, bevelSegments: 6, curveSegments: 8 });
+    g.rotateX(Math.PI / 2); g.center(); g.rotateZ(.06); g.translate(.31, .945, 0); add(g, blue); }
+  { const g = new THREE.ExtrudeGeometry(roundPoly([[-.1, 0], [.1, 0], [.1, .12], [-.1, .12]], .05), { depth: .12, bevelEnabled: true, bevelThickness: .03, bevelSize: .025, bevelSegments: 4, curveSegments: 6 });
+    g.translate(0, 0, -.06); add(g, cream, .47, 1.0, 0); }
+
+  /* two yellow tanks with black valves and a black band: loose pieces, so a hard jolt can throw them overboard */
+  const tankParts = [];
+  { const tp = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; tankParts.push(m); return m; };
+    tp(new THREE.CapsuleGeometry(.088, .21, 6, 16), yellow, 0); tp(new THREE.CylinderGeometry(.093, .093, .06, 20), black, .022);
+    tp(new THREE.CylinderGeometry(.038, .044, .07, 12), black, .222); tp(new THREE.CylinderGeometry(.025, .025, .12, 10), black, .252).rotation.x = Math.PI / 2; }
+
+  /* the dive flag on its pole at the stern: red with the white stripe, waving */
+  const PX = -1.108;
+  add(new THREE.CylinderGeometry(.021, .021, .76, 12), cream, PX, .74, 0);
+  add(new THREE.SphereGeometry(.036, 16, 12), cream, PX, 1.14, 0);
+  { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 110;
+    const x = cv.getContext('2d'); x.fillStyle = '#de4233'; x.fillRect(0, 0, 128, 110);
+    x.strokeStyle = '#efe2d6'; x.lineWidth = 24; x.beginPath(); x.moveTo(-12, -10); x.lineTo(140, 120); x.stroke();
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    const g = new THREE.PlaneGeometry(.35, .3, 14, 8); g.translate(.193, 0, 0);
+    const m = new THREE.Mesh(g, std(0xffffff, { map: tex, roughness: .65, side: THREE.DoubleSide })); m.position.set(PX, .955, 0); G.add(m);
+    const base = g.attributes.position.array.slice();
+    boat.wave = T => {   // pinned at the pole, rippling toward the free end
+      const arr = g.attributes.position.array;
+      for (let i = 0; i < arr.length; i += 3) { const u = (base[i] - .018) / .35; arr[i + 2] = .045 * calm * u * Math.sin(u * 5.5 - T * 4.2); arr[i + 1] = base[i + 1] - .02 * u * u; }
+      g.attributes.position.needsUpdate = true; g.computeVertexNormals();
+    };
+  }
+
+  /* the boarding ladder, hooked over the rail at the stern on the near side */
+  { const zL = beam(-1.2) + .09, sL = sheer(-1.2), lean = y => -.01 - .04 * clamp((sL - .06 - y) / (sL + .05), 0, 1);
+    for (const X of [-1.3, -1.09]) {
+      const pts = [V(X + .02, sL - .02, zL - .15), V(X + .02, sL + .07, zL - .11), V(X + .01, sL + .095, zL - .04), V(X, sL + .05, zL), V(X + lean(sL - .06), sL - .06, zL), V(X + lean(-.11), -.11, zL)];
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 40, .018, 8), cream);
+    }
+    for (const y of [.27, .1, -.06]) add(new THREE.CylinderGeometry(.016, .016, .21, 8), cream, -1.195 + lean(y), y, zL).rotation.z = Math.PI / 2; }
+
+  /* one mesh per material: about forty pieces become seven draw calls, and each tank two */
+  const merge = (list, into) => {
+    const byMat = new Map();
+    for (const m of list) { m.updateMatrix(); if (!byMat.has(m.material)) byMat.set(m.material, []); byMat.get(m.material).push(m); }
+    for (const [mat, ms] of byMat) {
+      const gs = ms.map(m => { let g = m.geometry.clone().applyMatrix4(m.matrix); if (g.index) g = g.toNonIndexed(); return g; });
+      const n = gs.reduce((s, g) => s + g.attributes.position.array.length, 0), pos = new Float32Array(n), nor = new Float32Array(n);
+      let o = 0; for (const g of gs) { pos.set(g.attributes.position.array, o); nor.set(g.attributes.normal.array, o); o += g.attributes.position.array.length; }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      into.add(new THREE.Mesh(g, mat));
+    }
+  };
+  merge(parts, G);
+  boat.tanks = [-.582, -.405].map(x => {
+    const g = new THREE.Group(); merge(tankParts, g); g.position.set(x, .558, .05); G.add(g);
+    return { g, home: g.position.clone(), on: true, pop: 1, grip: rnd(3, 3.8), svx: undefined, svy: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, k: 1,
+      rot: new THREE.Vector3(), w: new THREE.Vector3(), wasAir: true, sand: 0, bury: 0 };
+  });
+  /* where the water holds it up: seven points along the keel, each with its depth below the painted waterline, its width,
+     and how deep it can go before it is full (more under the cabin). The balance point is where it sits level at rest. */
+  boat.pts = [-1.2, -.85, -.45, 0, .4, .75, 1.05].map(X => ({ X, k: keel(X), b: beam(X), cap: sheer(X) - keel(X) + (X > -.1 && X < .8 ? .2 : .04), wp: NaN, wv: 0 }));
+  { let f = 0, fx = 0, bs = 0; for (const p of boat.pts) { const sub = clamp(.05 - p.k, 0, p.cap); f += p.b * sub; fx += p.b * sub * p.X; bs += p.b; }
+    boat.xc = fx / f; boat.kb = BOATG * bs / f; boat.bs = bs; }   // the lift per unit of depth that holds it 0.05 below its painted waterline
+  boat.win = glass;
+  boat.lamp = new THREE.PointLight(0xffc06a, 0, 2.6, 2); boat.lamp.position.set(.3, .7, 0); G.add(boat.lamp);   // the cabin light
+  scene.add(G);
+}
+/* the boat floats: the water lifts it at seven points along the keel, as much as each one sits under the surface, and drags
+   on it where it is wet. So it lags the water a little, rides a long swell bow up then bow down, lets a steep crest run over
+   the deck and bobs back up, and falls when the water drops away under it. Tuned against test waves before it went in. */
+function floatBoat(dt, DEPTH) {
+  if (dt <= 0) return;
+  const s = boat.s, pose = (p, o) => {   // a keel point's place in the world, and its offset from the balance point
+    const ca = Math.cos(boat.a), sa = Math.sin(boat.a), lx = (p.X - boat.xc) * s, ly = p.k * s;
+    o.ox = lx * ca - ly * sa; o.px = boat.x + o.ox; o.py = boat.y + lx * sa + ly * ca; return o;
+  }, o = {};
+  for (const p of boat.pts) { const w = wlz(pose(p, o).px, ZM); p.wv = isNaN(p.wp) ? 0 : clamp((w - p.wp) / dt, -4, 4); p.wp = w; }   // how fast the water is rising under each point (capped, so a wall of water climbing the glass can't fling it)
+  const wasWet = boat.wet, n = Math.ceil(dt * 120), h = dt / n, kb = boat.kb / s;
+  for (let it = 0; it < n; it++) {
+    let L = 0, D = 0, Tq = 0, wet = 0;
+    for (const p of boat.pts) {
+      pose(p, o);
+      const sub = clamp(wlz(o.px, ZM) - o.py, 0, p.cap * s), q = Math.min(1, sub / (.2 * s));
+      const l = p.b * kb * sub, d = -p.b * 8 * q * (boat.vy + boat.va * o.ox - p.wv);   // lift, and drag against the water's own motion
+      L += l; D += d; Tq += (l + d) * o.ox; wet += q * p.b;
+    }
+    const F = Math.min(L / boat.bs, BOATG * 2) + D / boat.bs; Tq /= boat.bs; wet /= boat.bs;   // a hull full of air still only rises so fast
+    const am = 1 + wet, over = Math.abs(boat.a) - .45;                      // the water it carries with it makes it slower to move
+    if (over > 0) Tq -= Math.sign(boat.a) * over * 60 * s * s;             // past about 25 degrees it fights to come level, so it never turns over
+    boat.vy += (F - BOATG) / am * h;
+    boat.va = clamp(boat.va + Tq / (am * (.75 * s) ** 2) * h, -2.5, 2.5);
+    const wk = Math.min(1, wet * 1.5);                                      // in the air it flies straight; in the water it drifts home on the current
+    boat.vx += (-(boat.x - boat.hx) * 1.5 - boat.vx + hf.flow(boat.x, DEPTH) * 1.5) * wk * h;
+    boat.x += boat.vx * h; boat.y += boat.vy * h; boat.a += boat.va * h; boat.wet = wet;
+  }
+  const top = wl(boat.x) + .6 + 1.2 * s; if (boat.y > top) { boat.y = top; boat.vy = Math.min(boat.vy, 0); }   // thrown up, it stays in sight
+  if (!isFinite(boat.y + boat.a)) { boat.y = wl(boat.x) - .05 * s; boat.vy = boat.a = boat.va = 0; for (const p of boat.pts) p.wp = NaN; }
+  if (wasWet < .15 && boat.wet > .3 && boat.vy < -2.5) {   // it comes down out of the air: a splash along the hull
+    const m = Math.min(1, -boat.vy / 6);
+    for (let k = 0; k < 16 * m * calm; k++) { const x = boat.x + rnd(-1.1, 1.1) * s; drop(x, wl(x) + .03, rnd(-1.6, 1.6), rnd(1.2, 3.2) * m + .5, ZM + rnd(-.6, .6) * s); }
+  }
+}
+/* the tanks ride on deck until the boat is jolted hard (its speed changes by 3 to 3.8 in about a tenth of a second: a brisk
+   shake, a hard landing or a big wave) or it tips past 43 degrees. Then they keep the speed they had, hop the rail toward you, splash in, sink,
+   and lie on the sand. Half a minute later the sand takes them back and they pop up on deck again. */
+const tankW = new THREE.Vector3();
+function tankStep(t, dt, DEPTH) {
+  if (dt <= 0) return;
+  if (t.on) {
+    if (t.pop < 1) { t.pop = Math.min(1, t.pop + dt * 2.5); const e = t.pop - 1; t.g.scale.setScalar(1 + 2.7 * e * e * e + 1.7 * e * e); }   // pops in, a little past full size and back
+    const s = boat.s, ca = Math.cos(boat.a), sa = Math.sin(boat.a), lx = (t.home.x - boat.xc) * s, ly = t.home.y * s;
+    const vx = boat.vx - boat.va * (lx * sa + ly * ca), vy = boat.vy + boat.va * (lx * ca - ly * sa);   // the deck's speed where it stands
+    if (t.svx === undefined) { t.svx = vx; t.svy = vy; return; }
+    if (t.pop >= 1 && T > 2 && (Math.hypot(vx - t.svx, vy - t.svy) > t.grip || Math.abs(boat.a) > .75)) {
+      t.g.getWorldPosition(tankW); scene.attach(t.g);   // off the boat, where it stood
+      t.on = false; t.x = tankW.x; t.y = tankW.y; t.z = tankW.z; t.k = boat.s;
+      t.vx = t.svx; t.vy = Math.max(t.svy, vy) + 2.4 * Math.sqrt(t.k); t.vz = rnd(1.1, 1.6) * t.k;   // it keeps going the way it was, over the rail toward you
+      t.rot.set(t.g.rotation.x, t.g.rotation.y, t.g.rotation.z); t.w.set(rnd(-2, 2), rnd(-2, 2), rnd(-5, 5));
+      t.wasAir = true; t.sand = t.bury = 0;
+    } else { const k = 1 - Math.exp(-dt / .12); t.svx += (vx - t.svx) * k; t.svy += (vy - t.svy) * k; }
+    return;
+  }
+  const r = .088 * t.k, air = clamp(1 - 2 * fl.wet(t.x, t.y, .35), 0, 1) * clamp((t.y - wl(t.x) + 1) / .7, 0, 1), ka = 1 - air;
+  if (t.wasAir && air < .5) {   // into the water: a splash, and the water slows it hard
+    if (t.vy < -1.5) { for (let k = 0; k < 7 * calm; k++) drop(t.x + rnd(-.15, .15), wl(t.x) + .03, rnd(-1.2, 1.2) + t.vx * .3, rnd(1.2, 2.8), t.z + rnd(-.2, .2)); fl.stir(t.x, wl(t.x) - .2, t.vx * .5, t.vy * .6, .5); }
+    t.vy *= .45; t.vx *= .6; t.vz *= .5;
+  }
+  t.wasAir = air > .5;
+  t.vy -= (2.2 * ka + AIRG * air) * dt; t.vx += hf.flow(t.x, DEPTH) * 1.2 * ka * dt;   // steel: it sinks faster than the animals
+  const dr = 1.3 * ka + .1 * air; t.vx -= t.vx * dr * dt; t.vy -= t.vy * dr * dt; t.vz -= t.vz * (dr + .4 * ka) * dt;
+  t.x += t.vx * dt; t.y += t.vy * dt; t.z = clamp(t.z + t.vz * dt, ZB + .5, ZF - .5);
+  const lim = visHW(t.z) - .3; if (t.x > lim) { t.x = lim; t.vx = -Math.abs(t.vx) * .3; } if (t.x < -lim) { t.x = -lim; t.vx = Math.abs(t.vx) * .3; }
+  /* it tumbles in the air; in the water it turns to lie on its side */
+  const PI = Math.PI, tz = Math.round((t.rot.z - PI / 2) / PI) * PI + PI / 2, tx = Math.round(t.rot.x / PI) * PI;
+  t.w.z += (-(t.rot.z - tz) * 3 * ka - t.w.z * (1.6 * ka + .05)) * dt; t.w.x += (-(t.rot.x - tx) * 3 * ka - t.w.x * (1.6 * ka + .05)) * dt; t.w.y -= t.w.y * (1.2 * ka + .05) * dt;
+  t.rot.x += t.w.x * dt; t.rot.y += t.w.y * dt; t.rot.z += t.w.z * dt;
+  const fy = SAND + dune(t.x, t.z) + r;
+  if (t.sand > 30) {   // the sand takes it back, then it is on deck again
+    t.bury += dt; t.y = fy - t.bury * r;
+    if (t.bury > 3) { boat.g.add(t.g); t.g.position.copy(t.home); t.g.rotation.set(0, 0, 0); t.g.scale.setScalar(0); t.on = true; t.pop = 0; t.svx = undefined; t.grip = rnd(3, 3.8); return; }
+  } else if (t.y < fy) { t.y = fy; t.vy = Math.abs(t.vy) * .15; t.vx *= Math.exp(-dt * 5); t.vz *= Math.exp(-dt * 5); t.w.y *= Math.exp(-dt * 3); t.sand += dt; }
+  t.g.position.set(t.x, t.y, t.z); t.g.rotation.set(t.rot.x, t.rot.y, t.rot.z);
+}
+
+/* ---------- moulded plastic for the diver, and a helper that adds a part to a group ---------- */
+const toyMat = c => std(c, { roughness: .26 });
+const part = (g, geo, mat, x, y, z, rx, ry, rz) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); g.add(m); return m; };
+/* ---------- the sea animals: realistic figurines, scanned or sculpted, decimated and baked to painted vertex colours ----------
+   toys.json holds each model as quantised positions, colours and indices, long axis on +x, head forward, length 1.
+   It comes after the tank is built, so each animal starts as an empty, hidden group and is filled in when it lands. */
+let MODELS = {};
+const realMat = std(0xffffff, { roughness: .34, vertexColors: true, side: THREE.DoubleSide });
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+const modelGeo = j => {
+  const v = new Int16Array(b64(j.v)), p = new Float32Array(v.length);
+  for (let n = 0; n < v.length; n++) p[n] = v[n] / 32767 * j.h[n % 3];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const c8 = new Uint8Array(b64(j.c)), lin = new Float32Array(c8.length);   // baked colours are sRGB; three wants linear vertex colours
+  for (let n = 0; n < c8.length; n++) lin[n] = Math.pow(c8[n] / 255, 2.2);
+  g.setAttribute('color', new THREE.BufferAttribute(lin, 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint16Array(b64(j.i)), 1));
+  g.computeVertexNormals(); return g;
+};
+const modelCache = {};
+function modelToy(k, tint) {
+  const j = MODELS[k], cfg = j.fit || {}, L = cfg.len || 2;
+  const geo = modelCache[k] || (modelCache[k] = modelGeo(j));
+  const g = new THREE.Group(), mat = tint ? std(tint, { roughness: .34, vertexColors: true, side: THREE.DoubleSide }) : realMat;
+  const m = part(g, geo, mat, 0, 0, 0, ...(cfg.pre || [0, 0, 0])); m.scale.setScalar(L);
+  const box = new THREE.Box3().setFromObject(g), sz = box.getSize(new THREE.Vector3());
+  m.position.sub(box.getCenter(new THREE.Vector3()));   // centre the figure in its group
+  return Object.assign({ g, hh: sz.y / 2, r: Math.max(sz.x, sz.z) / 2, hb: sz.clone().multiplyScalar(.5) }, cfg.toy || {});   // hb: half its box, for bumps
+}
+const made = {};
+const toyModel = k => { const n = made[k] = (made[k] || 0) + 1; return modelToy(k, (MODELS[k].tints || [])[n - 1]); };   // a second copy can be painted another colour
+const allToys = [['shark', .3], ['orca', .15], ['octopus', .62], ['starfish', .9], ['fish', .85]]
+  .map(([k, fz], i) => {
+    const g = new THREE.Group(); g.visible = false; scene.add(g);
+    return { kind: k, g, ready: false, fz: .45 + fz * .5, side: k !== 'octopus' && k !== 'starfish', hh: .3, r: .3, hb: new THREE.Vector3(.3, .3, .3),   // toward the front glass
+      s0: 1, hh0: .3, r0: .3, x: 0, y: 0, z: 0, vx: 0, vy: 0, lim: 3, ph: i * 1.9, perch: false, slip: 0, ghost: 0, falling: false,
+      rot: new THREE.Vector3(), w: new THREE.Vector3(), rest: new THREE.Vector3(), sink: rnd(.35, 1.1) };
+  });
+function newRest(t) {   // the pose it settles into: animals lie side-on, the octopus faces you, the star spins in its own plane
+  if (t.side) t.rest.y = (Math.random() < .5 ? 0 : Math.PI) + rnd(-.55, .55);
+  else if (t.kind === 'octopus') t.rest.y = -Math.PI / 2 + rnd(-.5, .5);
+  else if (t.spin === 'z') t.rest.z = rnd(-3, 3);
+  else t.rest.y = rnd(-1.2, 1.2);
+}
+const lastFish = allToys.map(t => t.kind).lastIndexOf('fish');
+allToys.forEach((t, i) => { t.wideOnly = t.kind === 'orca' || i === lastFish; });   // phones show four, plus the diver
+let toys = [];
+function fillToy(t) {   // its model has landed: build it into the toy's group, big enough to read
+  const n0 = mats.length, m = toyModel(t.kind), TS = 1.5;
+  while (m.g.children.length) t.g.add(m.g.children[0]);
+  t.s0 = TS; t.hh = t.hh0 = m.hh * TS; t.r = t.r0 = m.r * TS; t.hb = m.hb; t.spin = m.spin;
+  if (m.rest) t.rest.set(...m.rest);
+  newRest(t); t.rot.copy(t.rest);
+  for (const mt of mats.slice(n0)) { mt.defines = Object.assign({}, mt.defines || { STANDARD: '' }, { CAUST: '', CAUSTUP: '' }); underwater(mt); }   // a repainted copy's own material
+  const B = bumpers.find(b => b.o === t); if (B) fitBumper(B, new THREE.Box3(t.hb.clone().negate(), t.hb));
+}
+
+/* ---------- rocks, kelp, bubbles ---------- */
+/* rocks: lumpy boulders, each its own shape, in the same carved-stone finish as the letters */
+const lump = (detail, amt, seed) => {
+  const g = new THREE.IcosahedronGeometry(1, detail), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    let r = 1 + amt * (chip(x * 1.3 + seed, y * 1.3, z * 1.3) * .55 + chip(x * 3.1, y * 3.1 + seed, z * 3.1) * .22);
+    const yy = Math.max(y * r, -.45);   // flat underside, so it sits on the sand
+    p.setXYZ(i, x * r, yy, z * r);
+  }
+  g.computeVertexNormals(); return g;
+};
+const stoneMat = (c) => { const m = std(c, { roughness: .92 }); m.defines = { STANDARD: '', CORAL: '', CONTACT: '' }; return m; };
+const rocks = [[-.78, .8, [.9, .6, .8], 0x8b8f8c], [-.55, .92, [.45, .32, .4], 0x6f7471], [.72, .35, [1.1, .75, .85], 0x8f887c],
+  [.88, .88, [.5, .38, .45], 0x7a7f7c], [.1, .12, [1.4, .9, 1], 0x747a78], [-.4, .2, [1.1, .8, .9], 0x858680]].map(([fx, fz, s, c], i) => {
+  const m = new THREE.Mesh(lump(2, .34, i * 7.3), stoneMat(c)); m.scale.set(...s); m.rotation.y = rnd(0, 6); scene.add(m);
+  return { m, fx, fz, s: s[1], sx: s[0], sz: s[2] };
+});
+/* pebbles scattered over the sand */
+const NPEB = 46;
+const pebbles = new THREE.InstancedMesh(lump(1, .3, 3.1), stoneMat(0x8a8780), NPEB); scene.add(pebbles);
+const pebData = Array.from({ length: NPEB }, () => ({ fx: rnd(-1, 1), fz: rnd(0, 1), s: rnd(.05, .16), ry: rnd(0, 6), c: rnd(.75, 1.15) }));
+pebData.forEach((d, i) => pebbles.setColorAt(i, new THREE.Color(d.c, d.c * rnd(.95, 1.02), d.c * rnd(.9, 1))));
+
+/* kelp from the Pacific coast: feather boa kelp (a strap with small blades all along it) and bull kelp
+   (a long whip of a stalk, a round float near the top and long ribbons streaming from it).
+   Each vertex keeps its height as a fraction n of the plant, and how freely it flutters. */
+const srgb = h => new THREE.Color(h).convertSRGBToLinear();
+function kelpBuilder() {
+  const P = [], C = [], F = [], I = [];
+  const v = (x, n, z, col, f) => { P.push(x, n, z); C.push(col.r, col.g, col.b); F.push(f); return P.length / 3 - 1; };
+  const quad = (a, b, c, d) => I.push(a, b, c, a, c, d);
+  return { v, quad, P, C, F, I, build() {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I);
+    g.computeVertexNormals(); return { g, flut: new Float32Array(F) };
+  } };
+}
+const HN = 4;   // the plant height the shapes are drawn for; leaf sizes are in world units divided by this
+function featherBoa(seed) {
+  const k = kelpBuilder(), stem = srgb(0x6e5427), stemTop = srgb(0x8c7134), leafA = srgb(0x9aa23a), leafB = srgb(0xc6bd55), N = 36;
+  let prev = null;
+  for (let j = 0; j <= N; j++) {   // the flat strap, slightly wavy, wider in the middle
+    const n = j / N, w = .03 + .025 * Math.sin(Math.PI * n), cx = .06 * Math.sin(n * 7 + seed);
+    const col = stem.clone().lerp(stemTop, n);
+    const a = k.v(cx - w, n, 0, col, 0), b = k.v(cx + w, n, 0, col, 0);
+    if (prev) k.quad(prev[0], prev[1], b, a); prev = [a, b];
+  }
+  for (let j = 2; j < 118; j++) {   // small paddle blades on both edges, all the way up
+    const n = j / 120, side = j % 2 ? 1 : -1, cx = .06 * Math.sin(n * 7 + seed);
+    const len = (.14 + .12 * Math.sin(Math.PI * Math.min(1, n * 1.2)) + rnd(0, .06)), wid = .036 + rnd(0, .016);
+    const up = rnd(.5, .9), zz = rnd(-.04, .04);
+    const col = leafA.clone().lerp(leafB, rnd(0, 1) * .8 + n * .2);
+    const bx = cx + side * .04, dx = side * Math.cos(up) * len, dn = Math.sin(up) * len / HN;
+    const a = k.v(bx, n - wid / HN, zz, col, .2), b = k.v(bx, n + wid / HN, zz, col, .2);
+    const c = k.v(bx + dx, n + dn + wid * .6 / HN, zz + rnd(-.05, .05), col.clone().multiplyScalar(1.1), 1), d = k.v(bx + dx * 1.05, n + dn - wid * .3 / HN, zz, col, 1);
+    k.quad(a, b, c, d);
+  }
+  return k.build();
+}
+function bullKelp(seed) {
+  const k = kelpBuilder(), stem = srgb(0x6b5324), stemTop = srgb(0xa0843c), blade = srgb(0x8f8a33), bladeT = srgb(0xb8ae4e), N = 40, top = .97;
+  for (const ang of [0, Math.PI / 2]) {   // the whip: two crossed thin strips, thicker toward the float
+    let prev = null;
+    for (let j = 0; j <= N; j++) {
+      const n = j / N * top, w = .015 + .03 * n * n, cs = Math.cos(ang) * w, sn = Math.sin(ang) * w;
+      const col = stem.clone().lerp(stemTop, n);
+      const a = k.v(-cs, n, -sn, col, 0), b = k.v(cs, n, sn, col, 0);
+      if (prev) k.quad(prev[0], prev[1], b, a); prev = [a, b];
+    }
+  }
+  for (let r = 0; r < 10; r++) {   // long ribbons streaming from the float with the current, wavy edged
+    const dir = 1, L = rnd(1.6, 2.8), drop = rnd(.1, .9), z0 = rnd(-.35, .35), M = 20;
+    let prev = null;
+    for (let j = 0; j <= M; j++) {
+      const t = j / M, w = (.035 + .045 * Math.sin(Math.PI * Math.min(1, t * 1.4))) * (1 + .25 * Math.sin(t * 22 + r));
+      const x = dir * (.04 + t * L * (.6 + .15 * (r % 3))), n = top + .02 + (rnd(-.02, .02) + (.25 - .1 * r / 10) * t - drop * t * t) / HN, z = z0 * t + .15 * Math.sin(t * 5 + r);
+      const col = blade.clone().lerp(bladeT, t);
+      const a = k.v(x, n - w / HN, z, col, t), b = k.v(x, n + w / HN, z, col, t);
+      if (prev) k.quad(prev[0], prev[1], b, a); prev = [a, b];
+    }
+  }
+  return k.build();
+}
+function giantKelp(seed, H) {   // Macrocystis, the big Pacific kelp: a thin stipe with a long blade every so often, each on a little gas float
+  const k = kelpBuilder(), stipe = srgb(0x5c4820), stipeTop = srgb(0x86703a), bladeA = srgb(0x8a7a2c), bladeB = srgb(0xc4b04e), bulb = srgb(0xb0943e);
+  const wig = n => .05 * Math.sin(n * 6 + seed);
+  let prev = null;
+  for (let j = 0, N = 40; j <= N; j++) {   // the stipe: a flat cord that wanders a little
+    const n = j / N, col = stipe.clone().lerp(stipeTop, n), a = k.v(wig(n) - .022, n, 0, col, 0), b = k.v(wig(n) + .022, n, 0, col, 0);
+    if (prev) k.quad(prev[0], prev[1], b, a); prev = [a, b];
+  }
+  const NB = Math.round(12 + H * 2.2);   // more blades on a taller plant, so they stay the same size
+  for (let j = 0; j < NB; j++) {
+    const n = .06 + .92 * j / NB + rnd(-.01, .01), side = j % 2 ? 1 : -1, bx = wig(n) + side * .04, zz = rnd(-.12, .12);
+    const len = rnd(1, 1.6) * (1 - .3 * n), wid = rnd(.11, .17), up = rnd(.5, 1), droop = rnd(.15, .3);
+    const r = .035, bh = .045 / H;   // the float: a small bead where the blade meets the stipe
+    k.quad(k.v(bx - r, n, zz, bulb, .1), k.v(bx, n - bh, zz, bulb, .1), k.v(bx + r, n, zz, bulb, .1), k.v(bx, n + bh, zz, bulb, .1));
+    prev = null;
+    for (let q = 0, M = 8; q <= M; q++) {   // the blade: long, wavy edged, narrow at its stalk, drooping toward the tip
+      const t = q / M, w = wid * Math.sin(Math.PI * (.12 + .88 * t)) * (1 + .18 * Math.sin(t * 20 + j));
+      const x = bx + side * (.03 + Math.cos(up) * len * t), n2 = n + (Math.sin(up) * len * t - droop * len * t * t) / H, z = zz + side * .08 * t;
+      const col = bladeA.clone().lerp(bladeB, .15 + .7 * t + rnd(0, .1));
+      const a = k.v(x, n2 - w / H, z, col, .15 + .85 * t), b = k.v(x, n2 + w / H, z, col, .15 + .85 * t);
+      if (prev) k.quad(prev[0], prev[1], b, a); prev = [a, b];
+    }
+  }
+  return k.build();
+}
+function surfGrass() {   // Phyllospadix, surfgrass: a tuft of long, narrow, bright green ribbons
+  const k = kelpBuilder(), base = srgb(0x2e6a2c), tip = srgb(0x86c656);
+  for (let r = 0; r < 18; r++) {
+    const x0 = rnd(-.18, .18), z0 = rnd(-.18, .18), lean = rnd(-.45, .45), L = rnd(.55, 1), w = rnd(.025, .04);
+    let prev = null;
+    for (let j = 0, M = 10; j <= M; j++) {
+      const t = j / M, ww = w * (1 - .6 * t), x = x0 + lean * t * t, col = base.clone().lerp(tip, t);
+      const a = k.v(x - ww, t * L, z0, col, t), b = k.v(x + ww, t * L, z0, col, t);
+      if (prev) k.quad(prev[0], prev[1], b, a); prev = [a, b];
+    }
+  }
+  return k.build();
+}
+const kelpMat = std(0xffffff, { vertexColors: true, side: THREE.DoubleSide, roughness: .72 });
+const floatMat = std(0xa3853c, { roughness: .45 });
+const kelpDefs = [['bull', -.86, .18, 0], ['boa', .5, .34, .42, 0], ['boa', .6, .1, .56, 0], ['boa', .7, .42, .36, 0], ['bull', .8, .24, 0], ['boa', .9, .06, .48, 1]];   // tall ones on the sides, short ones bunched by the right one
+/* the front of the tank: a healthy Pacific kelp bed. Clumps rooted against the glass in both bottom corners, in front of
+   everything, tallest at the edges so the middle stays clear. [kind, x as a share of the half width there, height as a share
+   of the water, wide screens only] */
+const frontDefs = [['giant', -.99, .86, 0], ['boa', -.93, .4, 1], ['giant', -.86, .5, 1], ['boa', -.79, .28, 0], ['boa', -.71, .17, 1],
+  ['giant', .98, .78, 0], ['giant', .91, .46, 1], ['boa', .85, .36, 0], ['boa', .77, .23, 1], ['boa', .69, .14, 0],
+  ['grass', -.95, .15, 0], ['grass', -.83, .12, 1], ['grass', -.63, .1, 1], ['grass', .93, .16, 0], ['grass', .8, .12, 1], ['grass', .61, .1, 1]];   // surfgrass underneath
+const kelps = [...kelpDefs.map(([kind, fx, fz, hf, wideOnly]) => ({ kind, fx, fz, hf, wideOnly })),
+               ...frontDefs.map(([kind, fx, hf, wideOnly]) => ({ kind, fx, fz: 0, hf, wideOnly, front: true }))].map((d, i) => {
+  const H = (TT - 1.7 - SAND) * (d.hf || .8);   // about how tall it will stand
+  const { g, flut } = d.kind === 'boa' ? featherBoa(i * 2.1) : d.kind === 'giant' ? giantKelp(i * 1.3, H) : d.kind === 'grass' ? surfGrass() : bullKelp(i * 1.7);
+  const m = new THREE.Mesh(g, kelpMat); scene.add(m);
+  let fl = null; if (d.kind === 'bull') { fl = new THREE.Mesh(new THREE.SphereGeometry(.11, 14, 10), floatMat); fl.scale.set(1, 1.25, 1); scene.add(fl); }
+  return { m, fl, kind: d.kind, base: g.attributes.position.array.slice(), flut, ph: rnd(0, 6), fx: d.fx, fz: d.fz, hf: d.hf, h: 6, wide: !!d.wideOnly,
+    front: !!d.front, zs: rnd(0, .35) };
+});
+/* ---------- the treasure: a closed sea-green chest with the PADI globe on its front, and a toy diver chained to it ----------
+   Like the diver ornament in a fish tank: it floats up to the end of its chain and the water pushes it around. */
+const PADI_MEDAL = 'data:image/png;base64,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';
+const chest = { g: new THREE.Group(), x: 0, y: 0, z: 0, fx: -.16, fz: .55 };
+const CW = 1.3, CH = .62, CD = .78, CR = CD / 2;
+{
+  const wood = std(0x2e6a57, { roughness: .82 }), woodDk = std(0x1f4a3d, { roughness: .9 });
+  const gold = std(0xc9a243, { roughness: .3, metalness: .6, emissive: 0x000000 }); chest.glow = gold;
+  const g = chest.g;
+  part(g, new THREE.BoxGeometry(CW, CH, CD), wood, 0, CH / 2, 0);
+  part(g, new THREE.BoxGeometry(CW - .28, CH - .2, .02), woodDk, 0, CH / 2 - .01, CD / 2 + .005);            // a sunken front panel
+  for (const [w, h, x, y] of [[CW + .02, .06, 0, .03], [CW + .02, .06, 0, CH - .03], [.07, CH, -CW / 2 + .035, CH / 2], [.07, CH, CW / 2 - .035, CH / 2]])
+    part(g, new THREE.BoxGeometry(w, h, .03), gold, x, y, CD / 2 + .01);                                      // gilded frame on the front
+  for (const x of [-CW / 2, CW / 2]) part(g, new THREE.BoxGeometry(.03, CH, CD + .02), gold, x, CH / 2, 0);  // and on the ends
+  const lid = new THREE.Group(); lid.position.set(0, CH, -CR); g.add(lid);   // closed, the hinge at the back
+  const half = new THREE.CylinderGeometry(CR, CR, CW, 20, 1, false, 0, Math.PI); half.rotateZ(Math.PI / 2);   // a rounded lid over the whole top
+  part(lid, half, wood, 0, 0, CR);
+  part(lid, new THREE.PlaneGeometry(CW, CD), woodDk, 0, .004, CR, Math.PI / 2);                              // its flat underside, seen when it opens
+  for (const x of [-CW / 2 + .04, CW / 2 - .04]) { const r = new THREE.CylinderGeometry(CR + .012, CR + .012, .07, 20, 1, true, 0, Math.PI); r.rotateZ(Math.PI / 2); part(lid, r, gold, x, 0, CR); }
+  part(g, new THREE.BoxGeometry(CW + .02, .05, CD + .02), gold, 0, CH, 0);                                   // the seam under the lid
+  const crest = new THREE.CircleGeometry(.15, 12, 0, Math.PI);                                                  // a gold shell on the lid
+  part(lid, crest, gold, 0, CR * .72, CR + CR * .72 + .01, -Math.PI / 4);
+  chest.lid = lid;
+  /* inside: a heap of gold, hidden until the lid flies open */
+  const loot = std(0xf2bd3c, { roughness: .28, metalness: .75, emissive: 0x000000 }); chest.loot = loot;
+  part(g, new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), loot, 0, CH, 0).scale.set(CW * .43, .2, CD * .36);
+  const coin = new THREE.CylinderGeometry(.06, .06, .014, 14);
+  for (const [x, z, rx, rz] of [[-.3, .08, .5, .2], [-.1, -.1, -.3, .6], [.12, .1, .7, -.2], [.3, -.05, .2, .4], [0, .16, 1, 0], [-.42, -.08, .4, -.6], [.43, .1, -.5, .3]])
+    part(g, coin, loot, x, CH + .2 * Math.sqrt(Math.max(0, 1 - (x / (CW * .43)) ** 2 - (z / (CD * .36)) ** 2)) + .01, z, rx, 0, rz);
+  part(g, new THREE.BoxGeometry(.16, .2, .05), gold, 0, CH - .03, CD / 2 + .03);                              // the lock
+  part(g, new THREE.BoxGeometry(.03, .06, .02), std(0x1a1208), 0, CH - .06, CD / 2 + .06);
+  let medal = std(0xffffff, { roughness: .35, metalness: .15, transparent: true });
+  try {   // the PADI globe, cut from the logo Derek sent, on a gold-rimmed medallion
+    const tex = new THREE.Texture(); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    const img = new Image(); img.onload = () => { tex.image = img; tex.needsUpdate = true; medal.map = tex; medal.needsUpdate = true; }; img.src = PADI_MEDAL;
+  } catch (e) { medal.color.set(0xd8b45a); }
+  part(g, new THREE.CircleGeometry(.24, 40), medal, 0, CH * .42, CD / 2 + .024);
+  chest.anchor = new THREE.Vector3(-.12, CR + .02, CR);   // the chain is shackled to the top of the lid (in the lid's own frame, so it rides along when it opens)
+  /* two chains draped over the lid and down the front, as in the figurine */
+  chest.straps = [];   // each runs from the hinge at the back, over the top, to the lip
+  for (const x of [-.36, .36]) {
+    const pts = [];
+    for (let i = 0; i <= 16; i++) { const a = Math.PI * (1 - i / 16); pts.push(new THREE.Vector3(x, CH + Math.sin(a) * (CR + .03), Math.cos(a) * (CR + .03))); }
+    pts.push(new THREE.Vector3(x, CH - .14, CD / 2 + .04));
+    chest.straps.push(pts);
+  }
+  scene.add(g);
+}
+const diver = { g: new THREE.Group(), x: 0, y: 0, z: 0, vx: 0, vy: 0, rz: 0, ry: 0, wasAir: false };
+{
+  const suit = toyMat(0xff6a1c), blk = toyMat(0x15181d), steel = std(0xc8ccd0, { roughness: .25, metalness: .7 }), skin = toyMat(0xe0a985);
+  const g = diver.g, cap = (r, l) => new THREE.CapsuleGeometry(r, l, 4, 12);
+  const limb = (geo, mat, x0, y0, x1, y1, z) => {   // a capsule from one joint to the next
+    const m = part(g, geo, mat, (x0 + x1) / 2, (y0 + y1) / 2, z || 0); m.rotation.z = Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2; return m;
+  };
+  part(g, cap(.17, .3), suit, 0, .06, 0);                                                         // body
+  part(g, new THREE.CylinderGeometry(.178, .178, .06, 18), blk, 0, -.12, 0);                         // weight belt
+  for (const x of [-.09, 0, .09]) part(g, new THREE.BoxGeometry(.06, .07, .02), steel, x, -.12, .175);
+  const finGeo = new THREE.BoxGeometry(.16, .42, .025, 1, 2, 1), fp = finGeo.attributes.position;   // a fin, wider at the tip
+  for (let i = 0; i < fp.count; i++) fp.setX(i, fp.getX(i) * (1 + Math.max(0, fp.getY(i)) * 3));
+  finGeo.computeVertexNormals();
+  for (const s of [1, -1]) {
+    part(g, new THREE.BoxGeometry(.035, .36, .02), blk, .08 * s, .1, .168, 0, 0, -.12 * s);          // harness straps
+    const hx = .09 * s, hy = -.16, fx = .2 * s, fy = -.64, ux = (fx - hx) / Math.hypot(fx - hx, fy - hy), uy = (fy - hy) / Math.hypot(fx - hx, fy - hy);
+    limb(cap(.075, .38), suit, hx, hy, fx, fy);                                                       // legs, a little apart
+    limb(new THREE.CylinderGeometry(.082, .082, .05, 14), blk, lerp(hx, fx, .5) - ux * .03, lerp(hy, fy, .5) - uy * .03, lerp(hx, fx, .5) + ux * .03, lerp(hy, fy, .5) + uy * .03);   // knee bands
+    const fin = limb(finGeo, blk, fx - ux * .07, fy - uy * .07, fx + ux * .35, fy + uy * .35, .05);    // fins on the feet
+    fin.rotation.x = .5; fin.rotation.order = 'ZXY';
+  }
+  limb(cap(.06, .32), suit, -.19, .22, -.3, .58);  part(g, new THREE.SphereGeometry(.065, 10, 8), blk, -.31, .64, 0);    // the arm holding the chain up, on the chest's side
+  limb(cap(.06, .3), suit, .19, .2, .42, -.02); part(g, new THREE.SphereGeometry(.065, 10, 8), blk, .44, -.06, 0);       // the other arm out, the chain's end in its fist
+  part(g, new THREE.TorusGeometry(.12, .035, 8, 18), blk, 0, .3, 0, Math.PI / 2);                    // the breathing hoses round the neck
+  part(g, new THREE.SphereGeometry(.15, 18, 14), blk, 0, .47, 0);                                    // helmet
+  part(g, new THREE.BoxGeometry(.15, .11, .06), skin, 0, .46, .135);                                 // the face behind the mask
+  part(g, new THREE.TorusGeometry(.085, .018, 6, 4), steel, 0, .46, .17, 0, 0, Math.PI / 4).scale.set(1.15, .85, 1);   // the mask frame
+  part(g, new THREE.CylinderGeometry(.03, .03, .07, 10), steel, 0, .37, .17, Math.PI / 2);          // regulator
+  part(g, new THREE.CylinderGeometry(.035, .035, .06, 10), steel, 0, .63, 0);                        // headlamp
+  /* the chain carries on from the raised hand, across the chest, to the other fist, and its end hangs down */
+  diver.across = [[-.31, .64, .06], [-.12, .4, .2], [.12, .16, .21], [.3, .02, .14], [.44, -.06, .05]].map(p => new THREE.Vector3(...p));
+  diver.hang = .42; diver.acrossW = [...diver.across.map(() => new THREE.Vector3()), new THREE.Vector3()];
+  diver.tie = new THREE.Vector3(-.31, .66, 0);   // the chain runs up to the raised hand
+  scene.add(g);
+}
+const chain = (() => {   // one set of steel links for the tether and the straps over the lid
+  const MAX = 180, link = new THREE.TorusGeometry(.04, .012, 6, 12); link.scale(1.5, 1, 1);
+  const m = new THREE.InstancedMesh(link, std(0x16191d, { roughness: .35, metalness: .5 }), MAX); m.frustumCulled = false; m.count = 0; scene.add(m);
+  const t = new THREE.Vector3(), n = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Matrix4(), Z = new THREE.Vector3(0, 0, 1);
+  const lay = (pts, sp, start) => {   // walk a polyline and drop a link every sp, each turned a quarter from the last
+    let k = start, acc = 0;
+    for (let i = 1; i < pts.length && k < MAX; i++) {
+      const a = pts[i - 1], c = pts[i]; t.subVectors(c, a); const L = t.length(); if (L < 1e-5) continue; t.divideScalar(L);
+      for (; acc <= L && k < MAX; acc += sp, k++) {
+        n.crossVectors(Z, t); if (n.lengthSq() < 1e-6) n.set(1, 0, 0); n.normalize(); b.crossVectors(t, n);
+        if (k & 1) q.makeBasis(t, b, n.clone().negate()); else q.makeBasis(t, n, b);
+        q.setPosition(a.x + t.x * acc, a.y + t.y * acc, a.z + t.z * acc); m.setMatrixAt(k, q);
+      }
+      acc -= L;
+    }
+    return k;
+  };
+  return { m, lay, fixed: 0, pts: Array.from({ length: 41 }, () => new THREE.Vector3()) };
+})();
+/* the chest's pose: the lid at its angle, the chain's shackle on it, and the two straps riding over it */
+chest.o = 0; chest.ov = 0; chest.want = 0; chest.a = new THREE.Vector3();
+chest.strapLid = chest.straps.map(p => p.slice(0, -1).map(v => new THREE.Vector3(v.x, v.y - CH, v.z + CR)));
+chest.strapW = chest.straps.map(p => p.map(() => new THREE.Vector3()));
+const tailOff = new THREE.Vector3();
+function chestPose() {
+  const lid = chest.lid; lid.rotation.x = -1.95 * chest.o;
+  chest.g.updateMatrixWorld(true);
+  chest.a.copy(chest.anchor).applyMatrix4(lid.matrixWorld);
+  let k = 0;
+  chest.strapLid.forEach((arc, s) => {
+    const W = chest.strapW[s], n = arc.length;
+    for (let i = 0; i < n; i++) W[i].copy(arc[i]).applyMatrix4(lid.matrixWorld);
+    tailOff.set(0, -.14, .01).applyQuaternion(chest.g.quaternion).multiplyScalar(chest.s); W[n].copy(W[n - 1]).add(tailOff);   // the loose end hangs off the lid's lip
+    k = chain.lay(W, chain.sp, k);
+  });
+  chain.fixed = k;
+}
+/* marine snow: the specks of drifting life and grit that hang in real seawater. They show how deep the water is and catch
+   the light; the nearer ones are brighter, the far ones fade into the blue. */
+const NM = small ? 90 : 160, mPos = new Float32Array(NM * 3), mSz = new Float32Array(NM);
+const mGeo = new THREE.BufferGeometry();
+mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3)); mGeo.setAttribute('aSize', new THREE.BufferAttribute(mSz, 1));
+const snow = new THREE.Points(mGeo, new THREE.ShaderMaterial({
+  uniforms: { uPR, uNight: U.uNight, uZF: U.uZF }, transparent: true, depthWrite: false,
+  vertexShader: 'attribute float aSize; uniform float uPR, uZF; varying float vF; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = aSize*uPR*(900./-mv.z); vF = clamp(.3 + .7*(position.z + uZF)/(2.*uZF), 0., 1.); gl_Position = projectionMatrix*mv; }',
+  fragmentShader: `uniform float uNight; varying float vF; void main(){ float r = length(gl_PointCoord - .5); if (r > .5) discard;
+    gl_FragColor = vec4(vec3(.86,.95,.93), smoothstep(.5, .1, r)*.46*vF*(1. - .65*uNight));
+    #include <encodings_fragment>
+  }`
+}));
+snow.frustumCulled = false; snow.renderOrder = 24; scene.add(snow);
+const seedSnow = (i, top) => { const x = rnd(-FW, FW); mPos[i * 3] = x; mPos[i * 3 + 1] = top ? wl(x) - rnd(.3, 1.5) : rnd(SAND + .2, wl(x) - .3); mPos[i * 3 + 2] = rnd(ZB + .2, ZF - .2); };
+for (let i = 0; i < NM; i++) mSz[i] = rnd(.035, .09);
+const NB = 170, NST = 46, bPos = new Float32Array(NB * 3), bSz = new Float32Array(NB), bSp = new Float32Array(NB);
+const bGeo = new THREE.BufferGeometry();
+bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3)); bGeo.setAttribute('aSize', new THREE.BufferAttribute(bSz, 1));
+const bubbles = new THREE.Points(bGeo, new THREE.ShaderMaterial({
+  uniforms: { uPR, uNight: U.uNight }, transparent: true, depthWrite: false,
+  vertexShader: 'attribute float aSize; uniform float uPR; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = aSize*uPR*(900./-mv.z); gl_Position = projectionMatrix*mv; }',
+  fragmentShader: `uniform float uNight; void main(){ vec2 c = gl_PointCoord - .5; float r = length(c); if (r > .5) discard;
+    float rim = smoothstep(.25,.42,r)*(1.-smoothstep(.42,.5,r)); float hl = smoothstep(.17,0.,length(c - vec2(-.12,.12)));
+    gl_FragColor = vec4(vec3(.88,.98,1.), (rim*.7 + hl*.9 + .12)*(1.-.55*uNight));
+    #include <encodings_fragment>
+  }`
+}));
+bubbles.frustumCulled = false; bubbles.renderOrder = 20; scene.add(bubbles);
+/* ---------- the secret: a hard flick up over the chest throws the lid open, a burst of bubbles fills the screen, and a menu waits behind it ---------- */
+const NT = 600, tPos = new Float32Array(NT * 3), tSz = new Float32Array(NT);
+const tGeo = new THREE.BufferGeometry();
+tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3)); tGeo.setAttribute('aSize', new THREE.BufferAttribute(tSz, 1));
+const tBub = new THREE.Points(tGeo, bubbles.material); tBub.frustumCulled = false; tBub.renderOrder = 21; tBub.visible = false; scene.add(tBub);
+const tV = new Float32Array(NT * 2), tD = new Float32Array(NT), tPh = new Float32Array(NT), tW = new Float32Array(NT);
+const loot = { st: 'shut', t: 0, away: false, el: document.getElementById('loot'), back: document.getElementById('lootBack'), first: document.getElementById('lootFirst') };
+const shutLoot = () => { if (loot.st === 'menu' || (loot.st === 'clear' && loot.t > .6)) { loot.st = 'bcover'; loot.t = 0; } };
+
+/* the ocean behind the three links: Derek's circling sharks (the rive-ocean scene, signed build, from the PADI onboarding).
+   Their files download a few seconds after the tank shows (prefetched into the browser's cache; not with Data Saver on), but
+   the runtime only starts at the first touch on the chest: kept running, it holds about 27 MB for a menu most people never open. Its "dive" number swims the view up into the light:
+   set while the screen is white, let go as the foam clears, so the view pulls back to the sharks circling. */
+const RIVE_JS = 'https://unpkg.com/@rive-app/webgl2@2.59.0/rive.js', RIVE_WASM = 'https://unpkg.com/@rive-app/webgl2@2.59.0/rive.wasm';
+function warmOcean() {   // the files into the cache, nothing started: the script, the engine it fetches, the ocean (each in the mode it will be asked for in, or the cache misses)
+  for (const [href, cors] of [[RIVE_JS, false], [RIVE_WASM, true], ['/ocean.riv', true]]) {
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; if (cors) l.crossOrigin = 'anonymous'; document.head.appendChild(l);
+  }
+}
+const OCEAN = { r: null, vm: null, ready: false, failed: false, loading: false, cv: document.getElementById('ocean') };
+function loadOcean() {
+  if (OCEAN.loading) return; OCEAN.loading = true;
+  const go = () => {
+    const R = window.rive; if (!R || !R.Rive) { OCEAN.failed = true; return; }
+    try {
+      OCEAN.r = new R.Rive({ src: '/ocean.riv', canvas: OCEAN.cv, autoplay: true, stateMachine: 'State Machine 1', autoBind: true,
+        layout: new R.Layout({ fit: R.Fit.Layout }),
+        onLoad: () => { OCEAN.r.resizeDrawingSurfaceToCanvas(); OCEAN.vm = OCEAN.r.viewModelInstance; OCEAN.ready = true; if (loot.el.hidden) OCEAN.r.pause(); },   // a touch on the chest that didn't open it: wait, paused
+        onLoadError: () => { OCEAN.failed = true; } });
+    } catch (_) { OCEAN.failed = true; }
+  };
+  if (window.rive) go();
+  else { const sc = document.createElement('script'); sc.src = RIVE_JS; sc.onload = go; sc.onerror = () => { OCEAN.failed = true; }; document.head.appendChild(sc); }
+}
+const oceanDive = v => { try { const n = OCEAN.vm && OCEAN.vm.number('dive'); if (n) n.value = v; } catch (_) {} };
+addEventListener('resize', () => { if (OCEAN.ready && !loot.el.hidden) OCEAN.r.resizeDrawingSurfaceToCanvas(); });
+
+/* the whitewash: a wall of churning foam and bubbles that rises up the screen and swallows it, then breaks into holes and
+   lifts away. Its own small canvas over everything (it has to cover the links' screen too), drawn only while it runs. */
+const WASHFS = `precision highp float;
+uniform vec2 uRes; uniform float uT, uCover, uClear; varying vec2 vUv;
+float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f);
+  return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++){ s += a*vn(p); p = p*2.03 + vec2(17.1, 9.3); a *= .5; } return s; }
+vec4 bubbles(vec2 p, float r0, float seed, float fill){   // a bubble in some cells: its rim, its thin body, its glint, and where it is
+  vec2 i = floor(p), f = fract(p); vec4 o = vec4(0.);
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++){
+    vec2 g = vec2(float(x), float(y)), id = i + g; float n = h21(id + seed), m = h21(id + seed + 7.7);
+    if (n > fill) continue;
+    float r = r0*(.4 + .6*m*m); vec2 d = (f - g - .5 - (vec2(n/fill, m) - .5)*.5)/r; float l = length(d);
+    o.x = max(o.x, smoothstep(.72, .9, l)*smoothstep(1., .92, l));
+    o.y = max(o.y, (1. - step(1., l))*(.05 + .2*l*l*l));
+    o.z = max(o.z, smoothstep(.3, 0., length(d - vec2(-.38, .38))));
+    o.w = max(o.w, 1. - smoothstep(.96, 1., l));
+  }
+  return o;
+}
+void main(){
+  float asp = uRes.x/uRes.y, t = uT; vec2 q = vec2(vUv.x*asp, vUv.y);
+  float y = vUv.y - uClear*.85;   // as it clears, what is left lifts away
+  float front = mix(-.3, 1.4, uCover) + .2*(fbm(vec2(q.x*2.4, t*.8)) - .5) + .04*sin(q.x*13. + t*6.);
+  float body = smoothstep(front + .02, front - .1, y);
+  /* aerated water rushing up: big slow billows, torn into upward streaks, with a fine froth over it all */
+  vec2 w = vec2(fbm(q*1.4 + vec2(0., -t*.9)), fbm(q*1.4 + vec2(4.3, -t*1.2)));
+  float d = fbm(q*2.6 + w*2.4 + vec2(0., -t*1.5));
+  float streak = fbm(vec2(q.x*7., q.y*1.6 - t*2.6) + w*3.);
+  float fine = fbm(q*16. + w*4. + vec2(0., -t*3.5));
+  float wht = clamp(.45 + .9*(d - .45) + .55*(streak - .45) + .25*(fine - .5), 0., 1.);
+  vec3 col = mix(vec3(.78, .9, .95), vec3(1.), smoothstep(.15, .6, wht));   // nearly all white, a little sea-glass in the folds
+  float lip = smoothstep(.12, 0., abs(y - front + .02));                   // the boiling lip is brightest
+  col = mix(col, vec3(1.), lip*.8);
+  float a = body*(.93 + .07*wht);
+  /* clearing: holes open from the bottom and grow, each with a bright frothy edge */
+  float th = uClear*1.5 - .18, hv = d + .25*vUv.y + .12*fine + .08*streak;
+  float keep = smoothstep(th, th + .1, hv);
+  col = mix(col, vec3(1.), smoothstep(th + .16, th + .04, hv)*keep);
+  a *= keep;
+  /* bubbles: a froth of tiny ones packed through it, fewer big ones that run ahead of the wall and straggle after it */
+  vec4 b3 = bubbles(q*42. + vec2(.15*sin(t*2. + vUv.y*30.), -t*3.4), .42, 5., .8);
+  vec4 b2 = bubbles(q*16. + vec2(.2*sin(t*1.3 + vUv.y*9.), -t*2.), .4, 3., .6);
+  vec4 b1 = bubbles(q*6. + vec2(.3*sin(t + vUv.y*4.), -t*1.2), .42, 1., .4);
+  col *= 1. - (.1*b3.x + .12*b2.x + .14*b1.x)*body;                         // their rims shade the foam a little
+  col = mix(col, vec3(1.), max(max(b1.z, b2.z), b3.z)*.7*body);
+  float zone = max(smoothstep(front + .55, front - .02, y), body*.6)*(1. - .7*uClear);
+  float ba = clamp(b1.x*.9 + b1.y + b1.z*.8 + .75*(b2.x + b2.y + b2.z*.7) + .5*(b3.x + b3.z), 0., 1.)*zone;
+  vec3 bc = mix(vec3(.8, .94, 1.), vec3(1.), max(b1.z, b2.z));
+  gl_FragColor = vec4(col*a + bc*ba*(1. - a), a + ba*(1. - a));
+}`;
+const wash = { cv: document.getElementById('wash'), gl: null, u: null, cover: 0, clear: 0, bad: false };
+function washDraw() {
+  if (wash.bad) return;
+  if (!wash.gl) {
+    try {
+      const gl = wash.cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); if (!gl) throw 0;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*.5 + .5; gl_Position = vec4(p, 0., 1.); }'));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, WASHFS)); gl.linkProgram(pr); gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+      wash.u = ['uRes', 'uT', 'uCover', 'uClear'].map(k => gl.getUniformLocation(pr, k)); wash.gl = gl;
+    } catch (e) { wash.bad = true; console.warn('whitewash off:', e); return; }
+  }
+  const gl = wash.gl, w = innerWidth, h = innerHeight, k = Math.min(1, Math.sqrt(4e5 / (w * h))), W = Math.round(w * k), H = Math.round(h * k);   // about 400k pixels: the foam is soft, so it is drawn small and scaled up
+  if (wash.cv.width !== W || wash.cv.height !== H) { wash.cv.width = W; wash.cv.height = H; }
+  gl.viewport(0, 0, W, H); gl.uniform2f(wash.u[0], W, H); gl.uniform1f(wash.u[1], T); gl.uniform1f(wash.u[2], wash.cover); gl.uniform1f(wash.u[3], wash.clear);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+loot.back.addEventListener('click', shutLoot);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shutLoot(); });
+const lootV = new THREE.Vector3();
+function openChest() {
+  if (loot.st !== 'shut' || chest.o > .02) return;
+  if (!chestFound) { chestFound = true; track('TreasureChestOpened', { secondsIn: Math.round(T) }); }
+  loot.st = 'cover'; loot.t = 0; chest.want = 1; chest.ov += 2;
+  loadOcean(); loot.el.hidden = false; loot.el.className = ''; wash.cover = wash.clear = 0; wash.cv.hidden = false;
+  lootV.set(0, CH * .6, 0).applyMatrix4(chest.g.matrixWorld).project(camera);   // the tank will push in toward the chest
+  canvas.style.transformOrigin = `${(lootV.x + 1) / 2 * innerWidth}px ${(1 - lootV.y) / 2 * innerHeight}px`;
+  const k = innerHeight / (1800 * TAN);   // world size to the bubble shader's size
+  for (let i = 0; i < NT; i++) {
+    const z = ZF - .4 - Math.random() * 2.2, dist = camera.position.z - z, hh = dist * TAN, hw = hh * camera.aspect, j = i * 3;
+    if (i < NT * .35) {   // a gush out of the open mouth, fanning across the screen
+      lootV.set(rnd(-CW * .33, CW * .33), CH + .12, rnd(-CD * .22, CD * .22)).applyMatrix4(chest.g.matrixWorld);
+      tPos[j] = lootV.x; tPos[j + 1] = lootV.y; tD[i] = Math.random() * .45;
+      tV[i * 2] = rnd(-1, 1) * hw * .9;
+    } else {              // and a wall of bubbles rising from the whole floor behind it
+      tPos[j] = rnd(-hw, hw) * 1.05; tPos[j + 1] = camera.position.y - hh - rnd(0, hh * .5); tD[i] = .15 + Math.random() * .9;
+      tV[i * 2] = rnd(-.3, .3);
+    }
+    tPos[j + 2] = z; tV[i * 2 + 1] = rnd(.9, 1.7) * hh;   // crosses the screen in about a second and a half
+    tW[i] = (.1 + 1.5 * Math.random() ** 3) * k;      // mostly small, a few big ones
+    tPh[i] = rnd(0, 6.283); tSz[i] = 0;
+  }
+  tGeo.setDrawRange(0, NT); tBub.visible = true;
+}
+function lootStep(dt) {
+  chest.ov += ((chest.want - chest.o) * 60 - chest.ov * 9) * dt; chest.o += chest.ov * dt;   // a springy lid: pops open past the stop, slams shut with a small bounce
+  if (chest.o < 0) { chest.o = 0; chest.ov = Math.abs(chest.ov) * .25; } if (chest.o > 1.06) { chest.o = 1.06; chest.ov = 0; }
+  if (loot.st === 'shut') return;
+  loot.t += dt; const t = loot.t;
+  if (tBub.visible) {
+    let any = false;
+    for (let i = 0; i < NT; i++) {
+      const j = i * 3; if (tD[i] < 0) continue;
+      const age = t - tD[i]; if (age < 0) { any = true; continue; }
+      tV[i * 2] *= Math.exp(-dt * 1.5);
+      tPos[j] += (tV[i * 2] + Math.sin(T * 3 + tPh[i]) * .6) * dt; tPos[j + 1] += tV[i * 2 + 1] * (1 + age * .5) * dt;   // speeding up as they rise, with a wobble
+      tSz[i] = tW[i] * Math.min(1, .3 + age * 5);
+      const top = camera.position.y + (camera.position.z - tPos[j + 2]) * TAN + tW[i] * 2;
+      if (tPos[j + 1] > top) { tSz[i] = 0; tD[i] = -1; } else any = true;
+    }
+    tGeo.attributes.position.needsUpdate = true; tGeo.attributes.aSize.needsUpdate = true;
+    if (!any) tBub.visible = false;
+  }
+  /* cover: the gush, then the wall of whitewash rises and swallows the screen while the tank pushes in toward the chest.
+     swap: all white; the tank stops and the ocean takes its place, swimming up into the light. clear: the foam breaks up and
+     lifts away, the view pulls back to the sharks and the links pop in. Back runs it the other way, faster. */
+  const el = loot.el, ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+  if (loot.st === 'cover') {
+    wash.cover = ease((t - .2) / 1.1); wash.clear = 0;
+    if (calm === 1) canvas.style.transform = `scale(${1 + .22 * ease((t - .1) / 1.3) ** 2})`;
+    if (t > 1.35 && (OCEAN.ready || OCEAN.failed || t > 6)) {   // stay white, churning, until the ocean is ready (or give up and use the plain blue)
+      loot.st = 'swap'; loot.t = 0; loot.away = true; el.className = 'show'; canvas.style.transform = '';
+      if (OCEAN.ready) { OCEAN.r.resizeDrawingSurfaceToCanvas(); OCEAN.r.play(); oceanDive(1.6); }
+    }
+  } else if (loot.st === 'swap') {
+    if (t > .45) { loot.st = 'clear'; loot.t = 0; oceanDive(0); }
+  } else if (loot.st === 'clear') {
+    wash.clear = ease(t / 1.8);
+    if (t > .55 && el.className !== 'show on') { el.className = 'show on'; if (loot.first.focus) loot.first.focus({ preventScroll: true }); }
+    if (t > 1.8) { loot.st = 'menu'; wash.cv.hidden = true; }
+  } else if (loot.st === 'bcover') {
+    wash.cv.hidden = false; wash.clear = 0; wash.cover = ease(t / .55);
+    if (t > .6) { loot.st = 'bswap'; loot.t = 0; el.className = ''; el.hidden = true; loot.away = false; chest.want = 0; if (OCEAN.ready) OCEAN.r.pause(); }
+  } else if (loot.st === 'bswap') {
+    if (t > .15) { loot.st = 'bclear'; loot.t = 0; }
+  } else if (loot.st === 'bclear') {
+    wash.clear = ease(t / 1.1);
+    if (t > 1.1 && chest.o < .01) { loot.st = 'shut'; wash.cv.hidden = true; }
+  }
+  if (!wash.cv.hidden) washDraw();
+}
+const cBox = []; for (const x of [-CW / 2, CW / 2]) for (const y of [0, CH + CR]) for (const z of [-CD / 2, CD / 2]) cBox.push(new THREE.Vector3(x, y, z));
+function nearChest(px, py) {   // is this screen point on or close to the chest?
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const c of cBox) {
+    lootV.copy(c).applyMatrix4(chest.g.matrixWorld).project(camera);
+    const sx = (lootV.x + 1) / 2 * innerWidth, sy = (1 - lootV.y) / 2 * innerHeight;
+    x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+  }
+  const pw = Math.max(36, (x1 - x0) * .35), pv = Math.max(36, (y1 - y0) * .35);
+  return px > x0 - pw && px < x1 + pw && py > y0 - pv && py < y1 + pv;
+}
+/* spray: thrown back when the water falls off a screen edge, and flung off any part of the surface that rises fast */
+const NS = 420, sPos = new Float32Array(NS * 3), sSz = new Float32Array(NS), sVel = new Float32Array(NS * 3), sOn = new Uint8Array(NS);
+const sGeo = new THREE.BufferGeometry();
+sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3)); sGeo.setAttribute('aSize', new THREE.BufferAttribute(sSz, 1));
+const spray = new THREE.Points(sGeo, new THREE.ShaderMaterial({
+  uniforms: { uPR, uNight: U.uNight }, transparent: true, depthWrite: false,
+  vertexShader: 'attribute float aSize; uniform float uPR; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = aSize*uPR*(900./-mv.z); gl_Position = projectionMatrix*mv; }',
+  fragmentShader: `uniform float uNight; void main(){ vec2 c = gl_PointCoord - .5; float r = length(c); if (r > .5) discard;
+    float body = smoothstep(.5,.42,r), rim = smoothstep(.22,.46,r), hl = smoothstep(.16,0.,length(c - vec2(-.13,.13)));
+    vec3 col = mix(vec3(.82,.97,1.), vec3(.16,.5,.62), rim*.85);   // a clear bead: pale middle, darker refracting edge, a bright glint
+    col = mix(col, vec3(1.), hl);
+    gl_FragColor = vec4(col, body*(.55 + .4*rim + .3*hl)*(1.-.4*uNight));
+    #include <encodings_fragment>
+  }`
+}));
+spray.frustumCulled = false; spray.renderOrder = 25; scene.add(spray);
+let sNext = 0;
+function throwSpray(side, p) {
+  const n = Math.round(4 + p * 14), EH = U.uEH.value;   // a few beads of mist; the particles make the splash itself
+  for (let k = 0; k < n; k++) {
+    const x = side * (EH - rnd(0, .9));
+    drop(x, wl(x) + rnd(-.2, .4), -side * rnd(.6, 2.6), Math.min(4.2, rnd(.8, 2.6) * (.6 + p)));
+  }
+}
+function drop(x, y, vx, vy, z) {
+  const i = sNext; sNext = (sNext + 1) % NS;
+  sPos[i * 3] = x; sPos[i * 3 + 1] = y; sPos[i * 3 + 2] = z === undefined ? rnd(ZB + .3, ZF - .2) : z;
+  sVel[i * 3] = vx; sVel[i * 3 + 1] = vy; sVel[i * 3 + 2] = rnd(-.25, .25);
+  sSz[i] = Math.random() < .2 ? rnd(.16, .28) : rnd(.06, .15); sOn[i] = 1;
+}
+const NSURF = 40, surfPrev = new Float32Array(NSURF).fill(NaN);
+function surfaceSpray(dt) {   // wherever the waterline rises quickly, droplets leave the crest in strings
+  if (dt <= 0) return;
+  for (let j = 0; j < NSURF; j++) {
+    const x = (j + rnd(0, 1)) / NSURF * 2 * FW - FW, xs = (j + .5) / NSURF * 2 * FW - FW, h = wl(xs);
+    const v = isNaN(surfPrev[j]) ? 0 : (h - surfPrev[j]) / dt; surfPrev[j] = h;
+    const over = v - 2.6;
+    if (over <= 0) continue;
+    let n = over * 3 * dt * calm; n = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0);   // the particles throw their own drops now, so fewer painted ones
+    const slope = (wl(xs + .1) - wl(xs - .1)) / .2;
+    for (let k = 0; k < n; k++) drop(x + rnd(-.1, .1), wl(x) + rnd(0, .08), -slope * rnd(.4, 1.2) + sway.v * .3 + rnd(-.5, .5), Math.min(4.2, v * rnd(.35, .7) + rnd(.4, 1.2)));
+  }
+}
+const stream = { x: 0, y: SAND, z: 0 };
+const resetBubble = (i, anywhere) => {
+  if (i < NST) {   // the stream: tight at the floor, spreading as it rises
+    bPos[i * 3] = stream.x + rnd(-.12, .12); bPos[i * 3 + 2] = stream.z + rnd(-.15, .15);
+    bPos[i * 3 + 1] = anywhere ? rnd(stream.y, U.uBase.value - .4) : stream.y + rnd(0, .15);
+    bSz[i] = rnd(.035, .11); bSp[i] = rnd(1.4, 2.4); return;
+  }
+  bPos[i * 3] = rnd(-FW + .3, FW - .3); bPos[i * 3 + 2] = rnd(ZB + .3, ZF - .3);
+  bPos[i * 3 + 1] = anywhere ? rnd(SAND, U.uBase.value - .5) : SAND + rnd(0, .5);
+  bSz[i] = Math.random() < .85 ? rnd(.025, .07) : rnd(.07, .13); bSp[i] = rnd(.5, 1.3);
+};
+
+/* the rippling light the waves focus falls on the letters, animals, chest, diver and rocks too, not only the sand */
+{ const lit = new Set(), take = o => o.traverse(c => { for (const m of [].concat(c.material || [])) lit.add(m); });
+  for (const b of allLetters) take(b.mesh); lit.add(realMat); take(chest.g); take(diver.g); for (const r of rocks) take(r.m);
+  for (const m of lit) m.defines = Object.assign({}, m.defines || { STANDARD: '' }, { CAUST: '', CAUSTUP: '' }); }
+for (const m of mats) underwater(m);
+
+/* ---------- post pass: the line where air meets water, light shafts, and the wobble of looking through the surface ---------- */
+const post = (() => {
+  const gl2 = renderer.capabilities.isWebGL2;
+  if (!gl2) return { resize() {}, render() { renderer.render(scene, camera); } };
+  const rt = new THREE.WebGLRenderTarget(4, 4, { encoding: THREE.sRGBEncoding, samples: 4 });
+  /* the particles as one liquid: each is drawn as a soft round blob at the front glass, all added together into a
+     half-size picture (ordinary 8-bit colour, no float targets). Where the sum passes a threshold there is water,
+     so neighbouring blobs merge into one surface and a blob that flies off on its own is a drop. */
+  const frt = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, stencilBuffer: false });
+  const fPos = new Float32Array(fl.max * 3), fV = new Float32Array(fl.max);
+  const fGeo = new THREE.BufferGeometry();
+  fGeo.setAttribute('position', new THREE.BufferAttribute(fPos, 3)); fGeo.setAttribute('aV', new THREE.BufferAttribute(fV, 1));
+  const fu = { uT: U.uT, uRip: U.uRip, uScale: { value: 100 }, uRad: { value: .4 } };
+  const fPts = new THREE.Points(fGeo, new THREE.ShaderMaterial({ uniforms: fu, depthTest: false, depthWrite: false, transparent: true,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    vertexShader: `uniform float uT,uRip,uScale,uRad; attribute float aV; varying float vV;
+void main(){
+  vec3 p = position;   // the same small ripple the rest of the scene adds to the waterline
+  p.y += uRip*(0.6*sin(1.3*p.x+1.7*uT)+0.4*sin(2.9*p.x-2.3*uT)) + 0.07*sin(0.9*p.x+1.1*uT);
+  vec4 mv = modelViewMatrix*vec4(p, 1.); gl_Position = projectionMatrix*mv;
+  gl_PointSize = 2.*uRad*uScale/-mv.z; vV = aV;
+}`,
+    fragmentShader: `varying float vV;
+void main(){
+  vec2 c = gl_PointCoord - .5; float r2 = dot(c, c)*4.;
+  if (r2 > 1.) discard;
+  float k = .6*exp(-5.6*r2);   // a soft blob: one alone just passes the threshold, a crowd adds up to solid water
+  gl_FragColor = vec4(k, k*vV, 0., 1.);
+}` }));
+  fPts.frustumCulled = false;
+  const fscene = new THREE.Scene(); fscene.add(fPts);
+  const clr = new THREE.Color();
+  let maxPt = 64; try { const g = renderer.getContext(); maxPt = g.getParameter(g.ALIASED_POINT_SIZE_RANGE)[1] || 64; } catch (_) {}
+  const pu = Object.assign({}, U, { tScene: { value: rt.texture }, uInvP: { value: new THREE.Matrix4() }, uCamW: { value: new THREE.Matrix4() },
+    uCamP: { value: new THREE.Vector3() }, uPx: { value: .01 }, tField: { value: frt.texture }, uFT: { value: new THREE.Vector2(.01, .01) }, uFOn: { value: 0 }, uFW: { value: .02 } });
+  const mat = new THREE.ShaderMaterial({ uniforms: pu, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: COMMON + `uniform sampler2D tScene, tField; uniform mat4 uInvP, uCamW; uniform vec3 uCamP; uniform vec2 uFT; uniform float uPx, uFOn, uFW; varying vec2 vUv;
+void main(){
+  vec4 v = uInvP*vec4(vUv*2. - 1., 1., 1.); v /= v.w;
+  vec3 rd = normalize((uCamW*vec4(v.xyz, 0.)).xyz);
+  vec3 p = uCamP + rd*((uZF - uCamP.z)/rd.z);
+  float dW = p.y - wlz(p.x, uZF), d = dW;              // height above the water, at the front glass
+  vec2 fc = texture2D(tField, vUv).rg, fg = vec2(0.);
+  if (uFOn > .5) {   // near the surface, the particles' outline decides where the water is
+    float f = fc.r;
+    fg = vec2(texture2D(tField, vUv + vec2(uFT.x, 0.)).r - texture2D(tField, vUv - vec2(uFT.x, 0.)).r,
+              texture2D(tField, vUv + vec2(0., uFT.y)).r - texture2D(tField, vUv - vec2(0., uFT.y)).r);
+    float gw = length(fg)*.5/uFW;                     // how fast the sum changes, per unit of distance
+    float dF = clamp((.45 - f)/max(gw, .3), -.6, .6);  // so roughly how far this pixel is from the outline
+    float dOut = mix(max(dW, .25), dW, smoothstep(-.1, -.3, dW));
+    float d0 = f >= .5 ? mix(dF, min(dW, -.3), smoothstep(.85, .99, f)) : mix(dF, dOut, 1. - smoothstep(.01, .08, f));
+    d = min(mix(d0, dW, smoothstep(1., 1.6, -dW)), dW);   // the particles can add water above the line (drops, crests), never take it away below it
+  }
+  float bel = 1. - smoothstep(-uPx, uPx, d), dn = max(-d, 0.);
+  float drop = bel*smoothstep(-uPx, uPx, dW);          // water the particles throw above the waterline: drops, jets, curling crests
+  float nearS = exp(-dn/.7);
+  vec2 off = vec2(sin(vUv.y*60. + uT*2.1 + vUv.x*9.), cos(vUv.x*48.*uAspect - uT*1.7 + vUv.y*11.))*(.0012 + .0032*nearS)*bel;
+  float slp = (wl(p.x + .2) - wl(p.x - .2))/.4;   // looking up through a sloped surface bends the view sideways
+  off.x += clamp(slp, -1.5, 1.5)*.006*nearS*bel;
+  off -= fg*.045*drop;                                 // a drop is a little lens
+  vec3 col = texture2D(tScene, vUv + off).rgb;
+  if (drop > 0.) {   // the scene behind a drop was drawn as air, so give it the water's colour, a dark edge and a glint
+    vec2 nn = normalize(fg + vec2(1e-5));
+    float edge = smoothstep(.0, .35, -d), glint = pow(max(dot(nn, vec2(.45, -.89)), 0.), 6.);
+    vec3 under = texture2D(tScene, vUv + off - vec2(0., (dW + .3)*uFT.y/uFW)).rgb;   // the water body just below, at the same spot
+    col = mix(col, under*(1.02 + .1*edge), drop*(.78 + .14*edge));
+    col += mix(vec3(1.), vec3(.5,.55,.65), uNight)*glint*drop*.35;
+  }
+  /* light shafts fanning down from the sun or moon, fading into the deep */
+  vec2 sp = vec2((vUv.x - .5)*uAspect, vUv.y - 1.35);
+  float ang = atan(sp.x, -sp.y);
+  float sh = pow(.5 + .5*sin(ang*31. + uT*.31 + sin(ang*7. - uT*.2)*1.5), 5.)*.65 + pow(.5 + .5*sin(ang*13. - uT*.23 + 1.7), 7.)*.5;
+  float shaft = sh*bel*smoothstep(0., .5, dn)*exp(-dn*.22)*(1. - smoothstep(2., 3.6, dn));
+  col += mix(vec3(.30,.48,.46)*.55, vec3(.06,.08,.12)*.4, uNight)*shaft;
+  /* just under the line: the silvery underside of the surface */
+  float tx = .5 + .5*sin(p.x*6.3 + uT*1.9 + sin(p.x*2.1 - uT*1.3)*2.);
+  float band = smoothstep(-.42, -.05, d)*bel;
+  col = mix(col, mix(vec3(.38,.70,.74), vec3(.04,.07,.12), uNight), band*(.22 + .3*tx)*(1. - .5*uNight));
+  /* the meniscus: one bright line, a little foam when the water climbs */
+  float fo = foamAt(p.x);
+  col += mix(vec3(.95,1.,1.), vec3(.35,.4,.5), uNight)*(exp(-sq((d + uPx)/(uPx*1.4 + .015*fo)))*.75 + fo*.08*exp(-sq(d/.12)));
+  col *= 1. - .18*pow(length(vUv - .5)*1.2, 2.5);   // a soft vignette, like a lens
+  col *= mix(vec3(1.), vec3(.6,.75,.86), bel*.5*smoothstep(.32, .95, length((vUv - vec2(.5, .62))*vec2(1., 1.3))));   // and under the water the edges fall off into deeper blue, most in the bottom corners
+  gl_FragColor = vec4(col, 1.);
+  ${END}` });
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false;
+  const pscene = new THREE.Scene(); pscene.add(quad);
+  const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  U.uPost.value = 1;
+  return {
+    resize(w, h) {
+      rt.setSize(Math.round(w * DPR), Math.round(h * DPR)); pu.uPx.value = 2 * cam.D * TAN / (h * DPR);
+      let fw = Math.max(2, Math.round(w * DPR / 2)), fh = Math.max(2, Math.round(h * DPR / 2));
+      const need = 5.2 * fl.s * fh / 2 * camera.projectionMatrix.elements[5] / cam.D;   // blob size in pixels at the front glass
+      if (need > maxPt * .9) { const k = maxPt * .9 / need; fw = Math.max(2, Math.round(fw * k)); fh = Math.max(2, Math.round(fh * k)); }   // a GPU with small points gets a smaller field picture
+      frt.setSize(fw, fh); pu.uFT.value.set(1 / fw, 1 / fh); pu.uFW.value = 2 * cam.D * TAN / fh; fu.uScale.value = fh / 2 * camera.projectionMatrix.elements[5];
+    },
+    render() {
+      pu.uInvP.value.copy(camera.projectionMatrixInverse); pu.uCamW.value.copy(camera.matrixWorld); pu.uCamP.value.copy(camera.position);
+      const n = fl.n, z = ZF - .02;
+      for (let i = 0; i < n; i++) { fPos[i * 3] = fl.x[i]; fPos[i * 3 + 1] = fl.y[i]; fPos[i * 3 + 2] = z; fV[i] = Math.min(1, Math.max(0, Math.hypot(fl.vx[i], fl.vy[i]) - 2.5) / 5); }
+      fGeo.setDrawRange(0, n); fGeo.attributes.position.needsUpdate = true; fGeo.attributes.aV.needsUpdate = true;
+      fu.uRad.value = 2.6 * fl.s; pu.uFOn.value = n ? 1 : 0;
+      renderer.getClearColor(clr); const ca = renderer.getClearAlpha();
+      renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(frt); renderer.render(fscene, camera); renderer.setClearColor(clr, ca);
+      renderer.setRenderTarget(rt); renderer.render(scene, camera);
+      renderer.setRenderTarget(null); renderer.render(pscene, ocam);
+    }
+  };
+})();
+
+/* ---------- camera: straight on, a touch above the water so the surface reads as a band ---------- */
+const W0 = TT - 1.7, EYE = .3;   // the eye sits just above the water: the surface is a thin slice, half in, half out
+const cam = { y: 0, D: 22, pitch: .25 };
+function placeCamera(px, py) {
+  camera.position.set(px, cam.y + py, ZF + cam.D); camera.rotation.set(-cam.pitch, 0, 0); camera.updateMatrixWorld();
+}
+function fitCamera(top, bot) {   // waterline at NDC top, front sand edge at NDC bot
+  cam.y = W0 + EYE; cam.D = 22;
+  for (let it = 0; it < 30; it++) {
+    cam.pitch = Math.atan(EYE / cam.D) + Math.atan(top * TAN);
+    const as = cam.pitch - Math.atan(bot * TAN);
+    cam.D = (cam.y - SAND) / Math.tan(as);
+  }
+  placeCamera(0, 0);
+}
+const visHW = z => (ZF + cam.D - z) * TAN * camera.aspect;   // half the visible width at depth z
+
+/* ---------- layout on resize ---------- */
+let S = 1, firstLayout = true;
+function layout() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  U.uAspect.value = camera.aspect;
+  DEP = clamp(4.4 + camera.aspect, 5, 6.5); ZF = DEP / 2; ZB = -DEP / 2; ZM = 0;
+  U.uBase.value = W0; U.uWD.value = Math.max(1, W0 - SAND);
+  fitCamera(camera.aspect < 1 ? .5 : .44, -1.0);
+  U.uZF.value = ZF; U.uHor.value = (camera.aspect < 1 ? .5 : .44) * .5 + .5;
+  VIS = visHW(ZM) - .45;                 // what you can see at mid depth, less the parallax
+  FW = visHW(ZB) * 1.1 + 1.4;           // the water runs past every edge of the screen
+  surfPrev.fill(NaN);
+  U.uEH.value = visHW(ZF) + .15;
+  hf.setSpan(-U.uEH.value, U.uEH.value); U.uHL.value = hf.L; U.uHS.value = hf.S;
+  if (!fl.n || Math.abs(hf.S / (fl.R - fl.L) - 1) > .25) fl.seed(hf.L, hf.L + hf.S, U.uBase.value);   // a new tank of water
+  else fl.refit(hf.L, hf.L + hf.S, U.uBase.value);                                                    // or stretch what is there
+  buildTank();
+  post.resize(w, h);
+
+  const full = camera.aspect >= 1.25 && w >= 760;   // room for the full name
+  letters = full ? allLetters : allLetters.slice(0, 5);
+  for (const b of allLetters) {
+    const on = letters.includes(b);
+    b.fresh = on && !b.on && !firstLayout;
+    b.on = on; b.mesh.visible = on;
+  }
+  const gap = .32, wordGap = 1.1, total = letters.reduce((a, b) => a + b.w, 0) + gap * (letters.length - 1) + (full ? wordGap : 0);
+  S = Math.min(1.5, (2 * VIS - (full ? 2.2 : .7)) / total);
+  let x = -total * S / 2;
+  const ys = [.3, -.25, .25, -.25, .2, -.2, .25, -.15, .3, -.25], cy = (SAND + U.uBase.value) / 2 - .2;
+  letters.forEach((b, i) => {
+    if (i === 5) x += wordGap * S;
+    const lw = b.w * S; b.hx = x + lw / 2; x += lw + gap * S; b.hy = cy + ys[i] * S;
+    b.mesh.scale.setScalar(S); b.r = 1.1 * S; b.rc = .78 * S; b.z = ZM + b.zo * Math.min(1, DEP / 6);
+  });
+  for (const b of letters) if (b.fresh) { b.x = b.hx; b.y = b.hy - 2 * S; b.vx = b.vy = 0; b.fresh = false; }
+  boat.s = clamp(VIS / 3.6, 1, 1.9); boat.g.scale.setScalar(boat.s);
+  boat.home = VIS * .3;
+  const zAt = f => lerp(ZB + .6, ZF - .6, f);
+  for (const r of rocks) r.m.position.set(r.fx * (VIS - .5), SAND + r.s * .35, zAt(r.fz));
+  chest.x = chest.fx * VIS; chest.z = zAt(chest.fz); const cs = clamp(VIS / 4, .75, 1.1); chest.s = cs * 1.5; chain.sp = .085 * cs;   // the chest at 1.5 times, so the PADI globe reads; the diver and chain links keep their size
+  chest.g.scale.setScalar(chest.s); chest.g.position.set(chest.x, SAND + dune(chest.x, chest.z) - .06, chest.z); chest.g.rotation.y = .28;
+  chestPose();
+  diver.s = cs * 1.2; diver.g.scale.setScalar(diver.s); diver.z = chest.a.z + .05;
+  diver.len = clamp((U.uBase.value - SAND) * .5, 2.2, 3.6);   // the chain: long enough to float well up, too short to reach the surface
+  if (!diver.placed) { diver.placed = true; diver.x = chest.a.x + .8; diver.y = chest.a.y + diver.len * .85; }
+  stream.x = diver.x; stream.y = diver.y; stream.z = diver.z;
+  for (const k of kelps) {
+    if (k.front) { k.z = ZF - .3 - k.zs; k.x = k.fx * visHW(k.z); } else { k.x = k.fx * (VIS + .3); k.z = zAt(k.fz); }   // the front bed stands just inside the glass
+    k.h = k.kind === 'bull' ? (U.uBase.value - SAND) - 1.6 : (U.uBase.value - SAND) * k.hf;
+    k.m.position.set(k.x, k.front ? SAND + dune(k.x, k.z) - .15 : SAND - .1, k.z); k.m.visible = full || !k.wide; if (k.fl) k.fl.visible = k.m.visible;
+  }
+  pebData.forEach((d, i) => {
+    const x = d.fx * (VIS + .4), z = zAt(d.fz), q = new THREE.Object3D();
+    q.position.set(x, SAND + dune(x, z) + d.s * .2, z); q.rotation.y = d.ry; q.scale.set(d.s * 1.2, d.s * .7, d.s); q.updateMatrix(); pebbles.setMatrixAt(i, q.matrix);
+  });
+  pebbles.instanceMatrix.needsUpdate = true;
+  wide = full; fitToys();
+  if (firstLayout) {
+    firstLayout = false;
+    letters.forEach(b => { b.x = b.hx + rnd(-.6, .6); b.y = b.hy - 2.5 * S; b.rz = rnd(-.5, .5); });
+    boat.x = boat.hx = boat.home; boat.y = wl(boat.x) - .05 * boat.s; boat.dPrev = boat.y - wl(boat.x);
+    for (let i = 0; i < NB; i++) resetBubble(i, true);
+  } else {
+    for (let i = 0; i < NB; i++) resetBubble(i, true);
+  }
+  for (let i = 0; i < NM; i++) seedSnow(i, false);
+}
+let wide = true;
+function fitToys() {   // the animals that have landed and fit this screen, sized for it: smaller on a narrow phone
+  const tk = clamp(VIS / 5.5, .7, 1), zAt = f => lerp(ZB + .6, ZF - .6, f);
+  toys = allToys.filter(t => t.ready && (wide || !t.wideOnly));
+  for (const t of allToys) t.g.visible = toys.includes(t);
+  for (const t of toys) { t.g.scale.setScalar(t.s0 * tk); t.hh = t.hh0 * tk; t.r = t.r0 * tk; t.z = zAt(t.fz); t.lim = visHW(t.z) - .45 - t.r; t.x = clamp(t.x, -t.lim, t.lim); }
+}
+const skyTop = z => cam.y + (ZF + cam.D - z) * Math.tan(Math.atan(TAN) - cam.pitch);   // the top of the screen at depth z
+function landToys(late) {   // the models are in: under the loader they start in place, after it they drop in one by one
+  const order = allToys.map((t, i) => i).sort(() => Math.random() - .5);
+  order.forEach((i, n) => {
+    const t = allToys[i]; fillToy(t);
+    const go = () => {
+      t.ready = true; fitToys();
+      if (late) {   // from the sky: it falls, splashes in and sinks
+        t.x = rnd(-t.lim, t.lim) * .85; t.y = skyTop(t.z) + t.hh + rnd(.2, 1); t.vx = rnd(-.5, .5); t.vy = 0;
+        t.w.set(rnd(-2, 2), rnd(-2, 2), rnd(-2, 2)); t.falling = true; t.wasAir = true;
+      } else {   // some already rest on the sand, the rest are still sinking
+        t.x = rnd(-t.lim, t.lim); const fl = SAND + dune(t.x, t.z) + t.hh;
+        t.y = i % 2 ? fl : rnd(fl + 1.5, U.uBase.value - 1.2);
+        if (!(i % 2)) { t.w.set(rnd(-.6, .6), rnd(-.6, .6), rnd(-.6, .6)); t.vx = rnd(-.3, .3); }
+      }
+    };
+    if (late) setTimeout(go, 250 + n * rnd(380, 600)); else go();
+  });
+}
+/* a resize rebuilds the tank, refits the water and resizes the render targets, so wait until the size settles
+   (a window drag or a phone turning fires many resize events in a row) and lay out once */
+let resizeT = 0;
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(layout, 150); });
+layout();
+
+/* ---------- forces: shakes, drags and window moves all become a kick ---------- */
+const sway = { x: 0, v: 0 };
+let energy = 0, lastKick = -99, homeK = 1, T = 0;
+function kick(vx, vy, px, py) {
+  let m = Math.hypot(vx, vy); if (m < .01) return;
+  if (m > 9) { vx *= 9 / m; vy *= 9 / m; m = 9; }
+  if (m > .4) {
+    if (homeK > .5) for (const b of letters) { b.restRz = rnd(-.45, .45); b.restRy = rnd(-.7, .7); }
+    lastKick = T; homeK = 0;
+  }
+  for (const b of letters) { const j = rnd(.7, 1.3); b.vx += vx * j; b.vy += vy * j; b.vrz += rnd(-.5, .5) * m * .9; b.vry += rnd(-.5, .5) * m * .7; }
+  if (px === undefined) { boat.vx += vx * .3; boat.vy += vy * .12; boat.va += rnd(-.5, .5) * m * .12 - vx * .04; }   // a drag reaches the boat only through the water
+  if (px === undefined) { const wk = Math.min(1, Math.sqrt(10 / hf.S)); fl.jolt(vx * .35 * wk, (vy * .3 + rnd(-.5, .5) * m * .05) * wk); }   // wide tanks get a softer jolt, or the whole sea piles up at one end           // a shake moves the whole tank
+  else { const w = wl(px), y = clamp(py, w - 2.2, w - .2); fl.stir(px, y, vx * STIR, vy * STIR, 1.3); if (py > w - 1.5) fl.flick(px, vx * FLICK, vy * FLICK * .5, .7); }   // a drag pushes the water where you touch
+  sway.v += vx * .25;
+  for (const t of toys) {
+    const j = rnd(.6, 1.1); t.vx += vx * j; t.vy += vy * j;
+    if (m > .4) { t.w.x += rnd(-1, 1) * m * .5; t.w.y += rnd(-1, 1) * m * .6; t.w.z += rnd(-1, 1) * m * .6; if (Math.random() < .5) newRest(t); }
+  }
+  diver.vx += vx * rnd(.6, 1); diver.vy += vy * rnd(.6, 1);
+  energy = Math.min(1, energy + m * .03);
+}
+
+/* pointer: drag sloshes, press and hold fast-forwards time, the held spot is a dive light at night */
+const ptr = { down: false, moved: false, t0: 0, x0: 0, y0: 0, lx: 0, ly: 0, nx: 0, ny: 0, hx: 0, hy: 0, lt: 0, vx: 0, vy: 0, flung: false, overC: false };
+const ndc = e => { ptr.nx = e.clientX / innerWidth * 2 - 1; ptr.ny = -(e.clientY / innerHeight * 2 - 1); };
+const hitV = new THREE.Vector3(), hitP = { x: 0, y: 0 };
+function frontHit() {   // where the finger is, on the front glass
+  hitV.set(ptr.nx, ptr.ny, .5).unproject(camera).sub(camera.position).normalize();
+  const t = (ZF - camera.position.z) / hitV.z; hitP.x = camera.position.x + hitV.x * t; hitP.y = camera.position.y + hitV.y * t; return hitP;
+}
+const pxToWorld = () => 2 * cam.D * TAN * camera.aspect / innerWidth;
+canvas.addEventListener('pointerdown', e => {
+  Object.assign(ptr, { down: true, moved: false, t0: performance.now(), x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY,
+    lt: performance.now(), vx: 0, vy: 0, flung: false, overC: nearChest(e.clientX, e.clientY) });
+  if (ptr.overC) loadOcean();
+  ndc(e); try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+});
+canvas.addEventListener('pointermove', e => {
+  ndc(e); if (e.pointerType === 'mouse') { ptr.hx = ptr.nx; ptr.hy = ptr.ny; }
+  if (!ptr.down) return;
+  const dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly; ptr.lx = e.clientX; ptr.ly = e.clientY;
+  if (!ptr.moved && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) > 12) ptr.moved = true;
+  if (ptr.moved) { const k = pxToWorld(), h = frontHit(); kick(dx * k * 2.2, -dy * k * 2.2, h.x, h.y); }
+  /* a hard, mostly upward flick that starts on or passes over the chest throws its lid open */
+  const tn = performance.now(), dtm = Math.max(6, tn - ptr.lt); ptr.lt = tn;
+  ptr.vx = ptr.vx * .4 + dx / dtm * .6; ptr.vy = ptr.vy * .4 - dy / dtm * .6;
+  if (!ptr.overC && nearChest(e.clientX, e.clientY)) ptr.overC = true;
+  if (ptr.overC && !ptr.flung && ptr.y0 - e.clientY > 60 && ptr.vy > 1.5 && ptr.vy > Math.abs(ptr.vx) * 1.4) { ptr.flung = true; openChest(); }
+});
+const up = () => { ptr.down = false; };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('pointerleave', () => { ptr.hx = 0; ptr.hy = 0; });
+
+/* the cursor is a little fish under the water (mouse only): its nose is the point, it turns to face the way it swims, tilts as
+   it climbs or dives, beats its tail faster the faster it goes, and lets out a bubble now and then. Above the water, and over
+   the buttons, it is the ordinary cursor. */
+const fishC = document.getElementById('fishC'), fishO = fishC.querySelector('.fo'), fishTail = document.getElementById('fTail');
+const fishOK = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const fish = { on: false, in: false, x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, dir: 1, s: 1, tilt: 0, ph: 0, bub: 1 };
+const fishShow = on => { if (fish.on === on) return; fish.on = on; fishC.hidden = !on; canvas.style.cursor = on ? 'none' : ''; };
+if (fishOK) {
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    fish.x = e.clientX; fish.y = e.clientY; fish.in = true;
+    fishC.style.transform = `translate3d(${fish.x}px,${fish.y}px,0)`;   // straight away, not on the next frame, so it never lags
+  });
+  canvas.addEventListener('pointerleave', () => { fish.in = false; fishShow(false); });
+}
+function fishStep(dt) {
+  if (!fishOK) return;
+  if (!fish.in || !loot.el.hidden) { fishShow(false); return; }
+  const h = frontHit(); fishShow(h.y < wl(h.x) - .08);   // under the waterline at the front glass
+  const k = Math.min(1, dt * 10), ivd = dt > 0 ? 1 / dt : 0;
+  fish.vx += ((fish.x - fish.px) * ivd - fish.vx) * k; fish.vy += ((fish.y - fish.py) * ivd - fish.vy) * k; fish.px = fish.x; fish.py = fish.y;
+  if (!fish.on) return;
+  if (fish.vx > 40) fish.dir = 1; else if (fish.vx < -40) fish.dir = -1;
+  fish.s += (fish.dir - fish.s) * Math.min(1, dt * 14);   // it turns through side-on, so the flip reads as a turn
+  const sp = Math.hypot(fish.vx, fish.vy);
+  fish.tilt += (clamp(fish.vy * .06, -30, 30) * fish.dir - fish.tilt) * Math.min(1, dt * 8);
+  fish.ph += dt * (7 + Math.min(sp, 1500) * .012);
+  fishTail.setAttribute('transform', `rotate(${(Math.sin(fish.ph) * (9 + Math.min(sp, 1200) * .014)).toFixed(1)} 11 15)`);
+  fishO.style.transform = `rotate(${(fish.tilt + Math.sin(fish.ph * .5) * 2 * calm).toFixed(1)}deg) scaleX(${fish.s.toFixed(3)})`;
+  if ((fish.bub -= dt) < 0) {   // a bubble from its mouth: a stream when it darts, one now and then when it idles
+    fish.bub = sp > 250 ? rnd(.12, .3) : rnd(1.5, 3.5);
+    const i = NST + Math.floor(Math.random() * (NB - NST)), z = ZF - .35, t = (z - camera.position.z) / rayV.z;
+    bPos[i * 3] = camera.position.x + rayV.x * t; bPos[i * 3 + 1] = camera.position.y + rayV.y * t; bPos[i * 3 + 2] = z; bSp[i] = rnd(1.1, 1.8);
+  }
+}
+
+/* phone: shake sloshes, tilting turns the tank a little. An iPhone only turns motion on after a tap Safari counts as a
+   real gesture, and a touch on the canvas may not count, so phones that ask get a "Turn on shake" button. Other taps
+   also try, and a try that didn't count is tried again on the next tap. ?motion shows what the sensor is doing. */
+const shakeOn = document.getElementById('shakeOn'), needsAsk = !!(window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function');
+const mot = { st: needsAsk ? 'ask' : 'no ask needed', n: 0, peak: 0, kicks: 0 };
+let tiltX = 0, tiltY = 0;
+if (needsAsk && coarse) shakeOn.hidden = false;
+const askMotion = () => {
+  if (mot.st !== 'ask') return;
+  mot.st = 'asking';
+  let p; try { p = DeviceMotionEvent.requestPermission(); } catch (_) { mot.st = 'ask'; return; }   // first thing, while the tap still counts
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') DeviceOrientationEvent.requestPermission().catch(() => {});
+  p.then(r => {
+    mot.st = r; track('ShakePermission', { result: String(r) });
+    if (r === 'granted') shakeOn.hidden = true;
+    else { shakeOn.textContent = 'Shake is off'; shakeOn.disabled = true; setTimeout(() => { shakeOn.hidden = true; }, 3000); }
+  }).catch(() => { mot.st = 'ask'; });   // that tap didn't count: ask again on the next one
+};
+shakeOn.addEventListener('click', e => { e.stopPropagation(); askMotion(); });
+for (const ev of ['touchend', 'pointerup', 'click']) document.addEventListener(ev, askMotion);
+if (new URLSearchParams(location.search).has('motion')) {
+  const dbg = document.createElement('div'); dbg.id = 'motionDbg'; document.body.appendChild(dbg);
+  setInterval(() => { dbg.textContent = `motion: ${mot.st}\nevents: ${mot.n}  shakes: ${mot.kicks}\npeak: ${mot.peak.toFixed(1)} m/s²`; mot.peak *= .9; }, 250);
+}
+let lastG = null;
+const screenAngle = () => (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+addEventListener('devicemotion', e => {
+  let ax, ay; const a = e.acceleration;
+  if (a && a.x != null) { ax = a.x; ay = a.y; }
+  else {
+    const g = e.accelerationIncludingGravity; if (!g || g.x == null) return;
+    if (!lastG) { lastG = { x: g.x, y: g.y }; return; }
+    lastG.x += (g.x - lastG.x) * .1; lastG.y += (g.y - lastG.y) * .1; ax = g.x - lastG.x; ay = g.y - lastG.y;
+  }
+  const ang = screenAngle();
+  let sx = ax, sy = ay;
+  if (ang === 90) { sx = -ay; sy = ax; } else if (ang === -90 || ang === 270) { sx = ay; sy = -ax; } else if (ang === 180) { sx = -ax; sy = -ay; }
+  mot.n++; if (mot.st === 'ask' || mot.st === 'asking') { mot.st = 'granted'; shakeOn.hidden = true; }   // events arriving means it is on
+  const am = Math.hypot(sx, sy); mot.peak = Math.max(mot.peak, am);
+  if (am < 2.5) return;
+  const iv = e.interval ? (e.interval > 1 ? e.interval / 1000 : e.interval) : 1 / 60;
+  mot.kicks++; kick(-sx * iv * 7, -sy * iv * 7);
+});
+addEventListener('deviceorientation', e => {
+  if (e.gamma == null) return;
+  tiltX = clamp(e.gamma / 35, -1, 1); tiltY = clamp((e.beta - 45) / 35, -1, 1);
+});
+
+/* desktop: moving the browser window is a shake */
+let wx = window.screenX, wy = window.screenY, ww = innerWidth, wh = innerHeight;
+function pollWindow() {
+  const x = window.screenX, y = window.screenY;
+  if (innerWidth !== ww || innerHeight !== wh) { ww = innerWidth; wh = innerHeight; wx = x; wy = y; return; }
+  const dx = x - wx, dy = y - wy; wx = x; wy = y;
+  if (dx || dy) { const k = pxToWorld(); kick(-dx * k * 6, dy * k * 6); }
+}
+
+/* ---------- day and night: 10 s each, 3 s sunset between, hold to time-lapse ---------- */
+const smooth = v => v * v * (3 - 2 * v);
+const nightOf = c => { c %= 26; return c < 10 ? 0 : c < 13 ? smooth((c - 10) / 3) : c < 23 ? 1 : 1 - smooth((c - 23) / 3); };
+let clock = +(new URLSearchParams(location.search).get('t')) || 0, hold = 0, lightOn = 0, yawO = 0, pitchO = 0;
+
+/* ---------- bumps: the letters, animals, diver, loose tanks and boat knock into each other ----------
+   Each body is a capsule on the screen (a line with a radius), taken from its box as it is turned right now, plus how far it
+   reaches toward and away from the glass. Two bodies only touch where those depths overlap, so the fish swimming in front of
+   the letters still passes in front of them. The heavier one wins: a stone letter hardly moves when a fish hits it, and the
+   boat dips and rocks when a letter lands on its deck. The letters keep their own round bump with each other. */
+const bumpers = [];
+const fitBumper = (() => { const c = new THREE.Vector3(), sz = new THREE.Vector3();
+  return (B, local) => { local.getCenter(c); local.getSize(sz); Object.assign(B, { hx: sz.x / 2, hy: sz.y / 2, hz: sz.z / 2, cx: c.x, cy: c.y, cz: c.z }); }; })();
+{
+  const box = new THREE.Box3();
+  const add = (kind, o, obj, mass, fill, local) => {   // local: its box in the object's own units
+    const B = { kind, o, obj, w: 1 / mass, fill, caps: [{ x: 0, y: 0, ux: 1, uy: 0, L: 0, r: 0 }], z: 0, dz: 0, on: false };
+    fitBumper(B, local); bumpers.push(B);
+  };
+  for (const b of allLetters) add('letter', b, b.mesh, 1, .95, b.mesh.geometry.boundingBox);
+  const mass = { shark: .7, orca: .8, octopus: .5, starfish: .25, fish: .3 }, fill = { shark: .8, orca: .85, octopus: .72, starfish: .78, fish: .85 };   // fill: how much of its box it really fills
+  for (const t of allToys) add('toy', t, t.g, mass[t.kind] || .5, fill[t.kind] || .8, box.set(t.hb.clone().negate(), t.hb));
+  diver.g.updateMatrixWorld(true); add('diver', diver, diver.g, .4, .8, box.setFromObject(diver.g));
+  for (const t of boat.tanks) add('tank', t, t.g, .2, 1, box.set(new THREE.Vector3(-.095, -.2, -.095), new THREE.Vector3(.095, .24, .095)));
+  bumpers.push({ kind: 'boat', o: boat, w: 1 / 3, caps: [0, 1].map(() => ({ x: 0, y: 0, ux: 1, uy: 0, L: 0, r: 0 })), z: 0, dz: 0, on: true });
+}
+/* ---------- soft shadows on the sand: underwater light comes mostly from above, so each thing darkens the sand under it,
+   fainter and wider the higher it is, and a little toward the back, away from the sun. One instanced draw, fogged like the
+   sand it lies on, so a far shadow fades into the water the same way the sand does. ---------- */
+const shade = (() => {
+  const N = bumpers.length + rocks.length + 1;   // everything that bumps, the rocks, the chest
+  const geo = new THREE.PlaneGeometry(2, 2, 8, 8); geo.rotateX(-Math.PI / 2);
+  const aA = new Float32Array(N), at = new THREE.InstancedBufferAttribute(aA, 1); geo.setAttribute('aA', at);
+  const mat = new THREE.ShaderMaterial({ uniforms: Object.fromEntries(UWNAMES.map(k => [k, U[k]])), transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+    vertexShader: `attribute float aA; uniform float uZF; varying float vA; varying vec2 vUv; varying vec3 vWp;
+void main(){
+  vUv = uv; vA = aA; vec4 w = modelMatrix*instanceMatrix*vec4(position, 1.);
+  w.z = min(w.z, uZF - .06);   // never past the front edge of the sand
+  w.y = ${SAND.toFixed(2)} + .28*sin(w.x*.7 + w.z*.5) + .14*sin(w.x*1.6 - w.z*1.1) + .1*sin(w.z*2.1) + .03;   // lies on the dunes, the same shape as dune()
+  vWp = w.xyz; gl_Position = projectionMatrix*viewMatrix*w;
+}`,
+    fragmentShader: UWGLSL + `varying float vA; varying vec2 vUv;
+void main(){
+  gl_FragColor = vec4(0., 0., 0., vA*(1. - smoothstep(.5, 1., length(vUv*2. - 1.))));   // darkest out to the thing's edge, fading beyond it
+  #include <tonemapping_fragment>
+` + UWAPPLY + `
+  #include <encodings_fragment>
+}` });
+  const m = new THREE.InstancedMesh(geo, mat, N); m.frustumCulled = false; m.renderOrder = 1; scene.add(m);
+  const mx = new THREE.Matrix4();
+  let i = 0;
+  const put = (x, z, hx, hz, h, a) => {   // hx, hz: its footprint; h: how far above the sand; a: how dark when resting on it
+    const sp = 1.6 * (1 + h * .22);   // reaches past its edge: the part under it is hidden by the thing itself
+    m.setMatrixAt(i, mx.makeScale(hx * sp, 1, hz * sp).setPosition(x - h * .1, 0, z - h * .2));
+    aA[i++] = a * Math.pow(clamp(1 - h / 7, 0, 1), 1.6) / Math.sqrt(1 + h * .22);
+  };
+  const dark = { letter: .65, toy: .6, diver: .5, tank: .45 };
+  return { update(night) {
+    i = 0; const nk = 1 - .55 * night;
+    for (const B of bumpers) {
+      const o = B.o, k = B.caps[0];
+      if (B.kind === 'boat') { put(o.x, ZM, (k.L + k.r) * .9, .45 * boat.s, 0, .12 * nk); continue; }   // far above: only a faint, wide patch
+      if (!B.on) { aA[i++] = 0; continue; }
+      const bot = o.y + k.y - Math.abs(k.uy) * k.L - k.r;
+      put(o.x + k.x, B.z, Math.abs(k.ux) * k.L + k.r, Math.max(.3, B.dz), Math.max(0, bot - SAND - dune(o.x, B.z)), dark[B.kind] * nk);
+    }
+    for (const r of rocks) put(r.m.position.x, r.m.position.z, r.sx, r.sz, 0, .55 * nk);
+    put(chest.g.position.x, chest.g.position.z, CW / 2 * chest.s, CD / 2 * chest.s, 0, .65 * nk);
+    m.instanceMatrix.needsUpdate = true; at.needsUpdate = true;
+  } };
+})();
+const BOATCAPS = [[-1.05, .9, .1, .26], [.1, .55, .62, .3]];   // in boat units: the hull along the waterline, then the cabin
+function shapeOf(B) {
+  const k = B.caps[0];
+  if (B.kind === 'boat') {
+    const s = boat.s, ca = Math.cos(boat.a), sa = Math.sin(boat.a);
+    B.caps.forEach((k, i) => { const [x0, x1, y, r] = BOATCAPS[i], X = (x0 + x1) / 2 - boat.xc;
+      k.x = s * (X * ca - y * sa); k.y = s * (X * sa + y * ca); k.ux = ca; k.uy = sa; k.L = s * (x1 - x0) / 2; k.r = s * r; });
+    B.z = ZM; B.dz = .5 * s; return;
+  }
+  const e = B.obj.matrixWorld.elements;   // its turn and size as last drawn
+  const ax = e[0] * B.hx, ay = e[1] * B.hx, az = e[2] * B.hx, bx = e[4] * B.hy, by = e[5] * B.hy, bz = e[6] * B.hy, qx = e[8] * B.hz, qy = e[9] * B.hz, qz = e[10] * B.hz;
+  const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by), lq = Math.hypot(qx, qy);
+  let L, sx, sy, o1x, o1y, o2x, o2y;   // the longest side on screen is the capsule's line, the other two its thickness
+  if (la >= lb && la >= lq) { L = la; sx = ax; sy = ay; o1x = bx; o1y = by; o2x = qx; o2y = qy; }
+  else if (lb >= lq) { L = lb; sx = bx; sy = by; o1x = ax; o1y = ay; o2x = qx; o2y = qy; }
+  else { L = lq; sx = qx; sy = qy; o1x = ax; o1y = ay; o2x = bx; o2y = by; }
+  const ux = L > 1e-6 ? sx / L : 1, uy = L > 1e-6 ? sy / L : 0;
+  k.ux = ux; k.uy = uy; k.r = Math.max(.05, (Math.abs(o1y * ux - o1x * uy) + Math.abs(o2y * ux - o2x * uy)) * B.fill); k.L = Math.max(0, L * B.fill - k.r);
+  k.x = e[0] * B.cx + e[4] * B.cy + e[8] * B.cz; k.y = e[1] * B.cx + e[5] * B.cy + e[9] * B.cz;   // the box's middle, from where the body is
+  B.z = B.o.z + e[2] * B.cx + e[6] * B.cy + e[10] * B.cz; B.dz = (Math.abs(az) + Math.abs(bz) + Math.abs(qz)) * B.fill;
+}
+let segS = 0, segT = 0;
+function segSeg(p1x, p1y, d1x, d1y, p2x, p2y, d2x, d2y) {   // the closest points of two segments, as fractions along each
+  const rx = p1x - p2x, ry = p1y - p2y, a = d1x * d1x + d1y * d1y, e = d2x * d2x + d2y * d2y, f = d2x * rx + d2y * ry;
+  if (a < 1e-9 && e < 1e-9) { segS = segT = 0; return; }
+  if (a < 1e-9) { segS = 0; segT = clamp(f / e, 0, 1); return; }
+  const c = d1x * rx + d1y * ry;
+  if (e < 1e-9) { segT = 0; segS = clamp(-c / a, 0, 1); return; }
+  const b = d1x * d2x + d1y * d2y, den = a * e - b * b;
+  segS = den > 1e-9 ? clamp((b * f - c * e) / den, 0, 1) : 0; segT = (b * segS + f) / e;
+  if (segT < 0) { segT = 0; segS = clamp(-c / a, 0, 1); } else if (segT > 1) { segT = 1; segS = clamp((b - c) / a, 0, 1); }
+}
+const spin = (B, j) => {   // a knock sets it turning a little
+  if (B.kind === 'letter') B.o.vrz += j * .3 * B.w; else if (B.kind === 'toy' || B.kind === 'tank') B.o.w.z += j * .5 * B.w;
+};
+function bumpPair(A, B, hk) {
+  if (Math.abs(A.z - B.z) > A.dz + B.dz) return;   // one passes in front of the other
+  const a = A.o, b = B.o, onLetter = A.kind === 'letter' && B.kind === 'toy';   // letters come first in the list
+  if (onLetter && b.ghost > 0) return;
+  let pen = 0, nx = 0, ny = 1, px = 0, py = 0;
+  for (const ka of A.caps) for (const kb of B.caps) {
+    const acx = a.x + ka.x, acy = a.y + ka.y, bcx = b.x + kb.x, bcy = b.y + kb.y, reach = ka.L + kb.L + ka.r + kb.r;
+    if ((bcx - acx) ** 2 + (bcy - acy) ** 2 > reach * reach) continue;
+    const dax = ka.ux * ka.L, day = ka.uy * ka.L, dbx = kb.ux * kb.L, dby = kb.uy * kb.L;
+    segSeg(acx - dax, acy - day, 2 * dax, 2 * day, bcx - dbx, bcy - dby, 2 * dbx, 2 * dby);
+    const qax = acx - dax + 2 * dax * segS, qay = acy - day + 2 * day * segS, qbx = bcx - dbx + 2 * dbx * segT, qby = bcy - dby + 2 * dby * segT;
+    const dx = qbx - qax, dy = qby - qay, d = Math.hypot(dx, dy), p = ka.r + kb.r - d;
+    if (p > pen) { pen = p; if (d > 1e-5) { nx = dx / d; ny = dy / d; } else { nx = 0; ny = 1; } px = qax + nx * ka.r; py = qay + ny * ka.r; }
+  }
+  if (pen <= 0) return;
+  if (onLetter && ny > .55 && hk > .3) b.perch = true;   // an animal resting on top of a letter that is home
+  if (B.kind === 'boat' && ny < -.55) a.ride = true;      // something resting on the boat (the boat comes last in the list)
+  const wa = A.w, wb = B.w, W = wa + wb, push = Math.min(pen, .12);   // pushed apart a little at a time, so a deep overlap eases out
+  a.x -= nx * push * wa / W; a.y -= ny * push * wa / W; b.x += nx * push * wb / W; b.y += ny * push * wb / W;
+  let vax = a.vx, vay = a.vy, vbx = b.vx, vby = b.vy, k = W, ra = 0, rb = 0;
+  const I = 3 * (.55 * boat.s) ** 2;   // how hard the boat is to turn
+  if (A.kind === 'boat') { const rx = px - a.x, ry = py - a.y; vax -= a.va * ry; vay += a.va * rx; ra = rx * ny - ry * nx; k += ra * ra / I; }
+  if (B.kind === 'boat') { const rx = px - b.x, ry = py - b.y; vbx -= b.va * ry; vby += b.va * rx; rb = rx * ny - ry * nx; k += rb * rb / I; }
+  const rv = (vbx - vax) * nx + (vby - vay) * ny;
+  if (rv >= 0) return;   // already parting
+  const j = -1.3 * rv / k;   // a soft knock: the water takes most of the bounce
+  a.vx -= nx * j * wa; a.vy -= ny * j * wa; b.vx += nx * j * wb; b.vy += ny * j * wb;
+  if (A.kind === 'boat') a.va -= ra * j / I; if (B.kind === 'boat') b.va += rb * j / I;
+  const tx = -ny, ty = nx, jt = clamp(-((vbx - vax) * tx + (vby - vay) * ty) / W, -.4 * j, .4 * j);   // and they rub
+  a.vx -= tx * jt * wa; a.vy -= ty * jt * wa; b.vx += tx * jt * wb; b.vy += ty * jt * wb;
+  spin(A, -(j * .3 + jt)); spin(B, j * .3 + jt);
+}
+function bump(dt, hk) {
+  for (const B of bumpers) {
+    B.o.ride = false;
+    if (B.kind === 'toy') { B.o.perch = false; B.o.ghost = Math.max(0, B.o.ghost - dt); }
+    if (B.kind === 'letter') B.on = B.o.on; else if (B.kind === 'toy') B.on = B.o.g.visible;
+    else if (B.kind === 'tank') B.on = !B.o.on && B.o.sand <= 30;   // on deck it is part of the boat; being buried, it is out of the way
+    else B.on = true;
+    if (B.on) shapeOf(B);
+  }
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < letters.length; i++) for (let j = i + 1; j < letters.length; j++) {   // letter on letter: round, so they pile up
+      const a = letters[i], b = letters[j]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), m = a.rc + b.rc;
+      if (d < m && d > 1e-4) {
+        const nx = dx / d, ny = dy / d, push = (m - d) / 2; a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+        const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (rv < 0) { const imp = -rv * .6; a.vx -= nx * imp; a.vy -= ny * imp; b.vx += nx * imp; b.vy += ny * imp; a.vrz += imp * .3; b.vrz -= imp * .3; }
+      }
+    }
+    for (let i = 0; i < bumpers.length; i++) {
+      const A = bumpers[i]; if (!A.on) continue;
+      for (let j = i + 1; j < bumpers.length; j++) {
+        const B = bumpers[j]; if (!B.on || (A.kind === 'letter' && B.kind === 'letter') || (A.kind === 'tank' && B.kind === 'boat')) continue;
+        bumpPair(A, B, hk);
+      }
+    }
+  }
+  /* an animal can land on a letter, but not stay there and hide the name: after a moment it slips off the front and sinks past */
+  for (const t of toys) { if (t.perch) { if ((t.slip += dt) > 1.4) { t.slip = 0; t.ghost = 4; } } else t.slip = Math.max(0, t.slip - dt); }
+  /* and nothing rides the boat for long: out of the water nothing pulls a letter home, so it slides off the nearer end */
+  for (const B of bumpers) {
+    const o = B.o; if (B.kind === 'boat') continue;
+    o.rideT = o.ride ? (o.rideT || 0) + dt : 0;
+    if (o.rideT > .6) o.vx += Math.sign((o.x - boat.x) * Math.cos(boat.a) + (o.y - boat.y) * Math.sin(boat.a) || 1) * 7 * dt;
+  }
+}
+
+/* ---------- the loop ---------- */
+const AIRG = 16;   // gravity out of the water, against about 4 for a letter sinking in it
+const cap = (b, m) => { const s = Math.hypot(b.vx, b.vy); if (s > m) { b.vx *= m / s; b.vy *= m / s; } };
+const rayV = new THREE.Vector3();
+let last = performance.now();
+const perf = { t: 0, n: 0 };
+let revealed = false, drawn = 0;
+function onReveal() {
+  revealed = true; sayHint(hints[0], .9);
+  const sd = navigator.connection && navigator.connection.saveData;   // Data Saver: the sharks' files wait for the chest
+  if (!sd) setTimeout(() => toysIn.then(() => setTimeout(warmOcean, 3000)), 2500);   // after the animals have landed, so the download can't stutter their drop
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  const raw = (now - last) / 1000;
+  const dt = Math.min(.05, Math.max(0, raw)); last = now; T += dt;
+  if (loot.away) { lootStep(dt); return; }
+  if (raw > 0 && raw < .5) {   // if frames run slow, draw fewer pixels: down to 1x, a step every two seconds
+    perf.t += raw; perf.n++;
+    if (perf.t > 2) { if (T > 3 && perf.n / perf.t < 45 && DPR > 1) { DPR = Math.max(1, DPR - .25); uPR.value = DPR; renderer.setPixelRatio(DPR); renderer.setSize(innerWidth, innerHeight, false); post.resize(innerWidth, innerHeight); } perf.t = perf.n = 0; }
+  }
+  pollWindow();
+
+  /* camera: gentle drift, follows the mouse on desktop and the tilt on a phone */
+  const ty = clamp(ptr.hx + tiltX, -1, 1), tp = clamp(ptr.hy - tiltY * .6, -1, 1);
+  yawO += ((ty * .4 + Math.sin(T * .11) * .2 * calm) - yawO) * Math.min(1, dt * 2);
+  pitchO += ((.1 + tp * .1) - pitchO) * Math.min(1, dt * 2);
+  placeCamera(yawO, pitchO);   // slides, never turns: near things shift more than far ones
+
+  const holding = ptr.down && !ptr.moved && now - ptr.t0 > 280;
+  hold += ((holding ? 1 : 0) - hold) * Math.min(1, dt * 5);
+  clock += dt * (1 + 9 * hold);
+  const night = nightOf(clock);
+  lightOn += ((ptr.down ? 1 : 0) - lightOn) * Math.min(1, dt * 8);
+  rayV.set(ptr.nx, ptr.ny, .5).unproject(camera).sub(camera.position).normalize();
+  U.uRO.value.copy(camera.position); U.uRD.value.copy(rayV);
+  U.uT.value = T; U.uNight.value = night; U.uLightOn.value = lightOn;
+  hemi.intensity = lerp(1, .1, night); sun.intensity = lerp(1.5, 0, night); moonL.intensity = lerp(0, .32, night);
+  const envI = lerp(.45, .04, night); for (const m of mats) m.envMapIntensity = envI;
+  { const tt = (ZM - camera.position.z) / rayV.z; torch.position.set(camera.position.x + rayV.x * tt, camera.position.y + rayV.y * tt, ZF - .5); }
+  torch.intensity = lightOn * night * 3.2;
+  fishStep(dt);
+  boat.win.emissive.setRGB(night * .95, night * .6, night * .22); boat.lamp.intensity = night * 1.4;   // the cabin lights
+  chest.glow.emissive.setRGB(night * .2, night * .14, night * .04);   // the gold glows a little in the dark
+  for (const m of coralMats) m.emissive.setRGB(night * .08, night * .085, night * .1);   // moonlit stone stays readable
+  renderer.toneMappingExposure = lerp(1.05, 1.2, night);
+
+  /* water */
+  hf.step(dt, (side, p) => { if (calm === 1 || p > .5) throwSpray(side, p * .6); energy = Math.min(1, energy + p * .05); });
+  energy *= Math.exp(-dt * .6);
+  U.uRip.value = .07 + energy * .05;
+  const DEPTH = U.uBase.value - SAND;
+  sway.v += (-sway.x * 3 - sway.v * 1.2) * dt; sway.x += sway.v * dt;
+
+  /* letters: after a shake they sink and pile up where they land; 10 s later they drift home slowly */
+  if (T - lastKick > 10) homeK = Math.min(1, homeK + dt / 7);
+  const hk = smooth(homeK), g = 4.5 * (1 - hk);
+  for (const b of letters) {
+    const tx = b.hx, ty = b.hy + .2 * calm * Math.sin(T * .8 + b.ph) * hk;
+    const air = b.air = clamp(1 - 2 * fl.wet(b.x, b.y, Math.max(.35, b.rc * .7)), 0, 1) * clamp((b.y - wl(b.x) + 1) / .7, 0, 1), ka = 1 - air;   // out of the water: real gravity, little drag
+    b.vx += ((-(b.x - tx) * 3 * hk - b.vx * (1.3 + .5 * (1 - hk))) * ka - b.vx * .15 * air) * dt;
+    b.vy += ((-(b.y - ty) * 3 * hk - b.vy * (1.3 + .5 * (1 - hk)) - g) * ka - (b.vy * .15 + AIRG) * air) * dt; cap(b, 12);
+    b.vx += hf.flow(b.x, DEPTH) * 2 * (1 - hk) * ka * dt;
+    if (b.wasAir && air < .5 && b.vy < -2) b.vy *= .45; b.wasAir = air > .5;   // hitting the water slows it down hard
+    const tz = lerp(b.restRz, .07 * calm * Math.sin(T * .6 + b.ph), hk), tyr = lerp(b.restRy, .3 * calm * Math.sin(T * .45 + b.ph), hk);
+    b.vrz += (-(b.rz - tz) * 4 - b.vrz * 1.8) * dt; b.vry += (-(b.ry - tyr) * 3 - b.vry * 1.5) * dt;
+    b.x += b.vx * dt; b.y += b.vy * dt; b.rz += b.vrz * dt; b.ry += b.vry * dt;
+  }
+
+  /* boat: it floats (and is placed after the bumps, below) */
+  boat.hx = boat.home + Math.sin(T * .15) * .6 * calm;
+  floatBoat(dt, DEPTH);
+
+  /* the diver: floats up on its chain, is pushed by the water and drifts about; out of the water it falls */
+  {
+    const d = diver, air = clamp(1 - 2 * fl.wet(d.x, d.y, .4), 0, 1) * clamp((d.y - wl(d.x) + 1) / .7, 0, 1), ka = 1 - air;
+    const swim = Math.sin(T * .23) * .35 * calm;
+    d.vx += ((hf.flow(d.x, DEPTH) * 2 + sway.v * .3 + swim - d.vx * 1.4) * ka - d.vx * .15 * air) * dt;
+    d.vy += ((.9 + Math.sin(T * .7) * .25 - d.vy * 1.4) * ka - (d.vy * .15 + AIRG) * air) * dt;
+    if (d.wasAir && air < .5 && d.vy < -2) d.vy *= .45; d.wasAir = air > .5;
+    d.x += d.vx * dt; d.y += d.vy * dt;
+  }
+
+  /* toys: tossed by a slosh, then drift and sink slowly and settle on the sand, upright */
+  for (const t of toys) {
+    const air = clamp(1 - 2 * fl.wet(t.x, t.y, .45), 0, 1) * clamp((t.y - wl(t.x) + 1) / .7, 0, 1), ka = 1 - air;   // well under the waterline it is water, even in the gap a falling body leaves   // in the air an animal falls like a stone, in the water it drifts down
+    t.vy -= (t.sink * ka + AIRG * air) * dt; t.vx += (sway.v * .3 + hf.flow(t.x, DEPTH) * 2.5) * ka * dt;
+    const dr = 1.2 * ka + .15 * air; t.vx -= t.vx * dr * dt; t.vy -= t.vy * dr * dt;
+    if (t.wasAir && air < .5 && t.vy < -2) t.vy *= .45; t.wasAir = air > .5;
+    for (const a of ['x', 'y', 'z']) { t.w[a] += (-(t.rot[a] - t.rest[a]) * 1.8 - t.w[a] * 1.5) * dt; t.rot[a] += t.w[a] * dt; }
+    t.x += t.vx * dt; t.y += t.vy * dt;
+  }
+
+  /* everything has moved: now they knock into each other, then the glass, the sand and the chain have the last word */
+  bump(dt, hk);
+
+  for (const b of letters) {
+    const xr = VIS - b.rc * 1.05 - .1;
+    if (b.x > xr) { b.x = xr; b.vx = -Math.abs(b.vx) * .4; } if (b.x < -xr) { b.x = -xr; b.vx = Math.abs(b.vx) * .4; }
+    const top = wl(b.x) + 2.6, bot = SAND + b.rc * 1.05 + .45;   // a hard throw can lift a letter out of the water, then it falls back fast
+    if (b.y > top) { b.y = top; b.vy = Math.min(b.vy, 0); }
+    if (b.y < bot) { b.y = bot; b.vy = Math.abs(b.vy) * .25; b.vx *= Math.exp(-dt * 4); }
+    b.mesh.position.set(b.x, b.y, b.z); b.mesh.rotation.set(.12 * Math.sin(T * .5 + b.ph) * calm * hk, b.ry, b.rz);
+  }
+
+  const bl = VIS - 1.45 * boat.s; if (Math.abs(boat.x) > bl) { boat.x = Math.sign(boat.x) * bl; boat.vx *= -.4; }
+  boat.g.position.set(boat.x - boat.xc * boat.s * Math.cos(boat.a), boat.y - boat.xc * boat.s * Math.sin(boat.a), ZM);   // it turns about its balance point
+  boat.g.rotation.z = boat.a;
+  boat.wave(T);
+  for (const t of boat.tanks) tankStep(t, dt, DEPTH);
+  { const d = boat.y - wl(boat.x); if (boat.wet > .1) hf.disp(boat.x, -(d - boat.dPrev) * .35 * boat.s, 1.1 * boat.s); boat.dPrev = d; }   // sinking deeper pushes water out
+  if (Math.abs(boat.vx) > .3) hf.shove(boat.x, boat.vx * .4 * dt, 1.2 * boat.s);                     // a small bow wave when it drifts
+
+  /* the chest: the lid, its glow and the secret */
+  lootStep(dt); chestPose();
+  { const lg = clamp(chest.o, 0, 1) * (.85 + .15 * Math.sin(T * 5)); chest.loot.emissive.setRGB(lg * .9 + night * .12, lg * .58 + night * .08, lg * .12 + night * .02); }
+
+  /* the diver: the chain, the glass and the sand hold it, and its chain is laid from the lid to its hand */
+  {
+    const d = diver;
+    const ox = diver.tie.x * d.s, oy = diver.tie.y * d.s, ax = chest.a.x, ay = chest.a.y;
+    const dx = d.x + ox - ax, dy = d.y + oy - ay, r = Math.hypot(dx, dy);
+    if (r > d.len) {   // the chain is taut: hold the hand on the circle and take away the outward speed
+      const nx = dx / r, ny = dy / r; d.x = ax + nx * d.len - ox; d.y = ay + ny * d.len - oy;
+      const vr = d.vx * nx + d.vy * ny; if (vr > 0) { d.vx -= nx * vr * 1.3; d.vy -= ny * vr * 1.3; }
+    }
+    const lim = visHW(d.z) - .6 * d.s, floor = SAND + 1 * d.s;
+    if (d.x > lim) { d.x = lim; d.vx = -Math.abs(d.vx) * .3; } if (d.x < -lim) { d.x = -lim; d.vx = Math.abs(d.vx) * .3; }
+    if (d.y < floor) { d.y = floor; d.vy = Math.abs(d.vy) * .2; }
+    /* it stays upright like the figurine, leaning a little with the current and turning a little to look around */
+    d.rz += (clamp(-d.vx * .25, -.35, .35) + .06 * Math.sin(T * 1.1) - d.rz) * Math.min(1, dt * 2.5);
+    d.ry += (clamp(d.vx * .35, -.6, .6) + .25 * Math.sin(T * .37) - d.ry) * Math.min(1, dt * 2);
+    d.g.position.set(d.x, d.y, d.z); d.g.rotation.set(.05 * Math.sin(T * .8), d.ry, d.rz);
+    stream.x = d.x; stream.y = d.y + .55 * d.s; stream.z = d.z + .1;   // its bubbles rise from the helmet
+    /* the chain: from the lid to the raised hand, sagging when slack and drawn straight when pulled */
+    d.g.updateMatrixWorld(true); const tw = diver.tie.clone().applyMatrix4(d.g.matrixWorld);
+    const bx = tw.x - ax, by = tw.y - ay, L = Math.hypot(bx, by), slack = clamp(1 - L / (d.len * 1.02), 0, 1);
+    const mx = ax + bx * .5 + slack * .25 * Math.sin(T * .6), my = ay + by * .5 - slack * 1.6;
+    const P = chain.pts, N = P.length - 1;
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, iu = 1 - u;
+      P[i].set(iu * iu * ax + 2 * iu * u * mx + u * u * tw.x, iu * iu * ay + 2 * iu * u * my + u * u * tw.y, lerp(chest.a.z, tw.z, u));
+    }
+    let k = chain.lay(P, chain.sp, chain.fixed);
+    const A = d.acrossW, na = d.across.length; for (let i = 0; i < na; i++) A[i].copy(d.across[i]).applyMatrix4(d.g.matrixWorld);
+    const e = A[na - 1]; A[na].set(e.x - d.vx * .05, e.y - d.hang * d.s, e.z);   // the loose end hangs straight down
+    k = chain.lay(A, chain.sp, k);
+    chain.m.count = k; chain.m.instanceMatrix.needsUpdate = true;
+  }
+
+  for (const t of toys) {   // the glass, the surface and the sand
+    if (t.x > t.lim) { t.x = t.lim; t.vx = -Math.abs(t.vx) * .4; } if (t.x < -t.lim) { t.x = -t.lim; t.vx = Math.abs(t.vx) * .4; }
+    const fy = SAND + dune(t.x, t.z) + t.hh, top = wl(t.x) + 2.6;
+    if (t.falling) { if (t.y < wl(t.x)) t.falling = false; }
+    else if (t.y > top) { t.y = top; t.vy = Math.min(t.vy, 0); }
+    if (t.y < fy) { t.y = fy; t.vy = Math.abs(t.vy) * .2; t.vx *= Math.exp(-dt * 5); t.w.y *= Math.exp(-dt * 3); }
+    const rock = t.y - fy < .05 ? .04 * calm * Math.sin(T * .7 + t.ph) + sway.x * .3 : 0;   // a small rock in the current
+    t.g.position.set(t.x, t.y, t.z); t.g.rotation.set(t.rot.x, t.rot.y, t.rot.z + rock);
+  }
+  shade.update(night);
+
+  /* kelp */
+  for (const k of kelps) {
+    const pa = k.m.geometry.attributes.position.array, base = k.base, fl = k.flut, hs = k.h;
+    k.cur = (k.cur || 0) + (hf.flow(k.x, DEPTH) * 1.6 - (k.cur || 0)) * Math.min(1, dt * 1.5);
+    const bend = n => (Math.sin(T * .8 + n * hs * .45 + k.ph) * .5 * calm + sway.x * 1.4 + k.cur) * n * n;
+    for (let i = 0, v = 0; i < pa.length; i += 3, v++) {
+      const n = base[i + 1], y = n * hs, f = fl[v];
+      pa[i + 1] = y + f * .06 * Math.sin(T * 2.1 + y * 1.7 + k.ph) * calm;
+      pa[i] = base[i] + bend(n) + f * (.08 * Math.sin(T * 1.6 + base[i] * 3 + k.ph) * calm + sway.x * .5);
+      pa[i + 2] = base[i + 2] + Math.sin(T * .6 + y * .3 + k.ph) * .3 * n * calm + f * .06 * Math.sin(T * 1.3 + y + k.ph);
+    }
+    k.m.geometry.attributes.position.needsUpdate = true;
+    if (k.fl) { const n = .985; k.fl.position.set(k.x + bend(n), SAND - .1 + n * hs, k.z + Math.sin(T * .6 + n * hs * .3 + k.ph) * .3 * n * calm); }
+  }
+
+  /* bubbles */
+  for (let i = 0; i < NB; i++) {
+    bPos[i * 3 + 1] += bSp[i] * (1 + energy * 1.5) * dt;
+    const wob = i < NST ? .3 + Math.max(0, bPos[i * 3 + 1] - stream.y) * .08 : .15;
+    bPos[i * 3] = clamp(bPos[i * 3] + Math.sin(T * 3 + i * 1.7) * wob * dt + sway.v * .02, -FW + .2, FW - .2);
+    if (bPos[i * 3 + 1] > wl(bPos[i * 3]) - .1) resetBubble(i, false);
+  }
+  bGeo.attributes.position.needsUpdate = true;
+  for (let i = 0; i < NM; i++) {   // the snow drifts with the current and sinks very slowly
+    const j = i * 3, x = mPos[j];
+    mPos[j] = x + (hf.flow(x, DEPTH) * .6 + sway.v * .15 + Math.sin(T * .3 + i) * .05) * dt;
+    mPos[j + 1] += (-.05 + Math.sin(T * .5 + i * 1.7) * .04) * dt;
+    if (mPos[j] > FW) mPos[j] -= 2 * FW; else if (mPos[j] < -FW) mPos[j] += 2 * FW;
+    if (mPos[j + 1] < SAND + .1 || mPos[j + 1] > wl(mPos[j]) - .2) seedSnow(i, true);
+  }
+  mGeo.attributes.position.needsUpdate = true;
+  for (let i = 0; i < NS; i++) {
+    if (!sOn[i]) continue;
+    sVel[i * 3 + 1] -= 9 * dt;
+    sPos[i * 3] += sVel[i * 3] * dt; sPos[i * 3 + 1] += sVel[i * 3 + 1] * dt; sPos[i * 3 + 2] += sVel[i * 3 + 2] * dt;
+    sVel[i * 3] -= sVel[i * 3] * .4 * dt;
+    if (sVel[i * 3 + 1] < 0 && sPos[i * 3 + 1] < wl(sPos[i * 3]) - .02) { sOn[i] = 0; sSz[i] = 0; }
+  }
+  surfaceSpray(dt);
+  sGeo.attributes.position.needsUpdate = true; sGeo.attributes.aSize.needsUpdate = true;
+
+  hf.caust(wl, DEPTH); hf.upload();
+  post.render();
+  if (!revealed && ++drawn === 2) LOADER.done(onReveal);
+}
+const dropTest = new URLSearchParams(location.search).has('drop');   // ?drop: they always drop in, to see it on a fast connection
+toysIn.then(d => {
+  if (!d) return; MODELS = d;
+  if (!dropTest) landToys(revealed);
+  else { const wait = () => revealed ? setTimeout(() => landToys(true), 1200) : setTimeout(wait, 200); wait(); }
+});
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

@@ -31,6 +31,15 @@ it can be built. The decisions are in `docs/in-system-design/DECISIONS.md`, unde
 ChapterHeading, PlaceholderFigure and PersonaCard left this table on 2026-11-20: they have
 stories in the Case study folder (Prompt K), with the other six case-study blocks.
 
+### The PADI splash page (`sites/padi/`, added 2026-12-10)
+
+Its own site at padi.derekjmoore.com/treasure, outside the portfolio app.
+
+| What | Where | Should become | Waiting on |
+|---|---|---|---|
+| The whole page: standalone HTML with its own colours, type (Fredoka) and three.js, outside React | `sites/padi/public/treasure.html` | Its colours as tokens; its glass pill buttons and outlined Back a Button form for over a picture or a dark screen | A call on whether the page joins the system at all, or stays a one-off like a gallery piece |
+| The menu screen: full-screen deep blue to purple overlay with four buttons | `sites/padi/public/treasure.html` (`#loot`) | A full-screen menu (dialog) component in `src/ui/` | The same call |
+
 ## Older gaps (moved from the case-study gaps.md, 2026-11-20)
 
 ### Buttons that weren't Button yet: switched
