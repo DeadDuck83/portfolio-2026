@@ -1612,6 +1612,74 @@ branch, from `figma-eyebrow`.
 - **Decision:** both Prototype links (the Dive in menu and the chest's) say "Not designed
   for mobile view" under the label, on every device. **Why:** Derek: "on the link to the
   Prototype, please mentions its not designed for mobile view."
+- **Decision:** everything in the tank bumps into everything else, not only the letters.
+  Each letter, animal, the diver, a loose tank and the boat is a capsule on the screen (a
+  line with a radius) taken from its box as it's turned, plus how far it reaches toward and
+  away from the glass. Two things touch only where those depths overlap, so the fish that
+  swims in front of the letters still passes in front of them. The heavier one wins: a stone
+  letter hardly moves when a fish hits it, and the boat dips and tilts when a letter lands on
+  its deck. Two rules keep the name readable: an animal that lands on a letter sitting at
+  home slips off the front after about a second and a half, and anything resting on the
+  boat slides off the nearer end after about half a second (out of the water nothing pulls
+  a letter home, so it would ride the boat forever). The letters keep their own round bump
+  with each other, so they pile up as before. The whole check costs about 0.04 ms a frame.
+  **Why:** Derek asked whether the creatures and boat bump into each other, then: "yeah,
+  lets let them bump." The two slip-off rules were Claude's picks.
+- **Decision:** a kelp bed stands in front of everything in both bottom corners, rooted just
+  inside the front glass. It's tallest at the screen edges and shorter toward the middle,
+  so the middle stays clear. It has three kinds of plant:
+  - giant kelp (Macrocystis, new): a stipe with long golden blades, each on a small gas float
+  - feather boa kelp (Egregia, already in the tank)
+  - surfgrass (Phyllospadix, new): low tufts of bright green ribbons
+
+  Phones get about half the plants. They all sway in the same current as the plants
+  behind. **Why:** Derek: "can you add more seaweed but maybe have it look like it is in
+  front of the objects? Closer to the bottom of the screen on both sides. The Pacific Ocean
+  has a lot of sea weed when it is healthy." The choice of Pacific species was Claude's.
+- **Decision:** the hint that drifts across now says how to open the chest first: "Quickly
+  swipe the water up from the chest to open it" on phones, and "drag" instead of "swipe" on
+  a computer. The old play hint follows it. If the chest is still shut 20 s after that, the
+  chest hint drifts by once more. Longer lines drift slower. **Why:** Derek: "its not clear
+  for users how to open the chest. They miss the bubble animation and just click on the
+  'dive in'. Maybe the words that scroll across at the beginning could indicate them to
+  quickly swipe the water up to open the chest?" The wording is his.
+- **Decision:** the splash page records in LogRocket, in the portfolio's project
+  (`hsztbz/portfolio-site-traffic`), from LogRocket's CDN script since the page has no
+  build. It only records on derekjmoore.com addresses, and `?analytics=off` works as on the
+  portfolio but has to be set on this site separately. The tank is a canvas, so replays
+  probably show it blank. Custom events cover what happens inside it: `TreasureChestOpened`
+  and `ShakePermission`. The details are in `docs/analytics-events.md`. **Why:** Derek: "can
+  you add analytics to this as well. It can be bundled with the portfolio site Log Rocket
+  id." The two events were Claude's picks, to show whether people find the chest.
+- **Decision:** a realism pass, five small things that make the tank look more real and
+  sharper:
+  - **Soft shadows on the sand** under the letters, animals, diver, loose tanks, rocks,
+    chest and boat. Underwater light comes mostly from above, so each shadow sits under its
+    owner, fainter and wider the higher it is, and a little toward the back, away from the
+    sun. The boat's is only a faint, wide patch. The shadows follow the dunes, take on the
+    water's colour in the distance the way the sand does, and fade at night. One draw for
+    all of them.
+  - **The rippling light on the tops of things.** The bands of light the waves focus
+    already played on the sand. Now they also fall on the letters, animals, chest, diver
+    and rocks: brightly on upward faces, faintly on sides, and only under the water.
+  - **Sharper on phones.** Phones now draw at up to 2× (they were capped at 1.5×, so a 3×
+    iPhone drew at half its sharpness). The page already steps down by itself if frames run
+    slow.
+  - **Marine snow:** 160 drifting specks (90 on phones) that move with the current, sink
+    slowly, and are brighter near the glass.
+  - **A deeper edge fall-off under the water,** strongest in the bottom corners, on top of
+    the light lens vignette that was there.
+
+  Cost, measured with a software GPU, so only good for comparing: the whole of the Dec 11
+  work (bumps, kelp and this pass) took a desktop frame from 132 to 144 ms, and a phone
+  frame at the old resolution from 100 to 108 ms. The 2× phone resolution is the real
+  cost: 167 ms against 108 ms. Script time per frame went from 2.5 to 3.0 ms. Red light
+  fading with depth was left out on purpose: it would be more accurate, but it would dull
+  the orange diver, starfish and octopus, and the page is meant to feel like a toy. **Why:**
+  Derek asked for "low lift elements that will improve the visuals to looks more realistic
+  or crisp", then "do them all as long as they don't compromise proformance much." If the
+  phone feels less smooth, the 2× cap is the one line to take back (`DPR` near the top of
+  the script).
 - **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
   from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
   (version 8d9079fe, then 3e91249c with the shake button and the prototype note), and prototype.derekjmoore.com went live the same day (`npx wrangler

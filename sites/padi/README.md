@@ -10,6 +10,10 @@ portfolio. Static files only.
 - `public/favicon.svg` is the page's icon, a blue globe with a D
 - `public/ocean.riv` is the circling-shark ocean behind the chest's links: the signed build from `rive-ocean` (rebuild there with `rive . --publish`, then copy `build/rive-ocean.riv` here). The page loads the Rive runtime for it, `@rive-app/webgl2@2.59.0`, only when someone goes for the chest
 - `public/_redirects` sends padi.derekjmoore.com/ to /treasure
+- Analytics: the page loads LogRocket's script and records into the portfolio's LogRocket
+  project, only on derekjmoore.com addresses (so `wrangler dev` never records).
+  `?analytics=off` turns it off for that browser on this site. See
+  `docs/analytics-events.md` at the repo root
 - `wrangler.jsonc` names the Worker `padi-splash` and attaches padi.derekjmoore.com
 
 To put it live, from this folder:
