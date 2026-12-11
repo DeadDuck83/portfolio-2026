@@ -1722,7 +1722,8 @@ branch, from `figma-eyebrow`.
 - **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
   from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
   (version 8d9079fe, then 3e91249c with the shake button and the prototype note), and on Dec 11
-  with the bumps, the front kelp bed, the chest hint, LogRocket and the realism pass (c14f259a), and prototype.derekjmoore.com went live the same day (`npx wrangler
+  with the bumps, the front kelp bed, the chest hint, LogRocket and the realism pass (c14f259a),
+  then with the boat loader, the dropping animals, the prefetched shark files and the fish cursor (89732f9d), and prototype.derekjmoore.com went live the same day (`npx wrangler
   deploy` from `sites/prototype/`, version 01a83e32): /padi/ serves the PADI prototype
   through the router, and the bare address goes to derekjmoore.com. Derek: "let's fix the
   prototype dot Derek J.Mork.com/paddylink as well as push this up so I can see what it
