@@ -1719,6 +1719,21 @@ branch, from `figma-eyebrow`.
   they fall in form the sky and sink. If they load before, they start as they are in the
   scene." On the cursor: "can you make the cursor turn into a fish when its underwater? I
   want to see if that looks fun."
+- **Decision:** a share card and a full set of icons (Dec 11).
+  - **The card:** Open Graph and Twitter tags with a 1200×630 picture of the tank: a real
+    capture at 2× with the button and hints hidden, picked from eight loads as the one
+    where no animal covers the name.
+    - The card's title is the portfolio's, "Derek Moore — Product & Systems Designer", so a
+      recruiter reads the role first. The page's own tab title stays "Derek Moore · Dive in".
+    - The description is the page's existing one, which names the PADI prototype.
+    - The canonical address is /treasure, the address the root redirects to.
+  - **The icons:** the SVG globe was there and served correctly, but nothing else was.
+    `favicon.ico` and `apple-touch-icon.png` are now made from it, for Safari, Google, link
+    previews and iPhones.
+
+  **Why:** Derek: "Its missing some Open GL stuff. Can you also make sure the favicon is
+  loading correctly? I don't see it on the live site. The purpose of this page is to reach
+  someone at PADI that is in charge of hiring people but also creatives will look at it."
 - **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
   from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
   (version 8d9079fe, then 3e91249c with the shake button and the prototype note), and on Dec 11
