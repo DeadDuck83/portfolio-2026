@@ -342,8 +342,8 @@ export const bexa: CaseStudy = {
       },
       {
         kind: 'count',
-        to: 1600,
-        suffix: '+',
+        to: 16,
+        suffix: 'k+',
         label: 'Mass locations identified',
       },
     ],
