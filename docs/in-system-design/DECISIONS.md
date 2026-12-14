@@ -1532,7 +1532,7 @@ branch, from `figma-eyebrow`.
   `preview.tsx`, which is what Storybook 10.6 creates. **Why:** CLAUDE.md's rule
   (update the guide with each move). **Status:** Done with the Move 8 commit.
 
-## Case study copy in Derek's voice (2026-12-14, branch `bexa-copy`)
+## Case study copy in Derek's voice (2026-12-14, branches `bexa-copy` and `sage-copy`)
 
 - **Decision:** case study copy follows Derek's voice guide, "The Curious Builder."
   - Plain, direct language that reads like a person thinking out loud, not a pitch.
@@ -1559,8 +1559,39 @@ branch, from `figma-eyebrow`.
   generated," with the guide above ("NEVER use em dashes", "Prioritize honesty over
   hype").
 
-  **Status:** edited on `bexa-copy`, not merged. Still open:
-  - The avatar's Bexa narration (`public/avatar/speech/cs-bexa-*`) has the same patterns,
-    and it says "Sixteen thousand exams" where the page says 9k+. Derek to say which
-    number is right. Changing the narration means new audio.
-  - The other three case studies still end their footer notes with an em dash.
+  **Status:** Done. Merged with PR #29 on 2026-12-14. Still open:
+  - Parker & Ace and PLMC still end their footer notes with an em dash.
+
+- **Decision:** Sage gets the same pass, on `sage-copy`, built on `bexa-copy` so the two
+  edits to this file don't conflict.
+  - Facts and numbers are unchanged. The lesson "Follow the data over your own bet." and
+    its text are Derek's and stay as they are.
+  - **What changed:**
+    - The pitch lines: the headline's "Now you can read it." (now "Most of it goes
+      unread."), "next steps you can act on", "readable and actionable", "the site that
+      sells the same promise", "for the world around you", "room to breathe".
+    - The slogan-shaped lines: "We made our bets. The data moved them.", "Guidance,
+      never diagnosis.", "Following the evidence beat defending the plan.", "It's the
+      difference between a number you rely on and one you second-guess", "When free
+      love meets paid".
+    - "Everyone's health data" became "People already have years of health data". It
+      was an overclaim.
+    - Every "actually", "just" and "real", and every em dash, alt text and the footer
+      note included.
+  - The new outcome lead and first lesson use Derek's own line from the avatar
+    narration: "the feature people loved wasn't the one we thought they'd pay for."
+
+  **Why:** Derek, after Bexa: "I kinda want to do the same thing for Sage."
+
+  **Status:** Done. Merged with PR #30 on 2026-12-14.
+
+- **Decision:** the avatar's narration stays as it is and doesn't have to match the page.
+  This covers the `cs-*` scripts and audio in `public/avatar/speech/`.
+  **Why:** Derek prefers the avatar not saying the same thing the page shows: "I think
+  it makes it a little bit more unique of an experience."
+
+  The numbers check out. Bexa's 9k+ exams on the page is right. The narration's
+  "sixteen thousand" was meant as masses located, not exams, and Derek is fine with it
+  as is.
+
+  **Status:** Agreed 2026-12-14.

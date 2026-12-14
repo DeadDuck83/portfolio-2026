@@ -10,10 +10,10 @@ export const sage: CaseStudy = {
   eyebrowRight: 'Sage Healthspan · Consumer Longevity Platform',
 
   headlineLead: 'Your health has been telling a story. ',
-  headlineAccent: 'Now you can read it.',
+  headlineAccent: 'Most of it goes unread.',
   intro:
-    "Most people have years of lab results they can't read. As Sage's founding product hire, I helped turn them into a health timeline and next steps you can act on.",
-  tldr: 'Scan old lab results, get a timeline and AI insight you can act on. Zero to 6,000+ users.',
+    "Most people have years of lab results they can't read. As Sage's founding product hire, I helped turn them into a health timeline, with a short list of what to do next.",
+  tldr: 'Scan old lab results and get a timeline, AI insights in plain words, and the gaps worth testing. Zero to 6,000+ users.',
   meta: {
     role: 'Founding Product Hire · Product Owner',
     org: 'Sage Healthspan',
@@ -24,9 +24,9 @@ export const sage: CaseStudy = {
     placeholder: 'Hero',
     dims: '1440 × 630',
     aspect: '1440/630',
-    innerLabel: 'Healthspan hero — lifespan to healthspan',
+    innerLabel: 'Healthspan hero: lifespan to healthspan',
     src: '/case-studies/sage/Sage-01.jpg',
-    alt: 'Sage Healthspan hero — lifespan to healthspan with app screens',
+    alt: 'Sage Healthspan hero, lifespan to healthspan, with app screens',
   },
   // Sage green: the app's primary (buttons, rings, charts)
   brand: { color: '#589077', ink: '#0e0c09' },
@@ -39,13 +39,13 @@ export const sage: CaseStudy = {
         { src: '/case-studies/sage/flows/scan-1-add.webp', alt: 'Add data: upload a PDF, scan a paper report, or scan a urine strip', label: 'Upload, scan, or strip' },
         { src: '/case-studies/sage/flows/scan-2-camera.webp', alt: 'The camera framing a paper lab report, with Fail, shutter, and Done', label: 'Photograph the report' },
         { src: '/case-studies/sage/flows/scan-3-loading.webp', alt: 'Loading: a page being scanned, line by line', label: 'Reading it' },
-        { src: '/case-studies/sage/flows/scan-4-request.webp', alt: 'Request review: a HIPAA-trained admin checks de-identified data', label: 'If the scan does not look right, user can submit for review' },
+        { src: '/case-studies/sage/flows/scan-4-request.webp', alt: 'Request review: a HIPAA-trained admin checks de-identified data', label: 'If the scan looks wrong, send it for review' },
         { src: '/case-studies/sage/flows/scan-5-dashboard.webp', alt: 'The dashboard, full: the new result in review, biological age, insights, out-of-range values, and categories', label: 'Your dashboard, filled in' },
       ],
     },
     {
       title: 'See the trend',
-      line: "Every biomarker against its range over time, not just today's number.",
+      line: 'Every biomarker against its range, over time.',
       cover: 2,
       screens: [
         { src: '/case-studies/sage/flows/trend-1-dashboard.webp', alt: 'The dashboard scrolled to Categories: Blood Sugar Balance, Cardiometabolic, and Detox', label: 'Categories on the dashboard' },
@@ -60,7 +60,7 @@ export const sage: CaseStudy = {
       screens: [
         { src: '/case-studies/sage/flows/insights-1-ready.webp', alt: 'Dashboard: your insights are ready, above out-of-range results and categories', label: 'Insights are ready' },
         { src: '/case-studies/sage/flows/insights-2-analyze.webp', alt: 'Analyze results: personalized insights, AI-powered trends, and context-driven analysis', label: 'Analyze my data' },
-        { src: '/case-studies/sage/flows/insights-3-summary.webp', alt: 'A health summary, cardiovascular health, and questions to ask your doctor', label: 'Plain words, real questions' },
+        { src: '/case-studies/sage/flows/insights-3-summary.webp', alt: 'A health summary, cardiovascular health, and questions to ask your doctor', label: 'Plain words, and questions to ask' },
       ],
     },
     {
@@ -89,9 +89,9 @@ export const sage: CaseStudy = {
       label: 'Context',
       subtitle: 'the data was already there',
     },
-    h2: "Everyone's health data is already in a drawer, unread.",
+    h2: 'People already have years of health data. It sits in a drawer, unread.',
     paragraphs: [
-      "Old lab PDFs, no context, no trends. Sage's job was to make what people already have readable and actionable, without a new test or a new bill.",
+      "Old lab PDFs, no context, no trends. Sage's job was to make sense of what people already had and point to a next step, without a new test or a new bill.",
     ],
     panelLabel: 'From unread files to a next step',
     chips: [
@@ -105,7 +105,7 @@ export const sage: CaseStudy = {
       'Next step',
     ],
     captionBefore: 'The "before" state.',
-    captionAfter: 'Readable, and actionable.',
+    captionAfter: 'Readable, with a next step.',
   },
 
   process: {
@@ -113,26 +113,26 @@ export const sage: CaseStudy = {
       label: 'Process',
       subtitle: 'the decision log',
     },
-    h2: 'We made our bets. The data moved them.',
+    h2: 'We had a plan for what people would use. Usage changed it.',
     paragraph: 'I owned research, roadmap, and much of the build, alongside a small design and engineering team.',
     decisions: [
       {
-        title: 'Show the gaps, not just the numbers.',
+        title: 'Show the gaps next to the numbers.',
         choice:
           'Gap analysis flags what deserves a closer look and turns it into a next step: a question for your doctor, a test, or a supplement.',
-        cost: "Guidance, never diagnosis. It points people where to look and never tells them what's wrong.",
+        cost: "Every gap had to stay on the guidance side of the line. It points people where to look and never tells them what's wrong, so the wording took a lot of care.",
       },
       {
-        title: 'We bet on the trends. Users bet on the scanner.',
+        title: 'We bet on trends. People came for the scanner.',
         choice:
           '100 results free, then a flat $10 for unlimited, and hundreds of scans a day at peak. So scanning became the front door.',
-        cost: "We set down features we'd assumed people wanted. Following the evidence beat defending the plan.",
+        cost: "We set down features we'd assumed people wanted, because the scan numbers said otherwise.",
       },
       {
         title: 'Keep a human in the loop, without touching their data.',
         choice:
           'Old results come in every format. Low-confidence scans went to a de-identified review queue: a reviewer saw only the values, corrected them, and sent them back.',
-        cost: "More to build than trusting the OCR. It's the difference between a number you rely on and one you second-guess.",
+        cost: 'More to build than trusting the OCR. Without it, a misread value would land on a timeline looking like any other result.',
       },
     ],
     figures: [
@@ -142,7 +142,7 @@ export const sage: CaseStudy = {
         aspect: '1400/900',
         innerLabel: 'Lab results pipeline architecture',
         src: '/case-studies/sage/Sage-02.jpg',
-        alt: 'Sage lab-results ingestion architecture — S3, EventBridge, Textract, and status updates',
+        alt: 'Sage lab-results ingestion architecture: S3, EventBridge, Textract, and status updates',
         caption: {
           tag: 'FIG. A',
           desc: 'The scan pipeline: OCR, review, and status updates.',
@@ -166,7 +166,7 @@ export const sage: CaseStudy = {
         aspect: '800/600',
         innerLabel: 'User research synthesis',
         src: '/case-studies/sage/Sage-04.jpg',
-        alt: 'Sage user research synthesis — survey themes on results, data, and notifications',
+        alt: 'Sage user research synthesis: survey themes on results, data, and notifications',
         caption: {
           tag: 'FIG. C',
           desc: 'Research: confusing results, scattered data, and how people wanted to be guided.',
@@ -183,13 +183,13 @@ export const sage: CaseStudy = {
     principles: [
       {
         numeral: 'i.',
-        title: 'Scan, and understand.',
+        title: 'Scan an old result.',
         text: 'Point your phone at an old result and Sage reads it into your record. No typing.',
       },
       {
         numeral: 'ii.',
-        title: 'A timeline you can actually read.',
-        text: "Every value over time, in plain language. The trend, not just today's number.",
+        title: 'A timeline in plain language.',
+        text: "Every value over time, with the trend next to today's number.",
       },
       {
         numeral: 'iii.',
@@ -208,7 +208,7 @@ export const sage: CaseStudy = {
         caption: {
           tag: '01',
           lead: 'Scan, timeline, and insight.',
-          desc: 'The app, and the site that sells the same promise.',
+          desc: 'The app, and the marketing site for it.',
         },
       },
       {
@@ -217,12 +217,12 @@ export const sage: CaseStudy = {
         aspect: '800/600',
         innerLabel: 'Integration ecosystem',
         src: '/case-studies/sage/Sage-07.jpg',
-        alt: 'Sage Healthspan final integration ecosystem — Quest, AI, Shopify, and more',
+        alt: 'Sage Healthspan final integration ecosystem: Quest, AI, Shopify, and more',
         caption: {
           tag: '02',
           lead: 'One platform, many vendors.',
           leadInline: true,
-          desc: ' Quest, AI, commerce, and support in one hub.',
+          desc: ' Quest, the AI, commerce, and support all had to talk to each other.',
         },
       },
       {
@@ -234,9 +234,9 @@ export const sage: CaseStudy = {
         alt: 'Sage at-home test and hormone optimization kit product cards',
         caption: {
           tag: '03',
-          lead: 'When free love meets paid.',
+          lead: 'What people would pay for.',
           leadInline: true,
-          desc: ' At-home tests and kits: the hunt for what people would pay for.',
+          desc: ' At-home tests and kits, tried after most people stopped at the free tier.',
         },
       },
     ],
@@ -247,15 +247,15 @@ export const sage: CaseStudy = {
       label: 'Outcome',
       subtitle: 'what got built, and what I learned',
     },
-    lead: 'Zero to 6,000+ users, and a signal we almost bet against.',
+    lead: "Zero to 6,000+ users. The feature they used most wasn't the one we planned around.",
     paragraphs: [
       'People scanned, read their insights, and far fewer bought. They loved the free product and stopped at the paid one. That gap pushed us toward at-home tests and supplements.',
     ],
     asideLabel: 'What I learned',
     lessons: [
       {
-        title: "The feature people love isn't always the one they'll pay for.",
-        text: 'Watch where people drop between using and paying. It tells you more than any usage number.',
+        title: "The feature people loved wasn't the one we thought they'd pay for.",
+        text: 'Where people dropped off between using and paying told us more than the usage numbers did.',
       },
       {
         title: 'Follow the data over your own bet.',
@@ -272,11 +272,11 @@ export const sage: CaseStudy = {
       aspect: '1/1',
       innerLabel: 'App screens collage',
       src: '/case-studies/sage/Animation-square02.png',
-      alt: 'Sage app screens — dashboard, biological age, biomarker detail, and purchase flow',
+      alt: 'Sage app screens: dashboard, biological age, biomarker detail, and purchase flow',
       caption: {
         tag: 'APP',
-        lead: 'The product surfaces.',
-        desc: 'Dashboard, biological age, biomarker detail, and the purchase path — the app as members actually used it.',
+        lead: 'The main screens.',
+        desc: 'Dashboard, biological age, biomarker detail, and the purchase path, as members used them.',
       },
     },
     {
@@ -285,11 +285,11 @@ export const sage: CaseStudy = {
       aspect: '1/1',
       innerLabel: 'Lifestyle photography',
       src: '/case-studies/sage/Animation-square03.png',
-      alt: 'Sage lifestyle photography — wellness, lab work, and aging well',
+      alt: 'Sage lifestyle photography: wellness, lab work, and aging well',
       caption: {
         tag: 'PHOTO',
         lead: 'The world around the data.',
-        desc: 'Lifestyle and clinical photography that framed Sage as everyday health, not another medical portal.',
+        desc: 'Lifestyle and clinical photography, to show Sage as part of everyday health.',
       },
     },
     {
@@ -302,7 +302,7 @@ export const sage: CaseStudy = {
       caption: {
         tag: 'BRAND',
         lead: 'Look and feel.',
-        desc: 'Early brand and UI exploration — earthy palette into light and dark home screens.',
+        desc: 'Early brand and UI exploration, from an earthy palette to light and dark home screens.',
       },
     },
     {
@@ -311,7 +311,7 @@ export const sage: CaseStudy = {
       aspect: '1/1',
       innerLabel: 'Health category icons',
       src: '/case-studies/sage/Animation-square05.png',
-      alt: 'Sage health category icons — blood, cardiometabolic, thyroid, and more',
+      alt: 'Sage health category icons: blood, cardiometabolic, thyroid, and more',
       caption: {
         tag: 'SYSTEM',
         lead: 'Categories you can scan into.',
@@ -328,7 +328,7 @@ export const sage: CaseStudy = {
       caption: {
         tag: 'COLOR',
         lead: 'The palette.',
-        desc: 'Brand color system that had to feel like everyday health, not another medical portal.',
+        desc: "The brand colors, chosen so Sage wouldn't look like another medical portal.",
       },
     },
     {
@@ -341,7 +341,7 @@ export const sage: CaseStudy = {
       caption: {
         tag: 'THEME',
         lead: 'Light and dark, same system.',
-        desc: 'Token set mapped across dashboard, insights, labs, and shop so both themes stay one product.',
+        desc: 'Token set mapped across dashboard, insights, labs, and shop, so both themes still look like one product.',
       },
     },
     {
@@ -354,7 +354,7 @@ export const sage: CaseStudy = {
       caption: {
         tag: 'RANGES',
         lead: 'Good, moderate, unhealthy.',
-        desc: 'Air, UV, allergens, and humidity as range states — the same language as a lab result, for the world around you.',
+        desc: 'Air, UV, allergens, and humidity shown as range states, the same way a lab result is.',
       },
     },
     {
@@ -367,14 +367,14 @@ export const sage: CaseStudy = {
       caption: {
         tag: 'LOGIC',
         lead: 'How the graph finds its top and bottom.',
-        desc: 'Scale rules for a result that sits inside, outside, or missing a bound — so a blood-test chart always has room to breathe.',
+        desc: 'Scale rules for a result that sits inside its range, outside it, or has a bound missing, so the line never runs into the edge of the chart.',
       },
     },
   ],
 
   nextCase: {
     label: 'Bexa Suite',
-    note: '— the med-device one.',
+    note: 'the med-device one.',
     to: '/work/bexa',
   },
 };
