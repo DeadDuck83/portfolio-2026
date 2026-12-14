@@ -1531,3 +1531,34 @@ branch, from `figma-eyebrow`.
   Move 8 shows the install command that actually ran, and Prompt D names
   `preview.tsx`, which is what Storybook 10.6 creates. **Why:** CLAUDE.md's rule
   (update the guide with each move). **Status:** Done with the Move 8 commit.
+
+## Case study copy in Derek's voice (2026-12-14, branch `bexa-copy`)
+
+- **Decision:** case study copy follows Derek's voice guide, "The Curious Builder."
+  - Plain, direct language that reads like a person thinking out loud, not a pitch.
+  - The why behind decisions, what broke and how it was fixed, seen from a reviewer's
+    side (judgment, edge cases, keeping the system honest).
+  - Strict rules: no em dashes; cut "actually," "real," "just" and marketing words;
+    honesty over hype.
+
+  Bexa is first. Derek expects traffic there soon.
+  - Facts and numbers are unchanged, and his own lines that already fit were kept.
+  - **What changed:**
+    - The slogan-shaped lines: "The audit wasn't a delay. It was the work." and "the
+      difference between hoping … and knowing".
+    - The aphorisms: "trust is the product" and "One tool for everyone serves no one".
+    - "never happens quietly again", "Unique applications", "actually" and "real".
+    - Every em dash on the page, the alt text included. The footer's "— the community
+      vet." became "the community vet.": the note is already set apart in small italics.
+  - The headline is now "One device screens for cancer. Running it as a service took four
+    systems." It wraps to the same number of lines as before on desktop and phone.
+
+  **Why:** Derek: "I wanna make sure that the content doesn't sound robotic or AI
+  generated," with the guide above ("NEVER use em dashes", "Prioritize honesty over
+  hype").
+
+  **Status:** edited on `bexa-copy`, not merged. Still open:
+  - The avatar's Bexa narration (`public/avatar/speech/cs-bexa-*`) has the same patterns,
+    and it says "Sixteen thousand exams" where the page says 9k+. Derek to say which
+    number is right. Changing the narration means new audio.
+  - The other three case studies still end their footer notes with an em dash.
