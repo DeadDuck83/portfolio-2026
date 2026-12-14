@@ -30,7 +30,7 @@ describe('FlowStrip', () => {
 
     await user.keyboard('{ArrowRight}');
     dialog = screen.getByRole('dialog', { name: /Sage Insights/ });
-    expect(within(dialog).getByText('Plain words, real questions')).toBeInTheDocument();
+    expect(within(dialog).getByText('Plain words, and questions to ask')).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
