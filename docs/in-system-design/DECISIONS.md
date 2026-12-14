@@ -1552,6 +1552,8 @@ branch, from `figma-eyebrow`.
       vet." became "the community vet.": the note is already set apart in small italics.
   - The headline is now "One device screens for cancer. Running it as a service took four
     systems." It wraps to the same number of lines as before on desktop and phone.
+  - The mass stat read "1,600+", which was wrong. It is now "16k+", in the same form as
+    the "9k+" exams next to it. Derek: "It is 16,000."
 
   **Why:** Derek: "I wanna make sure that the content doesn't sound robotic or AI
   generated," with the guide above ("NEVER use em dashes", "Prioritize honesty over
