@@ -61,7 +61,7 @@ describe('CaseStudy page', () => {
 
   it('renders Bexa without a Users chapter and with the feature callout', () => {
     renderAt('/work/bexa');
-    expect(screen.getByText(/Four systems turn it into a service/i)).toBeInTheDocument();
+    expect(screen.getByText(/Running it as a service took four systems/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Process' })).toBeInTheDocument();
     expect(screen.queryByText(/Four roles/i)).toBeNull();
     expect(screen.getByText(/The numbers couldn't be trusted/i)).toBeInTheDocument();

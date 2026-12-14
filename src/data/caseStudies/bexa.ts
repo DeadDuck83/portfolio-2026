@@ -12,9 +12,9 @@ export const bexa: CaseStudy = {
   eyebrowRight: 'Bexa · FDA-cleared Breast Screening',
 
   headlineLead: 'One device screens for cancer. ',
-  headlineAccent: 'Four systems turn it into a service.',
+  headlineAccent: 'Running it as a service took four systems.',
   intro:
-    "Bexa screens for breast cancer with a handheld device: no radiation, no compression. But a device isn't a service. I came in as a contractor to review it and stayed to design the four systems that run it.",
+    "Bexa screens for breast cancer with a handheld device. No radiation, no compression. A device on its own isn't a service, though. Patients need to book and get results, examiners need somewhere to log findings, and someone has to check that the readings hold up. I came in as a contractor to review it and stayed to design the four systems that run it.",
   tldr: 'One FDA-cleared device, four users, four systems: patient, scheduling, examiner, and device quality.',
   meta: {
     role: 'UX / Product Designer · contract',
@@ -26,7 +26,7 @@ export const bexa: CaseStudy = {
     placeholder: 'Hero',
     dims: '2880 × 1260',
     aspect: '16/7',
-    innerLabel: 'The Bexa Suite — four systems',
+    innerLabel: 'The Bexa Suite: four systems',
     src: '/case-studies/bexa/Bexa-01-hero.jpg',
     alt: 'Bexa handheld breast screening device and suite',
   },
@@ -153,7 +153,7 @@ export const bexa: CaseStudy = {
       label: 'Context',
       subtitle: 'a device is only half the product',
     },
-    h2: 'The exam is the easy part. The service around it is the design problem.',
+    h2: "The device worked. The reporting around it didn't.",
     paragraphs: [
       "Every exam produces two files: the Bexa reading and an ultrasound report. The dashboards built on them looked finished but ran on broken filters and placeholder data, over legacy code from a team long gone. The numbers meant to prove the device worked couldn't be trusted.",
     ],
@@ -179,19 +179,19 @@ export const bexa: CaseStudy = {
     decisions: [
       {
         title: 'Audit before adding.',
-        choice: 'I traced what was actually running before designing anything. That is how the placeholder data surfaced.',
-        cost: "A slower start and news nobody wanted. The audit wasn't a delay. It was the work.",
+        choice: "I traced what was running before designing anything. That's how the placeholder data turned up.",
+        cost: 'A slower start, and news nobody wanted. Everything after it depended on knowing which numbers held up.',
       },
       {
         title: 'One service became four.',
         choice: 'Patient, ops, examiner, and quality each got a tool of their own.',
-        cost: 'Far more to design and keep in sync. Each one finally did its job well.',
+        cost: 'Far more to design, and four things to keep in sync. The trade was that each tool only has to fit one job.',
       },
       {
         title: 'Make the device prove itself.',
         choice:
           'With the medical team I defined what a good evaluation looks like for every metric, plus alerts when a device drifts out of spec.',
-        cost: "Slow, exacting work. It's the difference between hoping a device is fine and knowing it.",
+        cost: 'Slow, detailed work, metric by metric with the medical team. Without it, nobody could say for sure that a device was reading correctly.',
       },
     ],
     figures: [
@@ -199,12 +199,12 @@ export const bexa: CaseStudy = {
         placeholder: 'Fig. A',
         dims: '2800 × 1800',
         aspect: '2800/1800',
-        innerLabel: 'Finding Location — annotated states',
+        innerLabel: 'Finding Location, annotated states',
         src: '/case-studies/bexa/Bexa-01.jpg',
         alt: 'Bexa Clinical Finding Location screens with design annotations',
         caption: {
           tag: 'FIG. A',
-          desc: 'Finding Location states, edge cases included, walked with the clinical team.',
+          desc: 'Finding Location states, edge cases included, walked through with the clinical team.',
         },
       },
       {
@@ -262,7 +262,7 @@ export const bexa: CaseStudy = {
       },
     ],
     feature: {
-      text: "It all traces to one finding: the numbers couldn't be trusted. BexaQuality makes sure that never happens quietly again.",
+      text: "Most of it traces back to what the audit found: the numbers couldn't be trusted. BexaQuality is there so a bad number gets flagged instead of slipping through.",
     },
     figures: [
       {
@@ -271,7 +271,7 @@ export const bexa: CaseStudy = {
         aspect: '2800/1800',
         innerLabel: 'Four systems, one exam',
         src: '/case-studies/bexa/Bexa-04.jpg',
-        alt: 'MyBexa, BexaSupport, BexaClinical, and BexaQuality — four systems around one exam',
+        alt: 'MyBexa, BexaSupport, BexaClinical, and BexaQuality: four systems around one exam',
         caption: {
           tag: '01',
           lead: 'The four systems, one exam.',
@@ -338,26 +338,26 @@ export const bexa: CaseStudy = {
       {
         kind: 'count',
         to: 4,
-        label: 'Unique applications designed and deployed',
+        label: 'Applications designed and shipped',
       },
       {
         kind: 'count',
-        to: 1600,
-        suffix: '+',
+        to: 16,
+        suffix: 'k+',
         label: 'Mass locations identified',
       },
     ],
     lead: "All four are live. I'm still building them.",
-    paragraphs: ["All four are in active use, and I'm still shipping updates as real usage comes in."],
+    paragraphs: ["All four are in use, and I'm still shipping updates as usage shows what needs to change."],
     asideLabel: 'What I learned',
     lessons: [
       {
-        title: 'On a regulated device, trust is the product.',
-        text: "A clean dashboard means nothing if the data under it isn't real. Prove the numbers before you trust them.",
+        title: 'On a regulated device, check the numbers first.',
+        text: 'The dashboards looked finished, and the numbers under them were placeholders. Now I check where a number comes from before I design anything around it.',
       },
       {
-        title: 'One tool for everyone serves no one.',
-        text: "Splitting into four was the right call. Next time I'd bring the business team along sooner, so they see why.",
+        title: 'Four tools was the right call.',
+        text: "Each group got a tool that fits their job. Next time I'd bring the business team in sooner, so they see why it's four and not one.",
       },
     ],
   },
@@ -371,11 +371,11 @@ export const bexa: CaseStudy = {
       innerLabel: 'Handheld device in use',
       kind: 'video',
       src: '/case-studies/bexa/bexa-device.mp4',
-      alt: 'Bexa handheld device screening tissue — no radiation, no compression',
+      alt: 'Bexa handheld device screening tissue, with no radiation and no compression',
       caption: {
         tag: 'MOTION',
         lead: 'The device in the room.',
-        desc: 'A short look at the handheld exam — density reading, no radiation, no compression.',
+        desc: 'A short look at the handheld exam. It takes a density reading, with no radiation and no compression.',
       },
     },
     {
@@ -388,7 +388,7 @@ export const bexa: CaseStudy = {
       caption: {
         tag: 'BRAND',
         lead: 'Make the exam feel inviting.',
-        desc: 'Device, palette, and room — the branded look that had to replace an uncomfortable process.',
+        desc: 'Device, palette, and exam room for the new brand. Bexa replaces an uncomfortable exam, so the look had to feel inviting.',
       },
     },
     {
@@ -397,18 +397,18 @@ export const bexa: CaseStudy = {
       aspect: '1814/1745',
       innerLabel: 'BexaQuality components',
       src: '/case-studies/bexa/bexaQuality.png',
-      alt: 'BexaQuality dashboard components — status ranges, gauges, filters, and alerts',
+      alt: 'BexaQuality dashboard components: status ranges, gauges, filters, and alerts',
       caption: {
         tag: 'QUALITY',
         lead: 'The device watchdog, in pieces.',
-        desc: 'Range states, gauges, and alerts for BexaQuality — so a drifting device gets flagged before a bad reading does.',
+        desc: 'Range states, gauges, and alerts for BexaQuality, so a device that drifts out of range gets flagged before it gives a bad reading.',
       },
     },
   ],
 
   nextCase: {
     label: 'Parker & Ace',
-    note: '— the community vet.',
+    note: 'the community vet.',
     to: '/work/parker-ace',
   },
 };
