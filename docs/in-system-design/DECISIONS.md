@@ -1559,10 +1559,8 @@ branch, from `figma-eyebrow`.
   generated," with the guide above ("NEVER use em dashes", "Prioritize honesty over
   hype").
 
-  **Status:** Bexa is in PR #29, not merged yet. Still open:
+  **Status:** Done. Merged with PR #29 on 2026-12-14. Still open:
   - Parker & Ace and PLMC still end their footer notes with an em dash.
-  - Derek says 16,000 masses have been located, while the page's stat reads "1,600+ Mass
-    locations identified". He needs to confirm which number is right.
 
 - **Decision:** Sage gets the same pass, on `sage-copy`, built on `bexa-copy` so the two
   edits to this file don't conflict.
@@ -1585,7 +1583,7 @@ branch, from `figma-eyebrow`.
 
   **Why:** Derek, after Bexa: "I kinda want to do the same thing for Sage."
 
-  **Status:** in its own PR from `sage-copy`, not merged yet.
+  **Status:** Done. Merged with PR #30 on 2026-12-14.
 
 - **Decision:** the avatar's narration stays as it is and doesn't have to match the page.
   This covers the `cs-*` scripts and audio in `public/avatar/speech/`.
