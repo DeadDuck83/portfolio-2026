@@ -140,3 +140,20 @@ Funnels:
 - **Grid:** PortfolioSectionViewed (work) → WorkItemClick → CaseStudyViewed.
 
 Check in LogRocket whether your plan's charts can split or filter a custom event by a property (for example `projectId`). Its filters page doesn't say. If they can't, use Visited URL `/work/sage` and so on as the per-project step instead.
+
+## The PADI splash page (padi.derekjmoore.com)
+
+The splash page (`sites/padi/public/treasure.html`) records into the same LogRocket project, `hsztbz/portfolio-site-traffic`. It's a plain page with no build step, so it loads LogRocket's script from its CDN (`https://cdn.logr-in.com/LogRocket.min.js`, the script-tag install in LogRocket's quickstart) instead of the npm package. To see only its sessions, filter on Visited URL containing `padi.derekjmoore.com`.
+
+- **When it records:** only on a derekjmoore.com address, so `npx wrangler dev` (localhost) never records. The script loads after the page starts, so it doesn't slow the tank.
+- **Opting out:** `?analytics=off` works the same as on the portfolio, but the flag is kept per site. Visit `https://padi.derekjmoore.com/?analytics=off` once in each browser too, not only derekjmoore.com.
+- **Visitors:** it uses the same anonymous `portfolio_visitor_id` scheme. Browsers keep it per site, so the same person has one User ID on the portfolio and another on the splash page.
+- **What replays show:** the buttons, the menu, the hints and the chest's links. LogRocket rebuilds replays from the page's HTML, so the 3D tank, which is a canvas, probably shows blank. That's why the events below say what happened in it. Check one real session to see how the tank looks there.
+
+| Event | Properties | Fires when |
+|---|---|---|
+| `TreasureChestOpened` | `secondsIn`: seconds since the page loaded | A quick swipe up from the chest opened it, once per visit. Compare against sessions that clicked Dive in to see whether people find the chest. |
+| `ShakePermission` | `result`: granted, denied | Someone answered the phone's motion prompt (iPhones, from the "Turn on shake" button or a tap). |
+| `AutomatedBrowser` | none | Same as the portfolio's: the browser says it's driven by automation. |
+
+Link clicks (portfolio, prototype, LinkedIn, Dive in) aren't custom events, because LogRocket already sees clicks on them.

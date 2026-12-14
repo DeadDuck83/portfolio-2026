@@ -1,0 +1,15 @@
+{
+  // The PADI splash page, its own small site at padi.derekjmoore.com.
+  // Static files only (no Worker code). From this folder, `npx wrangler deploy`
+  // uploads ./public and attaches padi.derekjmoore.com to it.
+  "name": "padi-splash",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "padi.derekjmoore.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    // /treasure serves treasure.html; / goes to /treasure (public/_redirects)
+    "html_handling": "auto-trailing-slash"
+  }
+}

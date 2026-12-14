@@ -1492,6 +1492,261 @@ branch, from `figma-eyebrow`.
 
 ---
 
+## PADI splash page (2026-12-10, branch `claude/project-thread-ofm98c`)
+
+- **Decision:** the splash page Derek built for his PADI applications lives at
+  padi.derekjmoore.com/treasure, as its own small site in `sites/padi/` (a Worker named
+  `padi-splash`, static files only), not inside the portfolio. **Why:** Derek: "I'd like
+  the link to be padi.derekjmoore.com/treasure". It's a full-screen WebGL fish tank with no
+  site header, footer, chassis or avatar, so it doesn't need the portfolio's React app,
+  and three.js stays out of the portfolio's bundle. padi.derekjmoore.com/ sends visitors
+  to /treasure (Claude's default, `public/_redirects`).
+- **Decision:** `sites/` is left out of oxlint (`.oxlintrc.json`), since it holds the
+  minified three.js. TypeScript, Vite and the tests don't look there.
+- **Decision:** it's built by hand, not from `src/ui/` or the tokens: its own colours,
+  Fredoka for its few words, glass pill buttons. Logged in GAPS.md. **Why:** it was
+  built and approved as a separate test page (water colour, chest, bubble burst and menu
+  all signed off by Derek on Dec 10), and is moved here as he approved it. Derek: "I
+  think that looks good. Lets get it to code."
+- **Decision:** the hidden chest stays hidden: a hard flick up over it opens the lid, a
+  burst of mixed-size bubbles fills the screen, then a deep blue to purple screen shows
+  Portfolio, Prototype, LinkedIn and Back. It stays up until Back (or Escape). **Why:**
+  Derek: "I'm fine if the user needs to figure out the mechanics. I think it adds to the
+  fun." The no-timer default was Claude's pick, told to Derek.
+- **Decision:** Prototype links to the PADI Partner Portal prototype. The test page's title
+  became "Derek Moore · Dive in", with a plain description.
+- **Decision (Dec 10, after the first deploy):** the Prototype links go to
+  prototype.derekjmoore.com/padi/, not the Worker's workers.dev address. **Why:** Derek:
+  "let's do prototype.derekjmoore.com slash PADI. I imagine I'm going to do more
+  prototypes." So prototype.derekjmoore.com is one small router Worker (`prototypes`, in
+  `sites/prototype/`) that passes /padi/… to the `padi-prototype` Worker through a service
+  binding; each new prototype is one more line there (its README). /padi redirects to
+  /padi/ because the prototype links its files relatively; anything else redirects to
+  derekjmoore.com (Claude's default). `src/data/gallery.ts` still links the workers.dev
+  address; it isn't changed here.
+- **Decision:** the page has its own favicon, a blue globe with latitude and longitude
+  lines and a white D in the middle. **Why:** Derek: "a blue circle with a D in the
+  middle, but the blue circle will be similar to the PADI one with the latitude and
+  longitude lines." The blue (#174293) is sampled from the PADI globe on the chest; the D
+  is the portfolio favicon's Big Shoulders D (Claude's pick). The first deploy pointed at
+  a /favicon.svg the site didn't have.
+- **Decision:** the animals may come to rest on the chest and hide it. **Why:** Derek:
+  "It's fine if the animals block the chest. That's just a physics thing."
+- **Decision:** accessibility isn't a goal for this page. The review's points (the chest
+  menu doesn't keep or return focus, zoom is locked, the canvas label has no role) are left
+  as they are. **Why:** Derek: "I'm not worried about accessibility on this."
+- **Decision:** unused code is gone, and a resize lays the tank out once the size settles.
+  Removed: the first height-field water (replaced by the particle water), the particle
+  water's unused push, tilt and bounce, the splash curtains (switched off), the simple toy
+  animals the 3D figurines replaced (plus the unused dolphin and ray), an unused back-glass
+  material, and leftover objects and shader values nothing read. A resize now waits 150 ms
+  for the size to settle, since each one rebuilds the tank, refits the water and resizes
+  the render targets, and a window drag fires dozens. **Why:** Derek, after the review:
+  "Remove the unused code lines" and, on resizing, "If I can limit it, let's limit it."
+- **Decision:** the boat is Derek's clay dive boat, rebuilt in three.js from his picture
+  (`~/Downloads/new boat.png`): a blue hull with a cream band and an orange rub rail, a
+  cream cabin with a porthole, a side window and a windscreen under a blue roof with a
+  stack, two yellow tanks, a dive flag that waves, cream deck rails and a boarding ladder.
+  The hull's lines (deck line, keel line, band heights) and every part's place were
+  measured off the picture, and a side-on render was laid over it to check the match. At
+  night the windows glow amber and a lamp inside the cabin warms the deck, rails and roof.
+  The surface has a faint pressed-clay dent (a `CLAY` bump in the shared stone shader, no
+  change of colour). The pieces are merged into one mesh per material, about seven draw
+  calls. **Why:** Derek: "I have never liked the boat that is on this landing page. So, I
+  created a new image of a boat that I like ... the cabin lights turn on at night, so that
+  will need to be modeled as well." The waterline sitting across the lower blue was
+  Claude's pick.
+- **Decision:** the boat floats. Before, it was pinned to the water's height at its middle
+  and turned to the local slope each frame, so it jumped with every ripple and could never
+  go under. Now the water lifts it at seven points along the keel, as much as each one is
+  under the surface, and drags on it where it's wet. So it lags the water a little, rides
+  a long swell bow up then bow down, lets a steep crest wash over the deck and bobs back
+  up, and falls if the water drops away. Guards: lift is capped (a hull full of air only
+  rises so fast), past about 25° it pushes harder to come level, so it never turns over,
+  how fast the water can drag it up is capped, and it can't fly more than about two boat
+  heights above the water. A shake of the whole tank still nudges it, less than before. A
+  drag on the screen reaches it only through the water. The physics was tuned on test
+  waves (`floatBoat` in the page) before it went in. **Why:** Derek: "the boat seems to
+  react too strongly and is not able to go below the water. Is there a way to get it to
+  react more natural when the waves are larger?"
+- **Decision:** the tanks can fall off. They ride on deck until the boat's speed changes
+  by 3 to 3.8 in about a tenth of a second (a hard flick or a big jolt; a gentle shake keeps
+  them on), or it tips past 43°. Then they keep the speed they had, hop the rail toward
+  you, splash in, sink faster than the animals (steel) and lie on their side on the sand.
+  After 30 s the sand takes them back and they pop up on deck again. Their grip is one
+  number in `tankStep`. **Why:** Derek: "Is there a way that if the boat moves too fast
+  the tanks fall into the water?" The thresholds and the return to the deck were Claude's
+  picks.
+- **Decision:** opening the chest is cinematic. The flick still pops the lid and sends out
+  the bubble gush. Then a wall of whitewash (churning foam torn into upward streaks, packed
+  with tiny bubbles and a spray of bigger ones ahead of it) rises up the screen and
+  swallows it while the tank pushes in toward the chest. At full white the tank stops and
+  the circling-shark ocean takes its place. The foam then breaks into holes from the
+  bottom and lifts away, and the three links pop in over the sharks. Back runs it the
+  other way, faster. The foam is one shader on its own small canvas over everything (it
+  has to cover the links' screen too), drawn at about 400k pixels and only while it runs.
+  The tank does no physics and no drawing while the links are up. **Why:** Derek: "make
+  the bubbles that come out of the chest, more of a cinamatic experience? I want it to
+  feel like you are being consumed by whitewash and bubbles, then it clears with the 3
+  options."
+- **Decision:** the links sit over Derek's circling-shark ocean: the `rive-ocean` scene,
+  the signed build from the PADI onboarding (`public/ocean.riv`, no watermark), on the Rive
+  web runtime `@rive-app/webgl2@2.59.0` (the current version, pinned, from unpkg). The
+  runtime and the file load only when someone presses or flicks the chest, never for
+  everyone. The foam holds white until the ocean is ready, and if it fails the old
+  blue-to-purple screen shows. The scene's `dive` number swims the view up into the light
+  while the screen is white, and is let go as the foam clears, so the view pulls back to
+  the sharks. Clicks still scatter the sharks. The buttons are navy glass so they read
+  over the bright water. **Why:** Derek: "It might actually be cool to have the circling
+  shark Rive animation used in the background when they are making the decision to click
+  on my portfolio, prototype, or linkedin post." The swim-up pull-back and the navy
+  buttons were Claude's picks.
+- **Decision:** phones that ask before sharing motion (iPhones) get a "Turn on shake"
+  button at the top left. Safari only allows the motion prompt from a tap it counts as a
+  real gesture. The page had asked on the first finger-lift anywhere, which on the canvas
+  may not count, and it never asked again after a try that failed. Now the button asks
+  first thing in its tap, any later tap retries until one counts, and the button goes
+  once motion is on (or says "Shake is off" if it's refused). Add `?motion` to the address
+  for a readout of the permission, the motion events and the shakes. **Why:** Derek: "I
+  don't think the site is using the phone excelleramitor for the motion."
+- **Decision:** both Prototype links (the Dive in menu and the chest's) say "Not designed
+  for mobile view" under the label, on every device. **Why:** Derek: "on the link to the
+  Prototype, please mentions its not designed for mobile view."
+- **Decision:** everything in the tank bumps into everything else, not only the letters.
+  Each letter, animal, the diver, a loose tank and the boat is a capsule on the screen (a
+  line with a radius) taken from its box as it's turned, plus how far it reaches toward and
+  away from the glass. Two things touch only where those depths overlap, so the fish that
+  swims in front of the letters still passes in front of them. The heavier one wins: a stone
+  letter hardly moves when a fish hits it, and the boat dips and tilts when a letter lands on
+  its deck. Two rules keep the name readable: an animal that lands on a letter sitting at
+  home slips off the front after about a second and a half, and anything resting on the
+  boat slides off the nearer end after about half a second (out of the water nothing pulls
+  a letter home, so it would ride the boat forever). The letters keep their own round bump
+  with each other, so they pile up as before. The whole check costs about 0.04 ms a frame.
+  **Why:** Derek asked whether the creatures and boat bump into each other, then: "yeah,
+  lets let them bump." The two slip-off rules were Claude's picks.
+- **Decision:** a kelp bed stands in front of everything in both bottom corners, rooted just
+  inside the front glass. It's tallest at the screen edges and shorter toward the middle,
+  so the middle stays clear. It has three kinds of plant:
+  - giant kelp (Macrocystis, new): a stipe with long golden blades, each on a small gas float
+  - feather boa kelp (Egregia, already in the tank)
+  - surfgrass (Phyllospadix, new): low tufts of bright green ribbons
+
+  Phones get about half the plants. They all sway in the same current as the plants
+  behind. **Why:** Derek: "can you add more seaweed but maybe have it look like it is in
+  front of the objects? Closer to the bottom of the screen on both sides. The Pacific Ocean
+  has a lot of sea weed when it is healthy." The choice of Pacific species was Claude's.
+- **Decision:** the hint that drifts across now says how to open the chest first: "Quickly
+  swipe the water up from the chest to open it" on phones, and "drag" instead of "swipe" on
+  a computer. The old play hint follows it. If the chest is still shut 20 s after that, the
+  chest hint drifts by once more. Longer lines drift slower. **Why:** Derek: "its not clear
+  for users how to open the chest. They miss the bubble animation and just click on the
+  'dive in'. Maybe the words that scroll across at the beginning could indicate them to
+  quickly swipe the water up to open the chest?" The wording is his.
+- **Decision:** the splash page records in LogRocket, in the portfolio's project
+  (`hsztbz/portfolio-site-traffic`), from LogRocket's CDN script since the page has no
+  build. It only records on derekjmoore.com addresses, and `?analytics=off` works as on the
+  portfolio but has to be set on this site separately. The tank is a canvas, so replays
+  probably show it blank. Custom events cover what happens inside it: `TreasureChestOpened`
+  and `ShakePermission`. The details are in `docs/analytics-events.md`. **Why:** Derek: "can
+  you add analytics to this as well. It can be bundled with the portfolio site Log Rocket
+  id." The two events were Claude's picks, to show whether people find the chest.
+- **Decision:** a realism pass, five small things that make the tank look more real and
+  sharper:
+  - **Soft shadows on the sand** under the letters, animals, diver, loose tanks, rocks,
+    chest and boat. Underwater light comes mostly from above, so each shadow sits under its
+    owner, fainter and wider the higher it is, and a little toward the back, away from the
+    sun. The boat's is only a faint, wide patch. The shadows follow the dunes, take on the
+    water's colour in the distance the way the sand does, and fade at night. One draw for
+    all of them.
+  - **The rippling light on the tops of things.** The bands of light the waves focus
+    already played on the sand. Now they also fall on the letters, animals, chest, diver
+    and rocks: brightly on upward faces, faintly on sides, and only under the water.
+  - **Sharper on phones.** Phones now draw at up to 2× (they were capped at 1.5×, so a 3×
+    iPhone drew at half its sharpness). The page already steps down by itself if frames run
+    slow.
+  - **Marine snow:** 160 drifting specks (90 on phones) that move with the current, sink
+    slowly, and are brighter near the glass.
+  - **A deeper edge fall-off under the water,** strongest in the bottom corners, on top of
+    the light lens vignette that was there.
+
+  Cost, measured with a software GPU, so only good for comparing: the whole of the Dec 11
+  work (bumps, kelp and this pass) took a desktop frame from 132 to 144 ms, and a phone
+  frame at the old resolution from 100 to 108 ms. The 2× phone resolution is the real
+  cost: 167 ms against 108 ms. Script time per frame went from 2.5 to 3.0 ms. Red light
+  fading with depth was left out on purpose: it would be more accurate, but it would dull
+  the orange diver, starfish and octopus, and the page is meant to feel like a toy. **Why:**
+  Derek asked for "low lift elements that will improve the visuals to looks more realistic
+  or crisp", then "do them all as long as they don't compromise proformance much." If the
+  phone feels less smooth, the 2× cap is the one line to take back (`DPR` near the top of
+  the script).
+- **Decision:** a loader, animals that arrive late drop in, the sharks download early, and a
+  fish cursor (Dec 11):
+  - **The loader is the dive boat, drawn and then coloured in,** in the middle of a sky-and-sea
+    card. It's drawn in navy ink while three.js downloads. It's coloured in from the
+    waterline up while the tank is built. Then the card fades into the tank.
+    - Building the tank holds the page for a moment, and a drawing animation would freeze
+      half drawn. So the colouring is a transform the browser keeps moving by itself.
+    - The build waits for the ink to finish, about a second. On a fast connection the tank
+      therefore shows about a second later than before. On a slow one the loader costs
+      nothing.
+    - It's SVG and CSS, not Rive: Rive's runtime is 1.1 MB compressed, bigger than
+      everything the loader is waiting for.
+  - **The animals are their own file now,** `toys.json`, asked for once three.js is in. The
+    page drops from 138 KB to 71 KB compressed, so the tank shows sooner.
+    - If the animals land while the loader still covers the tank, they start where they
+      would be.
+    - If they land after, they drop in from the sky one by one, splash in and sink.
+    - `?drop` on the address always drops them in, to see it on a fast connection.
+  - **The shark ocean's files download ahead, but its engine waits for the chest.** They're
+    prefetched into the browser's cache about 3 seconds after the animals have landed, so
+    the sharks are ready about half a second after the chest is touched. With Data Saver on,
+    they still wait for the chest.
+    - The first build started the engine early as well, and kept it paused. That added 27 MB
+      to the tab (218 MB against 191 MB live), measured after Derek's Chrome lost its tabs
+      while trying it. No cause for that was found.
+    - Starting the engine only at the chest brought the tab to 185 MB, below the live
+      version. All builds held 60 fps at his screen's full 2× size.
+  - **The first hint waits for the tank,** so it can't drift across the loader.
+  - **Under the water the mouse cursor is a small orange fish.** Its nose is the point. It
+    turns to face the way it swims, tilts as it climbs or dives, beats its tail faster the
+    faster it goes, and lets out a bubble now and then. In the sky, over the buttons and
+    on touch screens it is the normal cursor.
+
+  **Why:** Derek asked to "put the boat in the center and load it up like filling in a
+  drawing for the initial loader," and to "download the shark." For whatever finishes after
+  the tank: "since this is a play off toys. How about if they finish loading after the tank
+  they fall in form the sky and sink. If they load before, they start as they are in the
+  scene." On the cursor: "can you make the cursor turn into a fish when its underwater? I
+  want to see if that looks fun."
+- **Decision:** a share card and a full set of icons (Dec 11).
+  - **The card:** Open Graph and Twitter tags with a 1200×630 picture of the tank: a real
+    capture at 2× with the button and hints hidden, picked from eight loads as the one
+    where no animal covers the name.
+    - The card's title is the portfolio's, "Derek Moore — Product & Systems Designer", so a
+      recruiter reads the role first. The page's own tab title stays "Derek Moore · Dive in".
+    - The description is the page's existing one, which names the PADI prototype.
+    - The canonical address is /treasure, the address the root redirects to.
+  - **The icons:** the SVG globe was there and served correctly, but nothing else was.
+    `favicon.ico` and `apple-touch-icon.png` are now made from it, for Safari, Google, link
+    previews and iPhones.
+
+  **Why:** Derek: "Its missing some Open GL stuff. Can you also make sure the favicon is
+  loading correctly? I don't see it on the live site. The purpose of this page is to reach
+  someone at PADI that is in charge of hiring people but also creatives will look at it."
+- **Status:** live at padi.derekjmoore.com/treasure since Dec 10 (`npx wrangler deploy`
+  from `sites/padi/`, run at Derek's request). Redeployed Dec 10 with everything above
+  (version 8d9079fe, then 3e91249c with the shake button and the prototype note), and on Dec 11
+  with the bumps, the front kelp bed, the chest hint, LogRocket and the realism pass (c14f259a),
+  then with the boat loader, the dropping animals, the prefetched shark files and the fish cursor (89732f9d),
+  then with the share card and the full icon set (1cd37aba), and prototype.derekjmoore.com went live the same day (`npx wrangler
+  deploy` from `sites/prototype/`, version 01a83e32): /padi/ serves the PADI prototype
+  through the router, and the bare address goes to derekjmoore.com. Derek: "let's fix the
+  prototype dot Derek J.Mork.com/paddylink as well as push this up so I can see what it
+  looks like. I'm not worried about people visiting or clicking around as it's,
+  obviously, just for testing right now." Both still ship by hand with wrangler, from
+  this branch, not through main's pipeline.
+
 ## Scope and governance (from the chat about the guide)
 
 - **Decision:** everything on the site goes into the design system, with the caveat

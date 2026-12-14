@@ -24,7 +24,7 @@ Visitors arrive from recruiting channels (LinkedIn, Wellfound, Greenhouse, Indee
 
 ## Capabilities and Constraints
 
-- Static Vite + React + TypeScript site; React Router routes: `/` (home), `/work/:slug` (case studies).
+- Static Vite + React + TypeScript site; React Router routes: `/` (home), `/work/:slug` (case studies). The PADI splash page is a separate static site at padi.derekjmoore.com/treasure (`sites/padi/`).
 - Case-study content is data-driven (`src/data/caseStudies/`).
 - Contact via email (mailto with optional first-touch attribution) and LinkedIn.
 - “Open to new product roles” is a toggleable site flag.
